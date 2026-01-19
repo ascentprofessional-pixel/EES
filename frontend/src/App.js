@@ -3,6 +3,7 @@ import '@/App.css';
 import { BrowserRouter, Routes, Route } from 'react-router-dom';
 import { Logo } from './components/Logo';
 import { EligibilityForm } from './components/EligibilityForm';
+import { AddReviewModal } from './components/AddReviewModal';
 import { 
   Home as HomeIcon, 
   Check, 
@@ -15,7 +16,8 @@ import {
   ChevronDown,
   Sparkles,
   ThermometerSnowflake,
-  Leaf
+  Leaf,
+  MessageCircle
 } from 'lucide-react';
 import { Button } from './components/ui/button';
 import { Input } from './components/ui/input';
