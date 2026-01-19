@@ -824,6 +824,7 @@ function App() {
       <BrowserRouter>
         <Routes>
           <Route path="/" element={<Home />} />
+          <Route path="/logo-download" element={<LogoDownload />} />
         </Routes>
       </BrowserRouter>
     </div>
