@@ -201,7 +201,7 @@ async def create_eligibility_request(input: EligibilityRequestCreate):
     
     # Send email notification to admin
     try:
-        html_content = f\"\"\"
+        html_content = f"""
         <html>
         <head>
             <style>
@@ -215,40 +215,40 @@ async def create_eligibility_request(input: EligibilityRequestCreate):
             </style>
         </head>
         <body>
-            <div class=\"container\">
-                <div class=\"header\">
+            <div class="container">
+                <div class="header">
                     <h1>Nouvelle Demande d'Éligibilité</h1>
                 </div>
-                <div class=\"content\">
-                    <div class=\"eligibility\">
+                <div class="content">
+                    <div class="eligibility">
                         {'✓ CLIENT ÉLIGIBLE' if is_eligible else '⚠ ÉLIGIBILITÉ PARTIELLE'}
                     </div>
                     
                     <h2>Informations du client</h2>
-                    <div class=\"info\"><span class=\"label\">Nom:</span> {input.first_name} {input.last_name}</div>
-                    <div class=\"info\"><span class=\"label\">Email:</span> {input.email}</div>
-                    <div class=\"info\"><span class=\"label\">Téléphone:</span> {input.phone}</div>
-                    <div class=\"info\"><span class=\"label\">Code postal:</span> {input.postal_code}</div>
+                    <div class="info"><span class="label">Nom:</span> {input.first_name} {input.last_name}</div>
+                    <div class="info"><span class="label">Email:</span> {input.email}</div>
+                    <div class="info"><span class="label">Téléphone:</span> {input.phone}</div>
+                    <div class="info"><span class="label">Code postal:</span> {input.postal_code}</div>
                     
                     <h2>Informations du logement</h2>
-                    <div class=\"info\"><span class=\"label\">Type:</span> {input.housing_type.capitalize()}</div>
-                    <div class=\"info\"><span class=\"label\">Statut:</span> {input.ownership_status.capitalize()}</div>
-                    <div class=\"info\"><span class=\"label\">Surface:</span> {input.surface} m²</div>
-                    <div class=\"info\"><span class=\"label\">Zone:</span> {input.zone.replace('_', ' ').title()}</div>
-                    {'<div class=\"info\"><span class=\"label\">Année de construction:</span> ' + str(input.construction_year) + '</div>' if input.construction_year else ''}
+                    <div class="info"><span class="label">Type:</span> {input.housing_type.capitalize()}</div>
+                    <div class="info"><span class="label">Statut:</span> {input.ownership_status.capitalize()}</div>
+                    <div class="info"><span class="label">Surface:</span> {input.surface} m²</div>
+                    <div class="info"><span class="label">Zone:</span> {input.zone.replace('_', ' ').title()}</div>
+                    {'<div class="info"><span class="label">Année de construction:</span> ' + str(input.construction_year) + '</div>' if input.construction_year else ''}
                     
                     <h2>Informations du foyer</h2>
-                    <div class=\"info\"><span class=\"label\">Revenu fiscal annuel:</span> {input.annual_income}€</div>
-                    <div class=\"info\"><span class=\"label\">Nombre d'occupants:</span> {input.occupants}</div>
+                    <div class="info"><span class="label">Revenu fiscal annuel:</span> {input.annual_income}€</div>
+                    <div class="info"><span class="label">Nombre d'occupants:</span> {input.occupants}</div>
                     
-                    <div style=\"margin-top: 30px; padding: 15px; background-color: #fff3cd; border-left: 4px solid #F59E0B;\">
+                    <div style="margin-top: 30px; padding: 15px; background-color: #fff3cd; border-left: 4px solid #F59E0B;">
                         <strong>Action requise:</strong> Contactez ce client sous 48h pour planifier la visite technique.
                     </div>
                 </div>
             </div>
         </body>
         </html>
-        \"\"\"
+        """
         
         params = {
             "from": SENDER_EMAIL,
