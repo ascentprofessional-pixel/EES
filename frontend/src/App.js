@@ -790,59 +790,6 @@ const Home = () => {
           
           <div className="border-t border-stone-800 pt-8 text-center text-stone-400 text-sm">
             <p>© 2026 Eco Energy System. Tous droits réservés.</p>
-            
-            {/* Bouton téléchargement logo */}
-            <div className="mt-6">
-              <button
-                onClick={() => {
-                  // Télécharger directement le SVG
-                  const svgContent = `<?xml version="1.0" encoding="UTF-8"?>
-<svg width="600" height="280" viewBox="0 0 600 280" fill="none" xmlns="http://www.w3.org/2000/svg">
-    <circle cx="190" cy="70" r="40" fill="#FDB022" opacity="0.9" />
-    <circle cx="190" cy="70" r="25" fill="#FBBF24" />
-    <line x1="190" y1="20" x2="190" y2="5" stroke="#FDB022" stroke-width="12" stroke-linecap="round" />
-    <line x1="230" y1="45" x2="245" y2="30" stroke="#FDB022" stroke-width="12" stroke-linecap="round" />
-    <line x1="250" y1="70" x2="265" y2="70" stroke="#FDB022" stroke-width="12" stroke-linecap="round" />
-    <line x1="230" y1="95" x2="245" y2="110" stroke="#FDB022" stroke-width="12" stroke-linecap="round" />
-    <line x1="150" y1="45" x2="135" y2="30" stroke="#FDB022" stroke-width="12" stroke-linecap="round" />
-    <line x1="130" y1="70" x2="115" y2="70" stroke="#FDB022" stroke-width="12" stroke-linecap="round" />
-    <rect x="40" y="120" width="160" height="140" rx="10" fill="#1E40AF" stroke="#1E3A8A" stroke-width="10" />
-    <line x1="120" y1="120" x2="120" y2="260" stroke="#1E3A8A" stroke-width="7" />
-    <line x1="40" y1="170" x2="200" y2="170" stroke="#1E3A8A" stroke-width="7" />
-    <line x1="40" y1="215" x2="200" y2="215" stroke="#1E3A8A" stroke-width="7" />
-    <rect x="50" y="130" width="60" height="30" fill="#3B82F6" opacity="0.6" rx="5" />
-    <rect x="130" y="130" width="60" height="30" fill="#3B82F6" opacity="0.6" rx="5" />
-    <g transform="translate(190, 140)">
-        <rect x="0" y="0" width="70" height="17" fill="#10B981" rx="2" />
-        <text x="10" y="12" font-size="12" fill="white" font-weight="bold">A</text>
-        <rect x="0" y="20" width="70" height="17" fill="#84CC16" rx="2" />
-        <text x="10" y="32" font-size="12" fill="white" font-weight="bold">B</text>
-        <rect x="0" y="40" width="70" height="17" fill="#EAB308" rx="2" />
-        <text x="10" y="52" font-size="12" fill="white" font-weight="bold">C</text>
-        <rect x="0" y="60" width="70" height="17" fill="#F59E0B" rx="2" />
-        <text x="10" y="72" font-size="12" fill="white" font-weight="bold">D</text>
-        <rect x="0" y="80" width="70" height="17" fill="#F97316" rx="2" />
-        <text x="10" y="92" font-size="12" fill="white" font-weight="bold">E</text>
-        <rect x="0" y="100" width="70" height="17" fill="#EF4444" rx="2" />
-        <text x="10" y="112" font-size="12" fill="white" font-weight="bold">F</text>
-    </g>
-    <text x="300" y="120" font-size="48" font-weight="bold" fill="#1E40AF" font-family="Arial">ECO</text>
-    <text x="300" y="175" font-size="48" font-weight="bold" fill="#1E40AF" font-family="Arial">ENERGY</text>
-    <text x="300" y="230" font-size="48" font-weight="bold" fill="#1E40AF" font-family="Arial">SYSTEM</text>
-</svg>`;
-                  const blob = new Blob([svgContent], { type: 'image/svg+xml' });
-                  const link = document.createElement('a');
-                  link.download = 'eco-energy-system-logo.svg';
-                  link.href = URL.createObjectURL(blob);
-                  link.click();
-                  URL.revokeObjectURL(link.href);
-                }}
-                className="text-green-500 hover:text-green-400 text-sm underline cursor-pointer"
-                data-testid="download-logo-button"
-              >
-                📥 Télécharger le Logo
-              </button>
-            </div>
           </div>
         </div>
       </footer>
