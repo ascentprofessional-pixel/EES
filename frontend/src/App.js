@@ -738,7 +738,7 @@ const Home = () => {
             <div>
               <Logo className="mb-4" />
               <p className="text-stone-400 text-sm">
-                Expert en isolation thermique et rénovation énergétique depuis 2010.
+                Expert en isolation thermique et rénovation énergétique depuis 2012. Installation la plus rapide du marché.
               </p>
             </div>
             
@@ -749,6 +749,7 @@ const Home = () => {
                 <li><a href="#economies" className="hover:text-white transition-colors">Économies</a></li>
                 <li><a href="#processus" className="hover:text-white transition-colors">Processus</a></li>
                 <li><a href="#faq" className="hover:text-white transition-colors">FAQ</a></li>
+                <li><a href="#" onClick={(e) => { e.preventDefault(); document.querySelector('[data-testid="testimonials-section"]')?.scrollIntoView({ behavior: 'smooth' }); }} className="hover:text-white transition-colors">Avis</a></li>
               </ul>
             </div>
             
