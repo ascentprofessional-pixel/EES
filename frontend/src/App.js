@@ -500,11 +500,11 @@ const Home = () => {
             <AccordionItem value="item-2" className="bg-stone-50 rounded-2xl border border-stone-100 px-6">
               <AccordionTrigger className="text-left hover:no-underline">
                 <span className="font-semibold" style={{ fontFamily: 'Outfit, sans-serif' }}>
-                  Quels types d'isolation sont couverts ?
+                  Quels types d'isolation proposez-vous ?
                 </span>
               </AccordionTrigger>
               <AccordionContent className="text-stone-600 leading-relaxed">
-                Nous proposons l'isolation des combles perdus, des rampants de toiture, des murs (intérieur et extérieur), des planchers bas, des caves et sous-sols. Chaque solution est adaptée aux spécificités de votre logement pour une efficacité maximale.
+                Nous sommes spécialisés dans l'isolation des combles perdus avec deux techniques professionnelles : le déroulé (URSA SOUFL'R ROLL K280 - ACERMI 03/058/087) et le soufflage (URSA SOUFL'R 47 - ACERMI 14/D/58/950). Ces méthodes garantissent une résistance thermique optimale et des économies d'énergie durables.
               </AccordionContent>
             </AccordionItem>
 
@@ -515,7 +515,7 @@ const Home = () => {
                 </span>
               </AccordionTrigger>
               <AccordionContent className="text-stone-600 leading-relaxed">
-                La durée varie selon le type d'isolation : 1 journée pour les combles perdus, 2-3 jours pour les rampants, et 1-2 semaines pour l'isolation des murs. Nos équipes travaillent proprement et minimisent les nuisances pour votre quotidien.
+                L'isolation des combles perdus se réalise en une seule journée. Nos équipes certifiées RGE travaillent rapidement et proprement, avec un minimum de nuisances pour votre quotidien. Vous pouvez réintégrer votre logement le soir même.
               </AccordionContent>
             </AccordionItem>
 
