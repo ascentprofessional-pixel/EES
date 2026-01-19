@@ -431,31 +431,39 @@ const Home = () => {
           <div className="mt-16 bg-white border border-stone-100 rounded-2xl p-8 shadow-lg">
             <div className="flex flex-col md:flex-row items-center gap-8">
               <img 
-                src="https://images.unsplash.com/photo-1753363563295-bd0314e2a802?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDQ2MzR8MHwxfHNlYXJjaHw0fHxhdHRpYyUyMGluc3VsYXRpb24lMjBpbnN0YWxsYXRpb24lMjBwcm9mZXNzaW9uYWwlMjB3b3JrZXJ8ZW58MHx8fHwxNzY4NzY0ODU5fDA&ixlib=rb-4.1.0&q=85"
-                alt="Installation professionnelle"
+                src="https://images.pexels.com/photos/6124239/pexels-photo-6124239.jpeg"
+                alt="Installation isolation combles"
                 className="w-full md:w-1/2 rounded-xl object-cover h-64"
               />
               <div className="flex-1">
                 <h3 className="text-2xl font-bold mb-4" style={{ fontFamily: 'Outfit, sans-serif', color: '#1C1917' }}>
-                  Matériaux de qualité supérieure
+                  Nos Solutions d'Isolation
                 </h3>
                 <p className="text-stone-600 leading-relaxed mb-6">
-                  Nous utilisons uniquement des isolants certifiés (laine de verre, laine de roche, ouate de cellulose) avec une résistance thermique optimale (R≥7 m².K/W pour les combles).
+                  Nous proposons deux méthodes d'isolation professionnelle pour les combles perdus, utilisant des matériaux certifiés ACERMI pour une efficacité maximale.
                 </p>
-                <ul className="space-y-3">
-                  <li className="flex items-center gap-2 text-stone-600">
+                <div className="space-y-4">
+                  <div className="bg-green-50 rounded-xl p-4 border border-green-200">
+                    <h4 className="font-semibold text-green-900 mb-2" style={{ fontFamily: 'Outfit, sans-serif' }}>
+                      Isolation par DÉROULÉ
+                    </h4>
+                    <p className="text-sm text-stone-600">
+                      Marque URSA SOUFL'R ROLL K280 • Certification ACERMI 03/058/087
+                    </p>
+                  </div>
+                  <div className="bg-green-50 rounded-xl p-4 border border-green-200">
+                    <h4 className="font-semibold text-green-900 mb-2" style={{ fontFamily: 'Outfit, sans-serif' }}>
+                      Isolation par SOUFFLAGE
+                    </h4>
+                    <p className="text-sm text-stone-600">
+                      Marque URSA SOUFL'R 47 • Certification ACERMI 14/D/58/950
+                    </p>
+                  </div>
+                  <div className="flex items-center gap-2 text-stone-600 pt-2">
                     <Check className="w-5 h-5 text-green-700" />
-                    Matériaux écologiques et durables
-                  </li>
-                  <li className="flex items-center gap-2 text-stone-600">
-                    <Check className="w-5 h-5 text-green-700" />
-                    Installation par artisans RGE certifiés
-                  </li>
-                  <li className="flex items-center gap-2 text-stone-600">
-                    <Check className="w-5 h-5 text-green-700" />
-                    Garantie décennale incluse
-                  </li>
-                </ul>
+                    <span className="text-sm">Installation par artisans RGE certifiés - Garantie décennale incluse</span>
+                  </div>
+                </div>
               </div>
             </div>
           </div>
