@@ -473,6 +473,192 @@ const Home = () => {
         </div>
       </section>
 
+      {/* Section Témoignages et Certificats - DÉPLACÉE AVANT FAQ */}
+      <section className="py-24 px-4 sm:px-6 lg:px-8 bg-gradient-to-b from-stone-50 to-white" data-testid="testimonials-section">
+        <div className="max-w-7xl mx-auto">
+          <div className="text-center mb-16">
+            <h2 
+              className="text-4xl sm:text-5xl font-bold mb-4"
+              style={{ fontFamily: 'Outfit, sans-serif', color: '#1C1917', textWrap: 'balance' }}
+            >
+              Nos clients nous font confiance
+            </h2>
+            <p className="text-xl text-stone-600 max-w-2xl mx-auto">
+              Plus de 2 500 familles satisfaites depuis 2010
+            </p>
+          </div>
+
+          <div className="grid md:grid-cols-3 gap-8 mb-12">
+            {/* Avis 1 - CHEHLAFI A. avec 2 images */}
+            <div className="bg-white border border-stone-100 rounded-2xl p-6 shadow-lg hover:shadow-xl transition-all">
+              <div className="flex mb-4">
+                {[1,2,3,4,5].map(star => (
+                  <svg key={star} className="w-5 h-5 text-amber-500" fill="currentColor" viewBox="0 0 20 20">
+                    <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+                  </svg>
+                ))}
+              </div>
+              
+              <div className="grid grid-cols-2 gap-2 mb-4">
+                <img 
+                  src="https://customer-assets.emergentagent.com/job_isolation-euro/artifacts/aus0b30c_97.png" 
+                  alt="Installation isolation" 
+                  className="w-full h-32 object-cover rounded-lg"
+                />
+                <img 
+                  src="https://customer-assets.emergentagent.com/job_isolation-euro/artifacts/ivg2kxs0_97.jpg" 
+                  alt="Installation isolation" 
+                  className="w-full h-32 object-cover rounded-lg"
+                />
+              </div>
+
+              <p className="text-stone-600 mb-4 italic">
+                "J'avais peur de l'arnaque au début mais franchement nickel. Ils sont venus à l'heure et ont fini en une matinée. Top."
+              </p>
+              <div className="flex items-center gap-3 mb-3">
+                <div className="w-10 h-10 rounded-full bg-green-100 flex items-center justify-center text-green-700 font-bold">
+                  CA
+                </div>
+                <div>
+                  <p className="font-semibold text-sm">CHEHLAFI A.</p>
+                  <p className="text-xs text-stone-500">Lyon - Janvier 2025</p>
+                </div>
+              </div>
+              <div className="flex items-center gap-2 pt-2 border-t border-stone-100">
+                <Check className="w-4 h-4 text-green-700" />
+                <span className="text-xs text-green-700 font-medium">Avis vérifié par l'administration</span>
+              </div>
+            </div>
+
+            {/* Avis 2 - ORCHEL R. avec 2 images */}
+            <div className="bg-white border border-stone-100 rounded-2xl p-6 shadow-lg hover:shadow-xl transition-all">
+              <div className="flex mb-4">
+                {[1,2,3,4,5].map(star => (
+                  <svg key={star} className="w-5 h-5 text-amber-500" fill="currentColor" viewBox="0 0 20 20">
+                    <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+                  </svg>
+                ))}
+              </div>
+              
+              <div className="grid grid-cols-2 gap-2 mb-4">
+                <img 
+                  src="https://customer-assets.emergentagent.com/job_isolation-euro/artifacts/y4corwmi_22.jpg" 
+                  alt="Installation isolation" 
+                  className="w-full h-32 object-cover rounded-lg"
+                />
+                <img 
+                  src="https://customer-assets.emergentagent.com/job_isolation-euro/artifacts/pfj6cscg_2.jpg" 
+                  alt="Installation isolation" 
+                  className="w-full h-32 object-cover rounded-lg"
+                />
+              </div>
+
+              <p className="text-stone-600 mb-4 italic">
+                "Dossier facile à monter et équipe sympa sur place. J'ai bien payé 1€ comme prévu donc je recommande."
+              </p>
+              <div className="flex items-center gap-3 mb-3">
+                <div className="w-10 h-10 rounded-full bg-green-100 flex items-center justify-center text-green-700 font-bold">
+                  OR
+                </div>
+                <div>
+                  <p className="font-semibold text-sm">ORCHEL R.</p>
+                  <p className="text-xs text-stone-500">Toulouse - Décembre 2024</p>
+                </div>
+              </div>
+              <div className="flex items-center gap-2 pt-2 border-t border-stone-100">
+                <Check className="w-4 h-4 text-green-700" />
+                <span className="text-xs text-green-700 font-medium">Avis vérifié par l'administration</span>
+              </div>
+            </div>
+
+            {/* Avis 3 - SABAS J. sans images */}
+            <div className="bg-white border border-stone-100 rounded-2xl p-6 shadow-lg hover:shadow-xl transition-all">
+              <div className="flex mb-4">
+                {[1,2,3,4,5].map(star => (
+                  <svg key={star} className="w-5 h-5 text-amber-500" fill="currentColor" viewBox="0 0 20 20">
+                    <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+                  </svg>
+                ))}
+              </div>
+              <p className="text-stone-600 mb-4 italic">
+                "Vraiment efficace pour le froid. Ils ont laissé le chantier propre en partant, merci à l'équipe."
+              </p>
+              <div className="flex items-center gap-3 mb-3">
+                <div className="w-10 h-10 rounded-full bg-green-100 flex items-center justify-center text-green-700 font-bold">
+                  SJ
+                </div>
+                <div>
+                  <p className="font-semibold text-sm">SABAS J.</p>
+                  <p className="text-xs text-stone-500">Nantes - Novembre 2024</p>
+                </div>
+              </div>
+              <div className="flex items-center gap-2 pt-2 border-t border-stone-100">
+                <Check className="w-4 h-4 text-green-700" />
+                <span className="text-xs text-green-700 font-medium">Avis vérifié par l'administration</span>
+              </div>
+            </div>
+          </div>
+
+          {/* Bouton pour ajouter un avis */}
+          <div className="text-center mb-16">
+            <Button
+              onClick={() => setShowReviewModal(true)}
+              className="bg-green-700 hover:bg-green-800 text-white rounded-full px-8 py-4"
+              data-testid="add-review-button"
+            >
+              Ajouter mon avis
+            </Button>
+          </div>
+
+          {/* Certificats et garanties */}
+          <div className="bg-white border border-stone-100 rounded-2xl p-8 shadow-xl">
+            <h3 className="text-2xl font-bold text-center mb-8" style={{ fontFamily: 'Outfit, sans-serif', color: '#1C1917' }}>
+              Nos Certifications et Garanties
+            </h3>
+            <div className="grid md:grid-cols-4 gap-8">
+              <div className="text-center">
+                <div className="bg-green-100 w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-4">
+                  <Shield className="w-10 h-10 text-green-700" />
+                </div>
+                <h4 className="font-semibold mb-2" style={{ fontFamily: 'Outfit, sans-serif' }}>RGE Certifié</h4>
+                <p className="text-sm text-stone-600">Reconnu Garant de l'Environnement</p>
+              </div>
+              
+              <div className="text-center">
+                <div className="bg-green-100 w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-4">
+                  <Award className="w-10 h-10 text-green-700" />
+                </div>
+                <h4 className="font-semibold mb-2" style={{ fontFamily: 'Outfit, sans-serif' }}>Garantie Décennale</h4>
+                <p className="text-sm text-stone-600">Protection assurance 10 ans</p>
+              </div>
+              
+              <div className="text-center">
+                <div className="bg-green-100 w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-4">
+                  <Check className="w-10 h-10 text-green-700" />
+                </div>
+                <h4 className="font-semibold mb-2" style={{ fontFamily: 'Outfit, sans-serif' }}>ACERMI</h4>
+                <p className="text-sm text-stone-600">Matériaux certifiés qualité</p>
+              </div>
+              
+              <div className="text-center">
+                <div className="bg-green-100 w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-4">
+                  <Leaf className="w-10 h-10 text-green-700" />
+                </div>
+                <h4 className="font-semibold mb-2" style={{ fontFamily: 'Outfit, sans-serif' }}>Éco-responsable</h4>
+                <p className="text-sm text-stone-600">Engagement environnemental</p>
+              </div>
+            </div>
+            
+            <div className="mt-8 text-center">
+              <p className="text-sm text-stone-500 italic">
+                Toutes nos installations sont couvertes par une assurance responsabilité civile professionnelle et une garantie décennale. 
+                Nos artisans sont certifiés RGE et formés régulièrement aux dernières normes en vigueur.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* FAQ Section */}
       <section id="faq" className="py-24 px-4 sm:px-6 lg:px-8 bg-white" data-testid="faq-section">
         <div className="max-w-4xl mx-auto">
