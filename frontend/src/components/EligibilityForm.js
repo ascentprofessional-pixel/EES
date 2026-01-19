@@ -1,6 +1,6 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Home, Building2, Calendar, Ruler, MapPin, Users, DollarSign, User, Mail, Phone } from 'lucide-react';
+import { Home, Building2, Calendar, Ruler, MapPin, Users, DollarSign, User, Mail, Phone, CheckCircle, AlertCircle } from 'lucide-react';
 import { Button } from './ui/button';
 import { Input } from './ui/input';
 import { Label } from './ui/label';
@@ -11,10 +11,53 @@ import axios from 'axios';
 const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
 const API = `${BACKEND_URL}/api`;
 
+// Helper function to check eligibility locally (same logic as backend)
+const checkEligibilityLocal = (annual_income, occupants, zone, construction_year) => {
+  // Le logement doit avoir plus de 2 ans
+  if (construction_year && new Date().getFullYear() - construction_year < 2) {
+    return false;
+  }
+  
+  // Barèmes ANAH 2025 pour revenus très modestes (Province)
+  const income_thresholds_province = {
+    1: 16470,
+    2: 24145,
+    3: 29060,
+    4: 33930,
+    5: 38810,
+  };
+  
+  // Barèmes ANAH 2025 pour revenus très modestes (Île-de-France)
+  const income_thresholds_idf = {
+    1: 22460,
+    2: 32970,
+    3: 39650,
+    4: 46340,
+    5: 53030,
+  };
+  
+  // Sélectionner le bon barème
+  const thresholds = zone === "ile_de_france" ? income_thresholds_idf : income_thresholds_province;
+  
+  // Ajustement pour plus de 5 occupants
+  let threshold;
+  if (occupants > 5) {
+    const base_threshold = thresholds[5];
+    const extra_per_person = zone === "ile_de_france" ? 6670 : 4770;
+    threshold = base_threshold + (occupants - 5) * extra_per_person;
+  } else {
+    threshold = thresholds[occupants] || thresholds[5];
+  }
+  
+  // Vérifier si le revenu est inférieur au seuil
+  return annual_income <= threshold;
+};
+
 export const EligibilityForm = ({ onClose }) => {
   const [step, setStep] = useState(1);
   const [loading, setLoading] = useState(false);
   const [result, setResult] = useState(null);
+  const [isEligible, setIsEligible] = useState(null);
   
   const [formData, setFormData] = useState({
     housing_type: '',
@@ -34,6 +77,19 @@ export const EligibilityForm = ({ onClose }) => {
   const updateFormData = (field, value) => {
     setFormData(prev => ({ ...prev, [field]: value }));
   };
+
+  // Check eligibility when step 3 is completed
+  useEffect(() => {
+    if (step === 4 && formData.annual_income && formData.occupants && formData.zone) {
+      const eligible = checkEligibilityLocal(
+        parseInt(formData.annual_income),
+        parseInt(formData.occupants),
+        formData.zone,
+        formData.construction_year ? parseInt(formData.construction_year) : null
+      );
+      setIsEligible(eligible);
+    }
+  }, [step, formData.annual_income, formData.occupants, formData.zone, formData.construction_year]);
 
   const nextStep = () => {
     if (step < 4) setStep(step + 1);
@@ -320,12 +376,35 @@ export const EligibilityForm = ({ onClose }) => {
                 exit={{ opacity: 0, x: -20 }}
                 className="space-y-6"
               >
+                {/* Eligibility Status Banner */}
+                {isEligible !== null && (
+                  <div className={`p-6 rounded-2xl ${isEligible ? 'bg-green-50 border-2 border-green-700' : 'bg-amber-50 border-2 border-amber-600'}`}>
+                    <div className="flex items-start gap-4">
+                      {isEligible ? (
+                        <CheckCircle className="w-8 h-8 text-green-700 flex-shrink-0 mt-1" />
+                      ) : (
+                        <AlertCircle className="w-8 h-8 text-amber-600 flex-shrink-0 mt-1" />
+                      )}
+                      <div>
+                        <h3 className="text-xl font-bold mb-2" style={{ fontFamily: 'Outfit, sans-serif', color: isEligible ? '#166534' : '#D97706' }}>
+                          {isEligible ? 'Félicitations ! Vous êtes éligible' : 'Éligibilité partielle'}
+                        </h3>
+                        <p className="text-sm" style={{ fontFamily: 'DM Sans, sans-serif', color: isEligible ? '#166534' : '#92400E' }}>
+                          {isEligible 
+                            ? 'Vous pouvez bénéficier de l\'isolation à 1€. Complétez vos coordonnées pour être recontacté sous 48h.'
+                            : 'Vous pourriez être éligible à des aides partielles. Nos conseillers étudieront votre dossier pour vous proposer la meilleure solution.'}
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+                )}
+
                 <div>
                   <h2 className="text-3xl font-bold mb-2" style={{ fontFamily: 'Outfit, sans-serif', color: '#1C1917' }}>
                     Vos Coordonnées
                   </h2>
                   <p className="text-stone-600" style={{ fontFamily: 'DM Sans, sans-serif' }}>
-                    Pour vous recontacter avec les résultats
+                    Pour vous recontacter avec les détails de votre offre
                   </p>
                 </div>
 
@@ -441,7 +520,7 @@ export const EligibilityForm = ({ onClose }) => {
 
                 <div>
                   <h2 className="text-3xl font-bold mb-2" style={{ fontFamily: 'Outfit, sans-serif', color: '#1C1917' }} data-testid="result-title">
-                    {result.is_eligible ? 'Félicitations !' : 'Éligibilité partielle'}
+                    {result.is_eligible ? 'Demande envoyée !' : 'Demande reçue'}
                   </h2>
                   <p className="text-stone-600 text-lg" style={{ fontFamily: 'DM Sans, sans-serif' }} data-testid="result-message">
                     {result.is_eligible
@@ -514,7 +593,7 @@ export const EligibilityForm = ({ onClose }) => {
                   className="flex-1 bg-green-700 hover:bg-green-800 text-white rounded-full px-6 py-6"
                   data-testid="submit-form-button"
                 >
-                  {loading ? 'Vérification...' : 'Vérifier mon éligibilité'}
+                  {loading ? 'Envoi en cours...' : 'Envoyer ma demande'}
                 </Button>
               )}
             </div>
