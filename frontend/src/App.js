@@ -739,7 +739,7 @@ const Home = () => {
             <div>
               <Logo className="mb-4" />
               <p className="text-stone-400 text-sm">
-                Expert en isolation thermique et rénovation énergétique depuis 2012. Installation la plus rapide du marché.
+                Expert en isolation thermique et rénovation énergétique depuis 2012.
               </p>
             </div>
             
