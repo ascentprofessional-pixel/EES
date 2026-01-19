@@ -4,6 +4,7 @@ import { BrowserRouter, Routes, Route } from 'react-router-dom';
 import { Logo } from './components/Logo';
 import { EligibilityForm } from './components/EligibilityForm';
 import { AddReviewModal } from './components/AddReviewModal';
+import { LogoDownload } from './components/LogoDownload';
 import { 
   Home as HomeIcon, 
   Check, 
