@@ -817,8 +817,26 @@ const Home = () => {
         </div>
       </footer>
 
+      {/* Bouton WhatsApp Flottant */}
+      <a
+        href="https://wa.me/33123456789?text=Bonjour,%20je%20suis%20intéressé%20par%20l'isolation%20à%201€"
+        target="_blank"
+        rel="noopener noreferrer"
+        className="fixed bottom-6 right-6 bg-green-500 hover:bg-green-600 text-white rounded-full p-4 shadow-2xl hover:shadow-3xl transition-all duration-300 z-50 flex items-center justify-center group"
+        data-testid="whatsapp-button"
+        aria-label="Contactez-nous sur WhatsApp"
+      >
+        <MessageCircle className="w-7 h-7" />
+        <span className="absolute right-full mr-3 bg-stone-900 text-white px-4 py-2 rounded-lg text-sm whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none">
+          Discutez avec nous
+        </span>
+      </a>
+
       {/* Form Modal */}
       {showForm && <EligibilityForm onClose={() => setShowForm(false)} />}
+      
+      {/* Review Modal */}
+      {showReviewModal && <AddReviewModal onClose={() => setShowReviewModal(false)} />}
     </div>
   );
 };
