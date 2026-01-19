@@ -787,7 +787,7 @@ const Home = () => {
           </div>
           
           <div className="border-t border-stone-800 pt-8 text-center text-stone-400 text-sm">
-            <p>© 2025 Eco Energy System. Tous droits réservés.</p>
+            <p>© 2026 Eco Energy System. Tous droits réservés.</p>
           </div>
         </div>
       </footer>
