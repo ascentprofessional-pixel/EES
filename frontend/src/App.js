@@ -489,7 +489,7 @@ const Home = () => {
           </div>
 
           <div className="grid md:grid-cols-3 gap-8 mb-12">
-            {/* Avis 1 - CHEHLAFI A. avec 2 images */}
+            {/* Avis 1 - CHEHLAFI A. sans images */}
             <div className="bg-white border border-stone-100 rounded-2xl p-6 shadow-lg hover:shadow-xl transition-all">
               <div className="flex mb-4">
                 {[1,2,3,4,5].map(star => (
@@ -497,19 +497,6 @@ const Home = () => {
                     <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
                   </svg>
                 ))}
-              </div>
-              
-              <div className="grid grid-cols-2 gap-2 mb-4">
-                <img 
-                  src="https://customer-assets.emergentagent.com/job_isolation-euro/artifacts/aus0b30c_97.png" 
-                  alt="Installation isolation" 
-                  className="w-full h-32 object-cover rounded-lg"
-                />
-                <img 
-                  src="https://customer-assets.emergentagent.com/job_isolation-euro/artifacts/ivg2kxs0_97.jpg" 
-                  alt="Installation isolation" 
-                  className="w-full h-32 object-cover rounded-lg"
-                />
               </div>
 
               <p className="text-stone-600 mb-4 italic">
@@ -530,7 +517,7 @@ const Home = () => {
               </div>
             </div>
 
-            {/* Avis 2 - ORCHEL R. avec 2 images */}
+            {/* Avis 2 - ORCHEL R. sans images */}
             <div className="bg-white border border-stone-100 rounded-2xl p-6 shadow-lg hover:shadow-xl transition-all">
               <div className="flex mb-4">
                 {[1,2,3,4,5].map(star => (
@@ -538,19 +525,6 @@ const Home = () => {
                     <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
                   </svg>
                 ))}
-              </div>
-              
-              <div className="grid grid-cols-2 gap-2 mb-4">
-                <img 
-                  src="https://customer-assets.emergentagent.com/job_isolation-euro/artifacts/y4corwmi_22.jpg" 
-                  alt="Installation isolation" 
-                  className="w-full h-32 object-cover rounded-lg"
-                />
-                <img 
-                  src="https://customer-assets.emergentagent.com/job_isolation-euro/artifacts/pfj6cscg_2.jpg" 
-                  alt="Installation isolation" 
-                  className="w-full h-32 object-cover rounded-lg"
-                />
               </div>
 
               <p className="text-stone-600 mb-4 italic">
