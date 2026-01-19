@@ -154,12 +154,6 @@ const Home = () => {
                 className="rounded-2xl shadow-2xl w-full h-[500px] object-cover"
                 data-testid="hero-image"
               />
-              
-              {/* Badge rapidité */}
-              <div className="absolute top-6 right-6 bg-amber-500 text-white px-6 py-3 rounded-full shadow-2xl font-bold text-sm animate-pulse">
-                ⚡ Installation la + rapide du marché
-              </div>
-              
               <div className="absolute -bottom-6 -left-6 bg-white rounded-2xl shadow-xl p-6 max-w-xs">
                 <div className="flex items-center gap-4">
                   <div className="bg-green-100 p-3 rounded-xl">
