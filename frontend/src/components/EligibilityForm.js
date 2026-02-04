@@ -250,7 +250,7 @@ export const EligibilityForm = ({ onClose }) => {
                         </h3>
                         <p className="text-sm" style={{ color: isEligible ? '#166534' : '#92400E' }}>
                           {isEligible 
-                            ? 'Vous pouvez bénéficier des aides maximales pour couvrir vos travaux. Complétez vos coordonnées pour être recontacté sous 48h.'
+                            ? 'Vous pouvez bénéficier des aides maximales pour couvrir vos travaux. Complétez vos coordonnées pour être recontacté en moins de 24h.'
                             : 'Vous pourriez être éligible à des aides partielles. Nos conseillers étudieront votre dossier.'}
                         </p>
                       </div>

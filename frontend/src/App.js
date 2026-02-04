@@ -120,7 +120,16 @@ const Home = () => {
                   <span className="bg-green-700 text-white px-3 rounded-lg">prise en charge</span>
                 </span>
                 <br />
-                <span className="text-green-700">jusqu'à 100%</span>
+                <span className="relative inline-block mt-2">
+                  <span className="bg-gradient-to-r from-green-600 to-green-700 bg-clip-text text-transparent">jusqu'à</span>
+                  {' '}
+                  <span className="relative">
+                    <span className="text-amber-500 font-black">100%</span>
+                    <svg className="absolute -bottom-2 left-0 w-full" height="10" viewBox="0 0 100 10" preserveAspectRatio="none">
+                      <path d="M0,5 Q25,0 50,5 T100,5" fill="none" stroke="#F59E0B" strokeWidth="4"/>
+                    </svg>
+                  </span>
+                </span>
               </h1>
 
               <p className="text-xl text-stone-600 leading-relaxed" data-testid="hero-description">
