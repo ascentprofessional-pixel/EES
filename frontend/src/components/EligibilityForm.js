@@ -17,6 +17,21 @@ const getZoneFromPostalCode = (postalCode) => {
   return 'province';
 };
 
+// Zone climatique H1 = Nord et Est de la France (plus froid = plus d'aides)
+const getClimaticZone = (postalCode) => {
+  const code = parseInt(postalCode.substring(0, 2));
+  // Zone H1 : départements du Nord, Est, Centre-Est, Île-de-France
+  const zoneH1 = [1, 2, 3, 7, 8, 10, 14, 15, 18, 21, 23, 25, 27, 28, 36, 37, 38, 39, 41, 42, 43, 45, 
+                  51, 52, 54, 55, 57, 58, 59, 60, 61, 62, 63, 67, 68, 69, 70, 71, 73, 74, 75, 76, 
+                  77, 78, 80, 88, 89, 90, 91, 92, 93, 94, 95];
+  if (zoneH1.includes(code)) return 'H1';
+  // Zone H2 : Ouest et Sud-Ouest
+  const zoneH2 = [16, 17, 19, 22, 24, 29, 33, 35, 40, 44, 47, 49, 50, 53, 56, 64, 65, 72, 79, 85, 86, 87];
+  if (zoneH2.includes(code)) return 'H2';
+  // Zone H3 : Méditerranée
+  return 'H3';
+};
+
 const checkEligibilityLocal = (annual_income, occupants, postal_code, construction_year, housing_type) => {
   if (housing_type !== 'maison') return false;
   if (construction_year && new Date().getFullYear() - construction_year < 2) return false;
@@ -43,6 +58,7 @@ export const EligibilityForm = ({ onClose }) => {
   const [loading, setLoading] = useState(false);
   const [result, setResult] = useState(null);
   const [isEligible, setIsEligible] = useState(null);
+  const [climaticZone, setClimaticZone] = useState(null);
   
   const [formData, setFormData] = useState({
     housing_type: '', ownership_status: '', construction_year: '', surface: '',
