@@ -1,0 +1,165 @@
+import React, { useState } from 'react';
+import { X, Phone, Mail, MapPin, User, Home } from 'lucide-react';
+import { Button } from './ui/button';
+import { Input } from './ui/input';
+import { Textarea } from './ui/textarea';
+import { Label } from './ui/label';
+import axios from 'axios';
+
+const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
+const API = `${BACKEND_URL}/api`;
+
+export const DevisModal = ({ onClose }) => {
+  const [loading, setLoading] = useState(false);
+  const [submitted, setSubmitted] = useState(false);
+  const [formData, setFormData] = useState({
+    name: '',
+    email: '',
+    phone: '',
+    address: '',
+    message: ''
+  });
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    setLoading(true);
+    
+    try {
+      await axios.post(`${API}/contact`, formData);
+      setSubmitted(true);
+    } catch (error) {
+      console.error('Erreur:', error);
+      alert('Une erreur est survenue. Veuillez réessayer.');
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  if (submitted) {
+    return (
+      <div className="fixed inset-0 bg-black/50 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+        <div className="bg-white rounded-2xl w-full max-w-md p-8 text-center">
+          <div className="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
+            <svg className="w-8 h-8 text-green-700" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
+            </svg>
+          </div>
+          <h2 className="text-2xl font-bold mb-2" style={{ fontFamily: 'Outfit, sans-serif' }}>Demande envoyée !</h2>
+          <p className="text-stone-600 mb-6">Notre équipe va vous contacter rapidement pour établir votre devis personnalisé gratuit.</p>
+          <Button onClick={onClose} className="bg-green-700 hover:bg-green-800 text-white rounded-full px-8 py-3">
+            Fermer
+          </Button>
+        </div>
+      </div>
+    );
+  }
+
+  return (
+    <div className="fixed inset-0 bg-black/50 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+      <div className="bg-white rounded-2xl w-full max-w-md p-8 relative max-h-[90vh] overflow-y-auto">
+        <button onClick={onClose} className="absolute top-4 right-4 text-stone-400 hover:text-stone-600">
+          <X className="w-6 h-6" />
+        </button>
+
+        <h2 className="text-3xl font-bold mb-2" style={{ fontFamily: 'Outfit, sans-serif', color: '#1C1917' }}>
+          Demander mon devis
+        </h2>
+        <p className="text-stone-600 mb-6" style={{ fontFamily: 'DM Sans, sans-serif' }}>
+          Devis personnalisé, gratuit et sans engagement
+        </p>
+
+        <form onSubmit={handleSubmit} className="space-y-4">
+          <div>
+            <Label htmlFor="name" className="flex items-center gap-2 mb-2">
+              <User className="w-4 h-4 text-green-700" />
+              Nom complet *
+            </Label>
+            <Input
+              id="name"
+              type="text"
+              placeholder="Jean Dupont"
+              value={formData.name}
+              onChange={(e) => setFormData({ ...formData, name: e.target.value })}
+              required
+              className="rounded-xl"
+            />
+          </div>
+
+          <div>
+            <Label htmlFor="email" className="flex items-center gap-2 mb-2">
+              <Mail className="w-4 h-4 text-green-700" />
+              Email *
+            </Label>
+            <Input
+              id="email"
+              type="email"
+              placeholder="jean.dupont@example.com"
+              value={formData.email}
+              onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+              required
+              className="rounded-xl"
+            />
+          </div>
+
+          <div>
+            <Label htmlFor="phone" className="flex items-center gap-2 mb-2">
+              <Phone className="w-4 h-4 text-green-700" />
+              Téléphone *
+            </Label>
+            <Input
+              id="phone"
+              type="tel"
+              placeholder="06 12 34 56 78"
+              value={formData.phone}
+              onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
+              required
+              className="rounded-xl"
+            />
+          </div>
+
+          <div>
+            <Label htmlFor="address" className="flex items-center gap-2 mb-2">
+              <MapPin className="w-4 h-4 text-green-700" />
+              Adresse / Code postal *
+            </Label>
+            <Input
+              id="address"
+              type="text"
+              placeholder="69001 Lyon"
+              value={formData.address}
+              onChange={(e) => setFormData({ ...formData, address: e.target.value })}
+              required
+              className="rounded-xl"
+            />
+          </div>
+
+          <div>
+            <Label htmlFor="message" className="flex items-center gap-2 mb-2">
+              <Home className="w-4 h-4 text-green-700" />
+              Votre projet (optionnel)
+            </Label>
+            <Textarea
+              id="message"
+              placeholder="Décrivez votre projet d'isolation..."
+              value={formData.message}
+              onChange={(e) => setFormData({ ...formData, message: e.target.value })}
+              className="rounded-xl min-h-[80px]"
+            />
+          </div>
+
+          <Button
+            type="submit"
+            disabled={loading}
+            className="w-full bg-green-700 hover:bg-green-800 text-white rounded-full px-8 py-6 text-lg font-medium"
+          >
+            {loading ? 'Envoi...' : 'Envoyer ma demande'}
+          </Button>
+        </form>
+
+        <p className="text-xs text-stone-500 text-center mt-4">
+          Notre équipe vous répond rapidement. Devis personnalisé, gratuit et sans engagement.
+        </p>
+      </div>
+    </div>
+  );
+};
