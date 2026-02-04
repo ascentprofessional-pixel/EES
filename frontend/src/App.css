@@ -14,6 +14,7 @@ html {
 button {
   font-family: 'DM Sans', sans-serif;
   cursor: pointer;
+  transition: all 0.2s ease;
 }
 
 h1, h2, h3, h4, h5, h6 {
@@ -22,6 +23,31 @@ h1, h2, h3, h4, h5, h6 {
 
 input, textarea, select {
   font-family: 'DM Sans', sans-serif;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+/* Smooth transitions for all interactive elements */
+a, button, .card, [class*="hover:"] {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Smooth image loading */
+img {
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+img:hover {
+  transform: scale(1.02);
+}
+
+/* Cards smooth hover */
+.shadow-lg {
+  transition: box-shadow 0.3s ease, transform 0.3s ease;
+}
+
+/* Modal backdrop smooth */
+.backdrop-blur-sm {
+  transition: backdrop-filter 0.3s ease;
 }
 
 @keyframes fadeIn {
@@ -35,6 +61,43 @@ input, textarea, select {
   }
 }
 
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes scaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
 .animate-fadeIn {
   animation: fadeIn 0.6s ease-out forwards;
 }
+
+.animate-slideUp {
+  animation: slideUp 0.5s ease-out forwards;
+}
+
+.animate-scaleIn {
+  animation: scaleIn 0.3s ease-out forwards;
+}
+
+/* Staggered animations for lists */
+.stagger-1 { animation-delay: 0.1s; }
+.stagger-2 { animation-delay: 0.2s; }
+.stagger-3 { animation-delay: 0.3s; }
+.stagger-4 { animation-delay: 0.4s; }
+
