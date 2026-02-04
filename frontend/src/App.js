@@ -582,7 +582,7 @@ const Home = () => {
               </div>
             </div>
 
-            {/* Avis 2 - ORCHEL R. avec 2 images avant/après */}
+            {/* Avis 2 - ORCHEL R. avec 2 images cliquables */}
             <div className="bg-white border border-stone-100 rounded-2xl p-6 shadow-lg hover:shadow-xl transition-all">
               <div className="flex mb-4">
                 {[1,2,3,4,5].map(star => (
@@ -593,22 +593,18 @@ const Home = () => {
               </div>
               
               <div className="grid grid-cols-2 gap-2 mb-4">
-                <div className="relative">
-                  <img 
-                    src="https://customer-assets.emergentagent.com/job_10e1dd02-ee26-4b3a-aafc-974144d1a14d/artifacts/6otc0lsz_b9c8d1c2-6b44-4320-a6bb-c2ca3144f63d.jpg" 
-                    alt="Avant isolation" 
-                    className="w-full h-32 object-cover rounded-lg"
-                  />
-                  <span className="absolute top-2 left-2 bg-red-500 text-white text-xs px-2 py-1 rounded">Avant</span>
-                </div>
-                <div className="relative">
-                  <img 
-                    src="https://customer-assets.emergentagent.com/job_10e1dd02-ee26-4b3a-aafc-974144d1a14d/artifacts/tuvyr30i_e75e316a-01dd-449d-9f9b-b751a6d1d0db.jpg" 
-                    alt="Après isolation" 
-                    className="w-full h-32 object-cover rounded-lg"
-                  />
-                  <span className="absolute top-2 left-2 bg-green-500 text-white text-xs px-2 py-1 rounded">Après</span>
-                </div>
+                <img 
+                  src="https://customer-assets.emergentagent.com/job_10e1dd02-ee26-4b3a-aafc-974144d1a14d/artifacts/6otc0lsz_b9c8d1c2-6b44-4320-a6bb-c2ca3144f63d.jpg" 
+                  alt="Photo travaux 1" 
+                  className="w-full h-32 object-cover rounded-lg cursor-pointer hover:opacity-90 transition-opacity"
+                  onClick={() => setLightboxImage("https://customer-assets.emergentagent.com/job_10e1dd02-ee26-4b3a-aafc-974144d1a14d/artifacts/6otc0lsz_b9c8d1c2-6b44-4320-a6bb-c2ca3144f63d.jpg")}
+                />
+                <img 
+                  src="https://customer-assets.emergentagent.com/job_10e1dd02-ee26-4b3a-aafc-974144d1a14d/artifacts/tuvyr30i_e75e316a-01dd-449d-9f9b-b751a6d1d0db.jpg" 
+                  alt="Photo travaux 2" 
+                  className="w-full h-32 object-cover rounded-lg cursor-pointer hover:opacity-90 transition-opacity"
+                  onClick={() => setLightboxImage("https://customer-assets.emergentagent.com/job_10e1dd02-ee26-4b3a-aafc-974144d1a14d/artifacts/tuvyr30i_e75e316a-01dd-449d-9f9b-b751a6d1d0db.jpg")}
+                />
               </div>
 
               <p className="text-stone-600 mb-4 italic">
@@ -629,7 +625,7 @@ const Home = () => {
               </div>
             </div>
 
-            {/* Avis 3 - SABAS J. avec 2 images avant/après */}
+            {/* Avis 3 - SABAS J. avec 2 images cliquables */}
             <div className="bg-white border border-stone-100 rounded-2xl p-6 shadow-lg hover:shadow-xl transition-all">
               <div className="flex mb-4">
                 {[1,2,3,4,5].map(star => (
@@ -640,22 +636,18 @@ const Home = () => {
               </div>
               
               <div className="grid grid-cols-2 gap-2 mb-4">
-                <div className="relative">
-                  <img 
-                    src="https://customer-assets.emergentagent.com/job_10e1dd02-ee26-4b3a-aafc-974144d1a14d/artifacts/joh3l57x_1-13%20-%20Modifie%CC%81.jpg" 
-                    alt="Avant isolation" 
-                    className="w-full h-32 object-cover rounded-lg"
-                  />
-                  <span className="absolute top-2 left-2 bg-red-500 text-white text-xs px-2 py-1 rounded">Avant</span>
-                </div>
-                <div className="relative">
-                  <img 
-                    src="https://customer-assets.emergentagent.com/job_10e1dd02-ee26-4b3a-aafc-974144d1a14d/artifacts/szlt50dz_c801e76d-fca0-453d-9c05-5ff9e4acfe99.jpg" 
-                    alt="Après isolation" 
-                    className="w-full h-32 object-cover rounded-lg"
-                  />
-                  <span className="absolute top-2 left-2 bg-green-500 text-white text-xs px-2 py-1 rounded">Après</span>
-                </div>
+                <img 
+                  src="https://customer-assets.emergentagent.com/job_10e1dd02-ee26-4b3a-aafc-974144d1a14d/artifacts/joh3l57x_1-13%20-%20Modifie%CC%81.jpg" 
+                  alt="Photo travaux 1" 
+                  className="w-full h-32 object-cover rounded-lg cursor-pointer hover:opacity-90 transition-opacity"
+                  onClick={() => setLightboxImage("https://customer-assets.emergentagent.com/job_10e1dd02-ee26-4b3a-aafc-974144d1a14d/artifacts/joh3l57x_1-13%20-%20Modifie%CC%81.jpg")}
+                />
+                <img 
+                  src="https://customer-assets.emergentagent.com/job_10e1dd02-ee26-4b3a-aafc-974144d1a14d/artifacts/szlt50dz_c801e76d-fca0-453d-9c05-5ff9e4acfe99.jpg" 
+                  alt="Photo travaux 2" 
+                  className="w-full h-32 object-cover rounded-lg cursor-pointer hover:opacity-90 transition-opacity"
+                  onClick={() => setLightboxImage("https://customer-assets.emergentagent.com/job_10e1dd02-ee26-4b3a-aafc-974144d1a14d/artifacts/szlt50dz_c801e76d-fca0-453d-9c05-5ff9e4acfe99.jpg")}
+                />
               </div>
 
               <p className="text-stone-600 mb-4 italic">
