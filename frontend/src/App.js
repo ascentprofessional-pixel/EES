@@ -156,7 +156,7 @@ const Home = () => {
               {/* Trust badges */}
               <div className="flex flex-wrap items-center gap-4 sm:gap-6 pt-4">
                 <div className="flex items-center gap-2 text-sm text-stone-600">
-                  <div className="bg-amber-500 text-white p-2 rounded-lg">
+                  <div className="bg-green-700 text-white p-2 rounded-lg">
                     <Check className="w-4 h-4" />
                   </div>
                   <span className="font-medium">ACERMI Certifié</span>
@@ -172,6 +172,12 @@ const Home = () => {
                     <Award className="w-4 h-4" />
                   </div>
                   <span className="font-medium">Garantie Décennale</span>
+                </div>
+                <div className="flex items-center gap-2 text-sm text-stone-600">
+                  <div className="bg-green-700 text-white p-2 rounded-lg">
+                    <Leaf className="w-4 h-4" />
+                  </div>
+                  <span className="font-medium">Éco-responsable</span>
                 </div>
               </div>
             </div>
