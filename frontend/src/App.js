@@ -107,7 +107,7 @@ const Home = () => {
             <div className="space-y-8">
               <div className="inline-block bg-green-100 text-green-700 px-4 py-2 rounded-full text-sm font-medium">
                 <Sparkles className="w-4 h-4 inline mr-2" />
-                Aides Maximales 2026
+                Offre limitée 2026
               </div>
               
               <h1 
@@ -115,12 +115,12 @@ const Home = () => {
                 style={{ fontFamily: 'Outfit, sans-serif', color: '#1C1917', textWrap: 'balance' }}
                 data-testid="hero-title"
               >
-                Isolez vos{' '}
+                Votre Isolation{' '}
                 <span className="relative inline-block">
-                  <span className="bg-green-700 text-white px-3 rounded-lg">combles</span>
+                  <span className="bg-green-700 text-white px-3 rounded-lg">prise en charge</span>
                 </span>
                 <br />
-                <span className="text-green-700">gratuitement</span>
+                <span className="text-green-700">jusqu'à 100%</span>
               </h1>
 
               <p className="text-xl text-stone-600 leading-relaxed" data-testid="hero-description">
