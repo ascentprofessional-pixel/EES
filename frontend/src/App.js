@@ -35,6 +35,7 @@ const savingsData = [
 const Home = () => {
   const [showForm, setShowForm] = useState(false);
   const [showReviewModal, setShowReviewModal] = useState(false);
+  const [showDevisModal, setShowDevisModal] = useState(false);
   const [scrolled, setScrolled] = useState(false);
 
   React.useEffect(() => {
