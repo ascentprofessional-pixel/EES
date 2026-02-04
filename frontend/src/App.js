@@ -488,31 +488,31 @@ const Home = () => {
               />
               <div className="flex-1">
                 <h3 className="text-2xl font-bold mb-4" style={{ fontFamily: 'Outfit, sans-serif', color: '#1C1917' }}>
-                  Nos Solutions d'Isolation
+                  Techniques d'Isolation Haute Performance
                 </h3>
                 <p className="text-stone-600 leading-relaxed mb-6">
-                  Nous proposons deux méthodes d'isolation professionnelle pour les combles perdus, utilisant des matériaux certifiés ACERMI pour une efficacité maximale.
+                  Nous utilisons exclusivement des laines minérales premium, certifiées ACERMI, garantissant une résistance thermique optimale et des performances durables.
                 </p>
                 <div className="space-y-4">
                   <div className="bg-green-50 rounded-xl p-4 border border-green-200">
                     <h4 className="font-semibold text-green-900 mb-2" style={{ fontFamily: 'Outfit, sans-serif' }}>
-                      Isolation par DÉROULÉ
+                      Isolation par Déroulé
                     </h4>
                     <p className="text-sm text-stone-600">
-                      Marque URSA SOUFL'R ROLL K280 • Certification ACERMI 03/058/087
+                      Technique adaptée aux combles perdus accessibles. Matériaux certifiés ACERMI pour une efficacité maximale.
                     </p>
                   </div>
                   <div className="bg-green-50 rounded-xl p-4 border border-green-200">
                     <h4 className="font-semibold text-green-900 mb-2" style={{ fontFamily: 'Outfit, sans-serif' }}>
-                      Isolation par SOUFFLAGE
+                      Isolation par Soufflage
                     </h4>
                     <p className="text-sm text-stone-600">
-                      Marque URSA SOUFL'R 47 • Certification ACERMI 14/D/58/950
+                      Méthode professionnelle pour combles difficiles d'accès. Couverture homogène et sans pont thermique.
                     </p>
                   </div>
                   <div className="flex items-center gap-2 text-stone-600 pt-2">
                     <Check className="w-5 h-5 text-green-700" />
-                    <span className="text-sm">Installation par artisans RGE certifiés - Garantie décennale incluse</span>
+                    <span className="text-sm font-medium">Installation réalisée par nos artisans agréés RGE. Travaux couverts par la Garantie Décennale.</span>
                   </div>
                 </div>
               </div>
