@@ -2,8 +2,8 @@ import React, { useState } from 'react';
 import { X, Phone, Mail, MapPin, User, Home } from 'lucide-react';
 import { Button } from './ui/button';
 import { Input } from './ui/input';
-import { Textarea } from './ui/textarea';
 import { Label } from './ui/label';
+import { RadioGroup, RadioGroupItem } from './ui/radio-group';
 import axios from 'axios';
 
 const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
@@ -17,7 +17,7 @@ export const DevisModal = ({ onClose }) => {
     email: '',
     phone: '',
     address: '',
-    message: ''
+    isolation_type: ''
   });
 
   const handleSubmit = async (e) => {
@@ -134,17 +134,37 @@ export const DevisModal = ({ onClose }) => {
           </div>
 
           <div>
-            <Label htmlFor="message" className="flex items-center gap-2 mb-2">
+            <Label className="flex items-center gap-2 mb-3">
               <Home className="w-4 h-4 text-green-700" />
-              Votre projet (optionnel)
+              Type d'isolation souhaité (optionnel)
             </Label>
-            <Textarea
-              id="message"
-              placeholder="Décrivez votre projet d'isolation..."
-              value={formData.message}
-              onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-              className="rounded-xl min-h-[80px]"
-            />
+            <RadioGroup 
+              value={formData.isolation_type} 
+              onValueChange={(val) => setFormData({ ...formData, isolation_type: val })}
+              className="space-y-3"
+            >
+              <div className="flex items-start space-x-3 p-4 rounded-xl border border-stone-200 hover:border-green-700/50 transition-colors">
+                <RadioGroupItem value="deroule" id="deroule" className="mt-1" />
+                <Label htmlFor="deroule" className="flex-1 cursor-pointer">
+                  <span className="font-semibold text-stone-900">Isolation par Déroulé</span>
+                  <p className="text-xs text-green-700 mt-1">URSA SOUFL'R ROLL 280 • ACERMI 03/058/087</p>
+                </Label>
+              </div>
+              <div className="flex items-start space-x-3 p-4 rounded-xl border border-stone-200 hover:border-green-700/50 transition-colors">
+                <RadioGroupItem value="soufflage" id="soufflage" className="mt-1" />
+                <Label htmlFor="soufflage" className="flex-1 cursor-pointer">
+                  <span className="font-semibold text-stone-900">Isolation par Soufflage</span>
+                  <p className="text-xs text-green-700 mt-1">URSA SOUFL'R 47 • ACERMI 14/D/58/950</p>
+                </Label>
+              </div>
+              <div className="flex items-start space-x-3 p-4 rounded-xl border border-stone-200 hover:border-green-700/50 transition-colors">
+                <RadioGroupItem value="indecis" id="indecis" className="mt-1" />
+                <Label htmlFor="indecis" className="flex-1 cursor-pointer">
+                  <span className="font-semibold text-stone-900">Je ne sais pas encore</span>
+                  <p className="text-xs text-stone-500 mt-1">Un conseiller vous guidera</p>
+                </Label>
+              </div>
+            </RadioGroup>
           </div>
 
           <Button
