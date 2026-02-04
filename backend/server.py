@@ -57,7 +57,7 @@ class EligibilityRequest(BaseModel):
     construction_year: Optional[int] = None
     surface: int  # en m²
     postal_code: str  # Code postal
-    heating_type: str  # Type de chauffage
+    heating_type: Optional[str] = None  # Type de chauffage (optional for legacy data)
     zone: Optional[str] = None  # Calculé à partir du code postal
     
     # Foyer
