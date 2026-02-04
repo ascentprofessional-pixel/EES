@@ -726,7 +726,7 @@ const Home = () => {
                 </span>
               </AccordionTrigger>
               <AccordionContent className="text-stone-600 leading-relaxed">
-                L'isolation des combles perdus se réalise en une seule journée. Nos équipes certifiées RGE travaillent rapidement et proprement, avec un minimum de nuisances pour votre quotidien. Vous pouvez réintégrer votre logement le soir même.
+                L'isolation des combles perdus se réalise en une seule journée. Nos équipes certifiées RGE travaillent rapidement et proprement, avec un minimum de nuisances pour votre quotidien. Vous pouvez réintégrer votre logement le soir même. Le chantier est laissé parfaitement propre.
               </AccordionContent>
             </AccordionItem>
 
