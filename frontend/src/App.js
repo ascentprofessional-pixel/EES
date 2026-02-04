@@ -829,6 +829,9 @@ const Home = () => {
       
       {/* Review Modal */}
       {showReviewModal && <AddReviewModal onClose={() => setShowReviewModal(false)} />}
+      
+      {/* Devis Modal */}
+      {showDevisModal && <DevisModal onClose={() => setShowDevisModal(false)} />}
     </div>
   );
 };
