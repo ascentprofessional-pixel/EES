@@ -763,7 +763,7 @@ const Home = () => {
                 </span>
               </AccordionTrigger>
               <AccordionContent className="text-stone-600 leading-relaxed">
-                Nous sommes spécialisés dans l'isolation des combles perdus avec deux techniques professionnelles : le déroulé (URSA SOUFL'R ROLL 280 - ACERMI 03/058/087) et le soufflage (URSA SOUFL'R 47 - ACERMI 14/D/58/950). Ces méthodes garantissent une résistance thermique optimale et des économies d'énergie durables.
+                Nous sommes spécialisés dans l'isolation des combles perdus avec deux techniques professionnelles : le déroulé et le soufflage. Nous utilisons exclusivement des laines minérales premium certifiées ACERMI, garantissant une résistance thermique optimale et des économies d'énergie durables.
               </AccordionContent>
             </AccordionItem>
 
