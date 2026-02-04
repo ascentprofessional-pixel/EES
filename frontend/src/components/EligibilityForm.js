@@ -9,7 +9,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '.
 import axios from 'axios';
 
 const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
-const API = `\${BACKEND_URL}/api`;
+const API = `${BACKEND_URL}/api`;
 
 const getZoneFromPostalCode = (postalCode) => {
   const code = parseInt(postalCode.substring(0, 2));
@@ -73,7 +73,7 @@ export const EligibilityForm = ({ onClose }) => {
         ...formData, surface: parseInt(formData.surface), annual_income: parseInt(formData.annual_income),
         occupants: parseInt(formData.occupants), construction_year: formData.construction_year ? parseInt(formData.construction_year) : null, zone
       };
-      const response = await axios.post(`\${API}/eligibility`, payload);
+      const response = await axios.post(`${API}/eligibility`, payload);
       setResult(response.data);
       setStep(5);
     } catch (error) {
