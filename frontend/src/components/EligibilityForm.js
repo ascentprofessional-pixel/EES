@@ -36,6 +36,11 @@ const checkEligibilityLocal = (annual_income, occupants, postal_code, constructi
   if (housing_type !== 'maison') return false;
   if (construction_year && new Date().getFullYear() - construction_year < 2) return false;
   
+  // Zone H1 = éligibilité maximale automatique
+  const climZone = getClimaticZone(postal_code);
+  if (climZone === 'H1') return true;
+  
+  // Pour les autres zones, vérifier les revenus
   const zone = getZoneFromPostalCode(postal_code);
   const income_thresholds_province = { 1: 16470, 2: 24145, 3: 29060, 4: 33930, 5: 38810 };
   const income_thresholds_idf = { 1: 22460, 2: 32970, 3: 39650, 4: 46340, 5: 53030 };
@@ -345,14 +350,14 @@ export const EligibilityForm = ({ onClose }) => {
                   </h2>
                   <p className="text-stone-600 text-lg">
                     {result.is_eligible
-                      ? 'Vous êtes éligible aux aides maximales. Un conseiller va vous contacter sous 48h.'
+                      ? 'Vous êtes éligible aux aides maximales. Un conseiller va vous contacter en moins de 24h.'
                       : 'Un conseiller va étudier votre dossier et vous proposer la meilleure solution.'}
                   </p>
                 </div>
                 <div className="bg-stone-50 rounded-xl p-6 text-left">
                   <h3 className="font-semibold mb-3" style={{ fontFamily: 'Outfit, sans-serif', color: '#1C1917' }}>Prochaines étapes :</h3>
                   <ul className="space-y-2 text-stone-600">
-                    <li className="flex items-start gap-2"><span className="text-green-700 font-bold">1.</span><span>Un conseiller vous contactera sous 48h</span></li>
+                    <li className="flex items-start gap-2"><span className="text-green-700 font-bold">1.</span><span>Un conseiller vous contactera en moins de 24h</span></li>
                     <li className="flex items-start gap-2"><span className="text-green-700 font-bold">2.</span><span>Visite technique gratuite</span></li>
                     <li className="flex items-start gap-2"><span className="text-green-700 font-bold">3.</span><span>Devis personnalisé et montage du dossier d'aides</span></li>
                     <li className="flex items-start gap-2"><span className="text-green-700 font-bold">4.</span><span>Installation par artisans RGE</span></li>

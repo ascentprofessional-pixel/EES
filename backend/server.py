@@ -245,7 +245,7 @@ async def create_eligibility_request(input: EligibilityRequestCreate):
                         <div class="info"><span class="label">Nombre d'occupants:</span> {input.occupants}</div>
                         
                         <div style="margin-top: 30px; padding: 15px; background-color: #fff3cd; border-left: 4px solid #F59E0B;">
-                            <strong>Action requise:</strong> Contactez ce client sous 48h pour planifier la visite technique.
+                            <strong>Action requise:</strong> Contactez ce client en moins de 24h pour planifier la visite technique.
                         </div>
                     </div>
                 </div>
