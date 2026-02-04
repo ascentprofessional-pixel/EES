@@ -75,11 +75,29 @@ export const EligibilityForm = ({ onClose }) => {
         formData.construction_year ? parseInt(formData.construction_year) : null, formData.housing_type
       );
       setIsEligible(eligible);
+      setClimaticZone(getClimaticZone(formData.postal_code));
     }
   }, [step, formData]);
 
   const nextStep = () => { if (step < 4) setStep(step + 1); };
   const prevStep = () => { if (step > 1) setStep(step - 1); };
+
+  // Fonction pour obtenir le message d'éligibilité
+  const getEligibilityTitle = () => {
+    if (isEligible && climaticZone === 'H1') {
+      return 'Félicitations ! Éligibilité Maximale (Zone H1)';
+    }
+    return isEligible ? 'Félicitations ! Vous êtes éligible aux Aides Maximales' : 'Éligibilité partielle';
+  };
+
+  const getEligibilityMessage = () => {
+    if (isEligible && climaticZone === 'H1') {
+      return 'Votre zone climatique H1 vous donne droit aux aides les plus élevées. Complétez vos coordonnées pour être recontacté en moins de 24h.';
+    }
+    return isEligible 
+      ? 'Vous pouvez bénéficier des aides maximales pour couvrir vos travaux. Complétez vos coordonnées pour être recontacté en moins de 24h.'
+      : 'Vous pourriez être éligible à des aides partielles. Nos conseillers étudieront votre dossier.';
+  };
 
   const handleSubmit = async () => {
     setLoading(true);
