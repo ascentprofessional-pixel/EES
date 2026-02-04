@@ -49,11 +49,9 @@ const Home = () => {
 
   return (
     <div className="min-h-screen bg-stone-50" style={{ fontFamily: 'DM Sans, sans-serif' }}>
-      {/* Header */}
+      {/* Header - Non sticky */}
       <header 
-        className={`fixed top-0 left-0 right-0 z-40 transition-all duration-300 ${
-          scrolled ? 'bg-white/90 backdrop-blur-xl shadow-lg' : 'bg-transparent'
-        }`}
+        className="bg-white shadow-sm z-40"
         data-testid="header"
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
@@ -82,9 +80,23 @@ const Home = () => {
               </Button>
             </nav>
             
-            {/* Mobile notice */}
-            <div className="md:hidden text-xs text-stone-500 max-w-[200px] text-right">
-              Notre équipe vous répond rapidement. Devis gratuit et sans engagement.
+            {/* Mobile buttons */}
+            <div className="md:hidden flex gap-2">
+              <Button 
+                onClick={() => setShowDevisModal(true)}
+                variant="outline"
+                className="border-2 border-green-700 text-green-700 hover:bg-green-50 rounded-full px-3 py-1 text-sm"
+                data-testid="mobile-devis-button"
+              >
+                Devis
+              </Button>
+              <Button 
+                onClick={() => setShowForm(true)}
+                className="bg-green-700 hover:bg-green-800 text-white rounded-full px-3 py-1 text-sm"
+                data-testid="mobile-cta-button"
+              >
+                Éligibilité
+              </Button>
             </div>
           </div>
         </div>
@@ -92,7 +104,7 @@ const Home = () => {
 
       {/* Hero Section */}
       <section 
-        className="pt-32 pb-20 px-4 sm:px-6 lg:px-8 bg-gradient-to-br from-stone-50 via-stone-100 to-stone-200 relative overflow-hidden"
+        className="pt-12 pb-20 px-4 sm:px-6 lg:px-8 bg-gradient-to-br from-stone-50 via-stone-100 to-stone-200 relative overflow-hidden"
         data-testid="hero-section"
       >
         {/* Subtle pattern overlay */}
@@ -103,7 +115,7 @@ const Home = () => {
             <div className="space-y-8">
               <div className="inline-block bg-green-100 text-green-700 px-4 py-2 rounded-full text-sm font-medium">
                 <Sparkles className="w-4 h-4 inline mr-2" />
-                Offre limitée 2026
+                Aides Maximales 2026
               </div>
               
               <h1 
@@ -111,13 +123,12 @@ const Home = () => {
                 style={{ fontFamily: 'Outfit, sans-serif', color: '#1C1917', textWrap: 'balance' }}
                 data-testid="hero-title"
               >
-                Isolation à{' '}
+                Isolez vos{' '}
                 <span className="relative inline-block">
-                  <span className="text-amber-500">1€</span>
-                  <svg className="absolute -bottom-2 left-0 w-full" height="8" viewBox="0 0 100 8" preserveAspectRatio="none">
-                    <path d="M0,4 Q25,0 50,4 T100,4" fill="none" stroke="#F59E0B" strokeWidth="3"/>
-                  </svg>
+                  <span className="bg-green-700 text-white px-3 rounded-lg">combles</span>
                 </span>
+                <br />
+                <span className="text-green-700">gratuitement</span>
               </h1>
 
               <p className="text-xl text-stone-600 leading-relaxed" data-testid="hero-description">
@@ -218,7 +229,7 @@ const Home = () => {
                 Réactivité Totale
               </h3>
               <p className="text-stone-600 leading-relaxed">
-                Une équipe dédiée pour une réponse éclair à votre demande. Nous vous recontactons sous 48h maximum.
+                Une équipe dédiée pour une réponse éclair à votre demande. Nous vous recontactons en <strong>moins de 24h</strong>.
               </p>
             </div>
 
@@ -248,8 +259,16 @@ const Home = () => {
               </p>
             </div>
 
-            {/* Card 4 - Valorisation Immobilière - Large */}
-            <div className="md:col-span-3 bg-gradient-to-br from-green-700 to-green-900 rounded-2xl overflow-hidden shadow-lg hover:shadow-xl transition-all duration-300 relative">
+            {/* Card 4 - Valorisation Immobilière - Large with family image */}
+            <div className="md:col-span-3 rounded-2xl overflow-hidden shadow-lg hover:shadow-xl transition-all duration-300 relative min-h-[280px]">
+              {/* Background image */}
+              <img 
+                src="https://images.unsplash.com/photo-1581579438747-1dc8d17bbce4?crop=entropy&cs=srgb&fm=jpg&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&ixlib=rb-4.1.0&q=85&w=1200"
+                alt="Famille heureuse dans leur maison"
+                className="absolute inset-0 w-full h-full object-cover"
+              />
+              {/* Gradient overlay */}
+              <div className="absolute inset-0 bg-gradient-to-r from-green-900/90 via-green-800/85 to-green-700/70"></div>
               <div className="relative z-10 p-8">
                 <div className="flex items-start gap-6">
                   <div className="bg-white/20 p-4 rounded-2xl">
@@ -268,7 +287,6 @@ const Home = () => {
                   </div>
                 </div>
               </div>
-              <div className="absolute inset-0 bg-gradient-to-r from-transparent to-green-900/50"></div>
             </div>
 
             {/* Card 5 - Réduisez vos factures */}
@@ -499,16 +517,22 @@ const Home = () => {
                     <h4 className="font-semibold text-green-900 mb-2" style={{ fontFamily: 'Outfit, sans-serif' }}>
                       Isolation par Déroulé
                     </h4>
-                    <p className="text-sm text-stone-600">
-                      Technique adaptée aux combles perdus accessibles. Matériaux certifiés ACERMI pour une efficacité maximale.
+                    <p className="text-sm text-stone-600 mb-2">
+                      Technique adaptée aux combles perdus accessibles.
+                    </p>
+                    <p className="text-xs text-green-700 font-medium">
+                      Marque URSA SOUFL'R ROLL 280 • N° ACERMI 03/058/087
                     </p>
                   </div>
                   <div className="bg-green-50 rounded-xl p-4 border border-green-200">
                     <h4 className="font-semibold text-green-900 mb-2" style={{ fontFamily: 'Outfit, sans-serif' }}>
                       Isolation par Soufflage
                     </h4>
-                    <p className="text-sm text-stone-600">
+                    <p className="text-sm text-stone-600 mb-2">
                       Méthode professionnelle pour combles difficiles d'accès. Couverture homogène et sans pont thermique.
+                    </p>
+                    <p className="text-xs text-green-700 font-medium">
+                      Marque URSA SOUFL'R 47 • N° ACERMI 14/D/58/950
                     </p>
                   </div>
                   <div className="flex items-center gap-2 text-stone-600 pt-2">
