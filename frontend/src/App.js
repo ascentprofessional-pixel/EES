@@ -565,7 +565,7 @@ const Home = () => {
               </div>
             </div>
 
-            {/* Avis 2 - ORCHEL R. sans images */}
+            {/* Avis 2 - ORCHEL R. avec 2 images avant/après */}
             <div className="bg-white border border-stone-100 rounded-2xl p-6 shadow-lg hover:shadow-xl transition-all">
               <div className="flex mb-4">
                 {[1,2,3,4,5].map(star => (
@@ -574,9 +574,28 @@ const Home = () => {
                   </svg>
                 ))}
               </div>
+              
+              <div className="grid grid-cols-2 gap-2 mb-4">
+                <div className="relative">
+                  <img 
+                    src="https://customer-assets.emergentagent.com/job_isolation-euro/artifacts/xtfgbswu_b9c8d1c2-6b44-4320-a6bb-c2ca3144f63d.jpg" 
+                    alt="Avant isolation" 
+                    className="w-full h-32 object-cover rounded-lg"
+                  />
+                  <span className="absolute top-2 left-2 bg-red-500 text-white text-xs px-2 py-1 rounded">Avant</span>
+                </div>
+                <div className="relative">
+                  <img 
+                    src="https://customer-assets.emergentagent.com/job_isolation-euro/artifacts/ma6xjntt_e75e316a-01dd-449d-9f9b-b751a6d1d0db.jpg" 
+                    alt="Après isolation" 
+                    className="w-full h-32 object-cover rounded-lg"
+                  />
+                  <span className="absolute top-2 left-2 bg-green-500 text-white text-xs px-2 py-1 rounded">Après</span>
+                </div>
+              </div>
 
               <p className="text-stone-600 mb-4 italic">
-                "Dossier facile à monter et équipe sympa sur place. J'ai bien payé 1€ comme prévu donc je recommande."
+                "L'entreprise a tenu toutes ses promesses et je suis satisfaite des travaux."
               </p>
               <div className="flex items-center gap-3 mb-3">
                 <div className="w-10 h-10 rounded-full bg-green-100 flex items-center justify-center text-green-700 font-bold">
@@ -593,7 +612,7 @@ const Home = () => {
               </div>
             </div>
 
-            {/* Avis 3 - SABAS J. sans images */}
+            {/* Avis 3 - SABAS J. avec 2 images avant/après */}
             <div className="bg-white border border-stone-100 rounded-2xl p-6 shadow-lg hover:shadow-xl transition-all">
               <div className="flex mb-4">
                 {[1,2,3,4,5].map(star => (
@@ -602,8 +621,28 @@ const Home = () => {
                   </svg>
                 ))}
               </div>
+              
+              <div className="grid grid-cols-2 gap-2 mb-4">
+                <div className="relative">
+                  <img 
+                    src="https://customer-assets.emergentagent.com/job_isolation-euro/artifacts/512l1f8a_1-13%20-%20Modifie%CC%81.jpg" 
+                    alt="Avant isolation" 
+                    className="w-full h-32 object-cover rounded-lg"
+                  />
+                  <span className="absolute top-2 left-2 bg-red-500 text-white text-xs px-2 py-1 rounded">Avant</span>
+                </div>
+                <div className="relative">
+                  <img 
+                    src="https://customer-assets.emergentagent.com/job_isolation-euro/artifacts/arwtw0bo_c801e76d-fca0-453d-9c05-5ff9e4acfe99.jpg" 
+                    alt="Après isolation" 
+                    className="w-full h-32 object-cover rounded-lg"
+                  />
+                  <span className="absolute top-2 left-2 bg-green-500 text-white text-xs px-2 py-1 rounded">Après</span>
+                </div>
+              </div>
+
               <p className="text-stone-600 mb-4 italic">
-                "Vraiment efficace pour le froid. Ils ont laissé le chantier propre en partant, merci à l'équipe."
+                "Ils ont fait leur installation rapidement et ils ont laissé le chantier propre en partant."
               </p>
               <div className="flex items-center gap-3 mb-3">
                 <div className="w-10 h-10 rounded-full bg-green-100 flex items-center justify-center text-green-700 font-bold">
