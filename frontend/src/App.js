@@ -208,34 +208,69 @@ const Home = () => {
           </div>
 
           <div className="grid md:grid-cols-3 gap-6">
-            {/* Card 1 - Large */}
-            <div className="md:col-span-2 bg-white border border-stone-100 rounded-2xl p-8 shadow-lg hover:shadow-xl transition-all duration-300">
-              <div className="flex items-start gap-6">
-                <div className="bg-green-100 p-4 rounded-2xl">
-                  <Euro className="w-8 h-8 text-green-700" />
-                </div>
-                <div className="flex-1">
-                  <h3 className="text-2xl font-bold mb-3" style={{ fontFamily: 'Outfit, sans-serif', color: '#1C1917' }}>
-                    Seulement 1€ symbolique
-                  </h3>
-                  <p className="text-stone-600 leading-relaxed mb-4">
-                    Grâce aux aides de l'État et aux Certificats d'Économie d'Énergie (CEE), votre isolation ne vous coûte qu'un euro symbolique. Aucune avance de frais, aucune surprise.
-                  </p>
-                  <ul className="space-y-2">
-                    <li className="flex items-center gap-2 text-stone-600">
-                      <Check className="w-5 h-5 text-green-700" />
-                      Aucune avance de frais
-                    </li>
-                    <li className="flex items-center gap-2 text-stone-600">
-                      <Check className="w-5 h-5 text-green-700" />
-                      Éligibilité selon vos revenus
-                    </li>
-                  </ul>
-                </div>
+            {/* Card 1 - Réactivité Totale */}
+            <div className="bg-white border border-stone-100 rounded-2xl p-8 shadow-lg hover:shadow-xl transition-all duration-300">
+              <div className="bg-blue-100 p-4 rounded-2xl w-fit mb-4">
+                <Sparkles className="w-8 h-8 text-blue-700" />
               </div>
+              <h3 className="text-2xl font-bold mb-3" style={{ fontFamily: 'Outfit, sans-serif', color: '#1C1917' }}>
+                Réactivité Totale
+              </h3>
+              <p className="text-stone-600 leading-relaxed">
+                Une équipe dédiée pour une réponse éclair à votre demande. Nous vous recontactons sous 48h maximum.
+              </p>
             </div>
 
-            {/* Card 2 */}
+            {/* Card 2 - Intervention Nationale */}
+            <div className="bg-white border border-stone-100 rounded-2xl p-8 shadow-lg hover:shadow-xl transition-all duration-300">
+              <div className="bg-green-100 p-4 rounded-2xl w-fit mb-4">
+                <MapPin className="w-8 h-8 text-green-700" />
+              </div>
+              <h3 className="text-2xl font-bold mb-3" style={{ fontFamily: 'Outfit, sans-serif', color: '#1C1917' }}>
+                Intervention Nationale
+              </h3>
+              <p className="text-stone-600 leading-relaxed">
+                Nous nous déplaçons partout en France métropolitaine. Où que vous soyez, nous sommes là.
+              </p>
+            </div>
+
+            {/* Card 3 - Installation Express */}
+            <div className="bg-white border border-stone-100 rounded-2xl p-8 shadow-lg hover:shadow-xl transition-all duration-300">
+              <div className="bg-amber-100 p-4 rounded-2xl w-fit mb-4">
+                <Award className="w-8 h-8 text-amber-600" />
+              </div>
+              <h3 className="text-2xl font-bold mb-3" style={{ fontFamily: 'Outfit, sans-serif', color: '#1C1917' }}>
+                Installation Express
+              </h3>
+              <p className="text-stone-600 leading-relaxed">
+                Chantier terminé et propre en 1 journée seulement. Nous minimisons les nuisances pour votre quotidien.
+              </p>
+            </div>
+
+            {/* Card 4 - Valorisation Immobilière - Large */}
+            <div className="md:col-span-3 bg-gradient-to-br from-green-700 to-green-900 rounded-2xl overflow-hidden shadow-lg hover:shadow-xl transition-all duration-300 relative">
+              <div className="relative z-10 p-8">
+                <div className="flex items-start gap-6">
+                  <div className="bg-white/20 p-4 rounded-2xl">
+                    <Home className="w-10 h-10 text-white" />
+                  </div>
+                  <div className="flex-1">
+                    <h3 className="text-3xl font-bold text-white mb-4" style={{ fontFamily: 'Outfit, sans-serif' }}>
+                      Valorisation Immobilière (Cap 2030)
+                    </h3>
+                    <p className="text-white/90 text-lg leading-relaxed mb-4">
+                      D'ici 2028 et 2034, la location des passoires thermiques (classes F et G) sera interdite selon la Loi Climat.
+                    </p>
+                    <p className="text-white font-semibold text-xl">
+                      ⚠️ Anticipez les normes 2030 dès maintenant pour ne pas perdre de valeur sur votre maison.
+                    </p>
+                  </div>
+                </div>
+              </div>
+              <div className="absolute inset-0 bg-gradient-to-r from-transparent to-green-900/50"></div>
+            </div>
+
+            {/* Card 5 - Réduisez vos factures */}
             <div className="bg-white border border-stone-100 rounded-2xl p-8 shadow-lg hover:shadow-xl transition-all duration-300">
               <div className="bg-amber-100 p-4 rounded-2xl w-fit mb-4">
                 <TrendingDown className="w-8 h-8 text-amber-600" />
@@ -248,7 +283,7 @@ const Home = () => {
               </p>
             </div>
 
-            {/* Card 3 */}
+            {/* Card 6 - Confort thermique */}
             <div className="bg-white border border-stone-100 rounded-2xl p-8 shadow-lg hover:shadow-xl transition-all duration-300">
               <div className="bg-blue-100 p-4 rounded-2xl w-fit mb-4">
                 <ThermometerSnowflake className="w-8 h-8 text-blue-700" />
@@ -257,25 +292,21 @@ const Home = () => {
                 Confort thermique
               </h3>
               <p className="text-stone-600 leading-relaxed">
-                Fini les courants d'air et les variations de température. Profitez d'une chaleur homogène en hiver et de fraîcheur en été.
+                Fini les courants d'air et les variations de température. Profitez d'une chaleur homogène en hiver.
               </p>
             </div>
 
-            {/* Card 4 - Large with image */}
-            <div className="md:col-span-2 bg-gradient-to-br from-green-700 to-green-900 rounded-2xl overflow-hidden shadow-lg hover:shadow-xl transition-all duration-300 relative h-64">
-              <img 
-                src="https://images.unsplash.com/photo-1654613698275-b0930ef9570f?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDk1Nzl8MHwxfHNlYXJjaHw0fHxoYXBweSUyMGZyZW5jaCUyMGZhbWlseSUyMHNhdmluZyUyMG1vbmV5JTIwZW5lcmd5JTIwYmlsbHN8ZW58MHx8fHwxNzY4NzY0ODU4fDA&ixlib=rb-4.1.0&q=85"
-                alt="Famille heureuse"
-                className="absolute inset-0 w-full h-full object-cover opacity-20"
-              />
-              <div className="relative z-10 p-8 h-full flex flex-col justify-center">
-                <h3 className="text-3xl font-bold text-white mb-4" style={{ fontFamily: 'Outfit, sans-serif' }}>
-                  Protégez la planète
-                </h3>
-                <p className="text-white/90 text-lg leading-relaxed">
-                  Réduisez votre empreinte carbone et participez à la transition énergétique. Chaque maison isolée, c'est des tonnes de CO₂ évitées.
-                </p>
+            {/* Card 7 - Protégez la planète */}
+            <div className="bg-white border border-stone-100 rounded-2xl p-8 shadow-lg hover:shadow-xl transition-all duration-300">
+              <div className="bg-green-100 p-4 rounded-2xl w-fit mb-4">
+                <Leaf className="w-8 h-8 text-green-700" />
               </div>
+              <h3 className="text-2xl font-bold mb-3" style={{ fontFamily: 'Outfit, sans-serif', color: '#1C1917' }}>
+                Éco-responsable
+              </h3>
+              <p className="text-stone-600 leading-relaxed">
+                Réduisez votre empreinte carbone et participez à la transition énergétique pour un avenir durable.
+              </p>
             </div>
           </div>
         </div>
