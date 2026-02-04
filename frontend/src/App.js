@@ -111,22 +111,21 @@ const Home = () => {
               </div>
               
               <h1 
-                className="text-5xl sm:text-6xl lg:text-7xl font-bold leading-tight"
-                style={{ fontFamily: 'Outfit, sans-serif', color: '#1C1917', textWrap: 'balance' }}
+                className="text-4xl sm:text-5xl lg:text-6xl font-bold leading-tight"
+                style={{ fontFamily: 'Outfit, sans-serif', color: '#1C1917' }}
                 data-testid="hero-title"
               >
-                Votre Isolation{' '}
-                <span className="relative inline-block">
-                  <span className="bg-green-700 text-white px-3 rounded-lg">prise en charge</span>
+                <span className="block">Votre Isolation</span>
+                <span className="block mt-2">
+                  <span className="bg-green-700 text-white px-3 py-1 rounded-lg">prise en charge</span>
                 </span>
-                <br />
-                <span className="relative inline-block mt-2">
+                <span className="block mt-2">
                   <span className="bg-gradient-to-r from-green-600 to-green-700 bg-clip-text text-transparent">jusqu'à</span>
                   {' '}
-                  <span className="relative">
+                  <span className="relative inline-block">
                     <span className="text-amber-500 font-black">100%</span>
-                    <svg className="absolute -bottom-2 left-0 w-full" height="10" viewBox="0 0 100 10" preserveAspectRatio="none">
-                      <path d="M0,5 Q25,0 50,5 T100,5" fill="none" stroke="#F59E0B" strokeWidth="4"/>
+                    <svg className="absolute -bottom-1 left-0 w-full" height="8" viewBox="0 0 100 8" preserveAspectRatio="none">
+                      <path d="M0,4 Q25,0 50,4 T100,4" fill="none" stroke="#F59E0B" strokeWidth="3"/>
                     </svg>
                   </span>
                 </span>
