@@ -58,20 +58,33 @@ const Home = () => {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
           <div className="flex items-center justify-between">
             <Logo />
-            <nav className="hidden md:flex items-center gap-8">
+            <nav className="hidden md:flex items-center gap-6">
               <a href="#avantages" className="text-stone-600 hover:text-green-700 transition-colors">Avantages</a>
               <a href="#economies" className="text-stone-600 hover:text-green-700 transition-colors">Économies</a>
               <a href="#processus" className="text-stone-600 hover:text-green-700 transition-colors">Processus</a>
               <a href="#faq" className="text-stone-600 hover:text-green-700 transition-colors">FAQ</a>
               <a href="#" onClick={(e) => { e.preventDefault(); document.querySelector('[data-testid="testimonials-section"]')?.scrollIntoView({ behavior: 'smooth' }); }} className="text-stone-600 hover:text-green-700 transition-colors">Avis</a>
               <Button 
+                onClick={() => setShowDevisModal(true)}
+                variant="outline"
+                className="border-2 border-green-700 text-green-700 hover:bg-green-50 rounded-full px-5 py-2"
+                data-testid="header-devis-button"
+              >
+                Demander mon devis
+              </Button>
+              <Button 
                 onClick={() => setShowForm(true)}
-                className="bg-green-700 hover:bg-green-800 text-white rounded-full px-6 py-3"
+                className="bg-green-700 hover:bg-green-800 text-white rounded-full px-5 py-2"
                 data-testid="header-cta-button"
               >
                 Tester mon éligibilité
               </Button>
             </nav>
+            
+            {/* Mobile notice */}
+            <div className="md:hidden text-xs text-stone-500 max-w-[200px] text-right">
+              Notre équipe vous répond rapidement. Devis gratuit et sans engagement.
+            </div>
           </div>
         </div>
       </header>
