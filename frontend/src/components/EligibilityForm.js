@@ -103,7 +103,7 @@ export const EligibilityForm = ({ onClose }) => {
             <div className="mb-8">
               <div className="flex justify-between mb-2">
                 {[1, 2, 3, 4].map((s) => (
-                  <div key={s} className={`w-1/4 h-2 rounded-full mx-1 transition-colors \${s <= step ? 'bg-green-700' : 'bg-stone-200'}`} />
+                  <div key={s} className={`w-1/4 h-2 rounded-full mx-1 transition-colors ${s <= step ? 'bg-green-700' : 'bg-stone-200'}`} />
                 ))}
               </div>
               <p className="text-sm text-stone-600 text-center">Étape {step} sur 4</p>
@@ -122,7 +122,7 @@ export const EligibilityForm = ({ onClose }) => {
                     <Label className="text-base mb-3 block">Type de logement</Label>
                     <div className="grid grid-cols-2 gap-4">
                       <button type="button" onClick={() => updateFormData('housing_type', 'maison')}
-                        className={`p-6 rounded-xl border-2 transition-all \${formData.housing_type === 'maison' ? 'border-green-700 bg-green-50' : 'border-stone-200 hover:border-green-700/50'}`}>
+                        className={`p-6 rounded-xl border-2 transition-all ${formData.housing_type === 'maison' ? 'border-green-700 bg-green-50' : 'border-stone-200 hover:border-green-700/50'}`}>
                         <Home className="w-8 h-8 mx-auto mb-2 text-green-700" />
                         <p className="font-medium">Maison Individuelle</p>
                       </button>
@@ -241,7 +241,7 @@ export const EligibilityForm = ({ onClose }) => {
             {step === 4 && (
               <motion.div key="step4" initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -20 }} className="space-y-6">
                 {isEligible !== null && (
-                  <div className={`p-6 rounded-2xl \${isEligible ? 'bg-green-50 border-2 border-green-700' : 'bg-amber-50 border-2 border-amber-600'}`}>
+                  <div className={`p-6 rounded-2xl ${isEligible ? 'bg-green-50 border-2 border-green-700' : 'bg-amber-50 border-2 border-amber-600'}`}>
                     <div className="flex items-start gap-4">
                       {isEligible ? <CheckCircle className="w-8 h-8 text-green-700 flex-shrink-0 mt-1" /> : <AlertCircle className="w-8 h-8 text-amber-600 flex-shrink-0 mt-1" />}
                       <div>
@@ -296,7 +296,7 @@ export const EligibilityForm = ({ onClose }) => {
 
             {step === 5 && result && (
               <motion.div key="step5" initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }} className="text-center space-y-6">
-                <div className={`w-24 h-24 rounded-full mx-auto flex items-center justify-center \${result.is_eligible ? 'bg-green-100' : 'bg-amber-100'}`}>
+                <div className={`w-24 h-24 rounded-full mx-auto flex items-center justify-center ${result.is_eligible ? 'bg-green-100' : 'bg-amber-100'}`}>
                   {result.is_eligible ? (
                     <svg className="w-12 h-12 text-green-700" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
