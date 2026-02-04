@@ -756,7 +756,7 @@ const Home = () => {
               Questions fréquentes
             </h2>
             <p className="text-xl text-stone-600">
-              Tout ce que vous devez savoir sur l'isolation à 1€
+              Tout ce que vous devez savoir sur les aides à l'isolation
             </p>
           </div>
 
@@ -779,7 +779,7 @@ const Home = () => {
                 </span>
               </AccordionTrigger>
               <AccordionContent className="text-stone-600 leading-relaxed">
-                Nous sommes spécialisés dans l'isolation des combles perdus avec deux techniques professionnelles : le déroulé (URSA SOUFL'R ROLL K280 - ACERMI 03/058/087) et le soufflage (URSA SOUFL'R 47 - ACERMI 14/D/58/950). Ces méthodes garantissent une résistance thermique optimale et des économies d'énergie durables.
+                Nous sommes spécialisés dans l'isolation des combles perdus avec deux techniques professionnelles : le déroulé (URSA SOUFL'R ROLL 280 - ACERMI 03/058/087) et le soufflage (URSA SOUFL'R 47 - ACERMI 14/D/58/950). Ces méthodes garantissent une résistance thermique optimale et des économies d'énergie durables.
               </AccordionContent>
             </AccordionItem>
 
@@ -797,11 +797,11 @@ const Home = () => {
             <AccordionItem value="item-4" className="bg-stone-50 rounded-2xl border border-stone-100 px-6">
               <AccordionTrigger className="text-left hover:no-underline">
                 <span className="font-semibold" style={{ fontFamily: 'Outfit, sans-serif' }}>
-                  Y a-t-il vraiment 0€ à avancer ?
+                  Quelles sont les conditions pour bénéficier des aides maximales ?
                 </span>
               </AccordionTrigger>
               <AccordionContent className="text-stone-600 leading-relaxed">
-                Oui, pour les ménages éligibles selon les barèmes de revenus, vous ne payez qu'1€ symbolique. Aucune avance de frais n'est nécessaire. Nous nous occupons de toutes les démarches administratives pour les aides CEE et les subventions de l'État.
+                Pour bénéficier des aides maximales, vous devez être propriétaire ou locataire d'une maison individuelle de plus de 2 ans. Le montant des aides varie selon vos revenus et votre zone géographique. Nous nous occupons de toutes les démarches administratives pour les aides CEE et MaPrimeRénov'.
               </AccordionContent>
             </AccordionItem>
 
