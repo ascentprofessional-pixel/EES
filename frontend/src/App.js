@@ -890,7 +890,7 @@ const Home = () => {
 
       {/* Bouton WhatsApp Flottant */}
       <a
-        href="https://wa.me/33123456789?text=Bonjour,%20je%20suis%20intéressé%20par%20l'isolation%20à%201€"
+        href="https://wa.me/33123456789?text=Bonjour,%20je%20souhaite%20des%20informations%20sur%20l'isolation%20des%20combles"
         target="_blank"
         rel="noopener noreferrer"
         className="fixed bottom-6 right-6 bg-green-500 hover:bg-green-600 text-white rounded-full p-4 shadow-2xl hover:shadow-3xl transition-all duration-300 z-50 flex items-center justify-center group"
@@ -911,6 +911,29 @@ const Home = () => {
       
       {/* Devis Modal */}
       {showDevisModal && <DevisModal onClose={() => setShowDevisModal(false)} />}
+      
+      {/* Lightbox Modal pour les images */}
+      {lightboxImage && (
+        <div 
+          className="fixed inset-0 bg-black/90 z-50 flex items-center justify-center p-4"
+          onClick={() => setLightboxImage(null)}
+        >
+          <button 
+            className="absolute top-4 right-4 text-white hover:text-stone-300 transition-colors"
+            onClick={() => setLightboxImage(null)}
+          >
+            <svg className="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+          <img 
+            src={lightboxImage} 
+            alt="Photo agrandie" 
+            className="max-w-full max-h-[90vh] object-contain rounded-lg"
+            onClick={(e) => e.stopPropagation()}
+          />
+        </div>
+      )}
     </div>
   );
 };
