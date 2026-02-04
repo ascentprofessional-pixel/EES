@@ -5,6 +5,7 @@ import { Logo } from './components/Logo';
 import { EligibilityForm } from './components/EligibilityForm';
 import { AddReviewModal } from './components/AddReviewModal';
 import { LogoDownload } from './components/LogoDownload';
+import { DevisModal } from './components/DevisModal';
 import { 
   Home as HomeIcon, 
   Check, 
