@@ -37,7 +37,7 @@ const Home = () => {
   const [showForm, setShowForm] = useState(false);
   const [showReviewModal, setShowReviewModal] = useState(false);
   const [showDevisModal, setShowDevisModal] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
+  const [lightboxImage, setLightboxImage] = useState(null);
 
   React.useEffect(() => {
     const handleScroll = () => {
