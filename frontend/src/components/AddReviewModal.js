@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { X } from 'lucide-react';
+import { X, Upload, Image } from 'lucide-react';
 import { Button } from './ui/button';
 import { Input } from './ui/input';
 import { Textarea } from './ui/textarea';
@@ -12,17 +12,38 @@ export const AddReviewModal = ({ onClose }) => {
     review: '',
     rating: 5
   });
+  const [imagePreview, setImagePreview] = useState(null);
+  const [imageFile, setImageFile] = useState(null);
+
+  const handleImageChange = (e) => {
+    const file = e.target.files[0];
+    if (file) {
+      setImageFile(file);
+      const reader = new FileReader();
+      reader.onloadend = () => {
+        setImagePreview(reader.result);
+      };
+      reader.readAsDataURL(file);
+    }
+  };
+
+  const removeImage = () => {
+    setImagePreview(null);
+    setImageFile(null);
+  };
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    // Ici vous pouvez ajouter la logique pour envoyer l'avis à votre backend
+    // Ici vous pouvez ajouter la logique pour envoyer l'avis et l'image à votre backend
+    console.log('Form data:', formData);
+    console.log('Image file:', imageFile);
     alert('Merci pour votre avis ! Il sera publié après vérification par notre équipe.');
     onClose();
   };
 
   return (
     <div className="fixed inset-0 bg-black/50 backdrop-blur-sm z-50 flex items-center justify-center p-4">
-      <div className="bg-white rounded-2xl w-full max-w-md p-6 relative">
+      <div className="bg-white rounded-2xl w-full max-w-md p-6 relative max-h-[90vh] overflow-y-auto">
         <button
           onClick={onClose}
           className="absolute top-4 right-4 text-stone-400 hover:text-stone-600 transition-colors"
@@ -93,6 +114,45 @@ export const AddReviewModal = ({ onClose }) => {
               required
               className="rounded-xl min-h-[100px]"
             />
+          </div>
+
+          {/* Image Upload Section */}
+          <div>
+            <Label style={{ fontFamily: 'DM Sans, sans-serif' }}>Photo de vos travaux (optionnel)</Label>
+            <div className="mt-2">
+              {imagePreview ? (
+                <div className="relative">
+                  <img 
+                    src={imagePreview} 
+                    alt="Aperçu" 
+                    className="w-full h-40 object-cover rounded-xl"
+                  />
+                  <button
+                    type="button"
+                    onClick={removeImage}
+                    className="absolute top-2 right-2 bg-red-500 text-white p-1 rounded-full hover:bg-red-600 transition-colors"
+                  >
+                    <X className="w-4 h-4" />
+                  </button>
+                </div>
+              ) : (
+                <label className="flex flex-col items-center justify-center w-full h-32 border-2 border-dashed border-stone-300 rounded-xl cursor-pointer hover:border-green-700 hover:bg-green-50/50 transition-colors">
+                  <div className="flex flex-col items-center justify-center pt-5 pb-6">
+                    <Upload className="w-8 h-8 text-stone-400 mb-2" />
+                    <p className="text-sm text-stone-500">
+                      <span className="text-green-700 font-medium">Cliquez pour ajouter</span> une photo
+                    </p>
+                    <p className="text-xs text-stone-400 mt-1">PNG, JPG jusqu'à 10MB</p>
+                  </div>
+                  <input 
+                    type="file" 
+                    className="hidden" 
+                    accept="image/*"
+                    onChange={handleImageChange}
+                  />
+                </label>
+              )}
+            </div>
           </div>
 
           <div className="flex gap-3">
