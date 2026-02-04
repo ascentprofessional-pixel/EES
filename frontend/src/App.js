@@ -39,14 +39,6 @@ const Home = () => {
   const [showDevisModal, setShowDevisModal] = useState(false);
   const [lightboxImage, setLightboxImage] = useState(null);
 
-  React.useEffect(() => {
-    const handleScroll = () => {
-      setScrolled(window.scrollY > 50);
-    };
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
-
   return (
     <div className="min-h-screen bg-stone-50" style={{ fontFamily: 'DM Sans, sans-serif' }}>
       {/* Header - Non sticky */}
