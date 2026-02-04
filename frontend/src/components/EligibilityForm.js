@@ -85,14 +85,14 @@ export const EligibilityForm = ({ onClose }) => {
   // Fonction pour obtenir le message d'éligibilité
   const getEligibilityTitle = () => {
     if (isEligible && climaticZone === 'H1') {
-      return 'Félicitations ! Éligibilité Maximale (Zone H1)';
+      return 'Félicitations ! Éligibilité Maximale';
     }
     return isEligible ? 'Félicitations ! Vous êtes éligible aux Aides Maximales' : 'Éligibilité partielle';
   };
 
   const getEligibilityMessage = () => {
     if (isEligible && climaticZone === 'H1') {
-      return 'Votre zone climatique H1 vous donne droit aux aides les plus élevées. Complétez vos coordonnées pour être recontacté en moins de 24h.';
+      return 'Vous pouvez bénéficier de la prise en charge maximale pour vos travaux d\'isolation. Complétez vos coordonnées pour être recontacté en moins de 24h.';
     }
     return isEligible 
       ? 'Vous pouvez bénéficier des aides maximales pour couvrir vos travaux. Complétez vos coordonnées pour être recontacté en moins de 24h.'
