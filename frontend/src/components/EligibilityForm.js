@@ -64,14 +64,14 @@ export const EligibilityForm = ({ onClose }) => {
     ownership_status: '',
     construction_year: '',
     surface: '',
-    zone: '',
+    postal_code: '',
+    heating_type: '',
     annual_income: '',
     occupants: '',
     first_name: '',
     last_name: '',
     email: '',
-    phone: '',
-    postal_code: ''
+    phone: ''
   });
 
   const updateFormData = (field, value) => {
