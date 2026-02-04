@@ -829,7 +829,7 @@ const Home = () => {
             Prêt à réduire vos factures ?
           </h2>
           <p className="text-xl text-white/90 mb-8 leading-relaxed">
-            Testez votre éligibilité en 2 minutes et commencez à économiser dès maintenant. Un conseiller vous contactera sous 48h pour planifier votre visite technique gratuite.
+            Testez votre éligibilité en 2 minutes et commencez à économiser dès maintenant. Un conseiller vous contactera en moins de 24h pour planifier votre visite technique gratuite.
           </p>
           <Button 
             onClick={() => setShowForm(true)}
