@@ -56,7 +56,9 @@ class EligibilityRequest(BaseModel):
     ownership_status: str  # "proprietaire" ou "locataire"
     construction_year: Optional[int] = None
     surface: int  # en m²
-    zone: str  # "ile_de_france" ou "province"
+    postal_code: str  # Code postal
+    heating_type: str  # Type de chauffage
+    zone: Optional[str] = None  # Calculé à partir du code postal
     
     # Foyer
     annual_income: int  # Revenu fiscal de référence
@@ -67,7 +69,6 @@ class EligibilityRequest(BaseModel):
     last_name: str
     email: EmailStr
     phone: str
-    postal_code: str
     
     # Metadata
     is_eligible: bool = False
@@ -78,14 +79,15 @@ class EligibilityRequestCreate(BaseModel):
     ownership_status: str
     construction_year: Optional[int] = None
     surface: int
-    zone: str
+    postal_code: str
+    heating_type: str
+    zone: Optional[str] = None
     annual_income: int
     occupants: int
     first_name: str
     last_name: str
     email: EmailStr
     phone: str
-    postal_code: str
 
 
 # Contact Models
