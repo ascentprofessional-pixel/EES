@@ -253,7 +253,7 @@ const Home = () => {
               <div className="relative z-10 p-8">
                 <div className="flex items-start gap-6">
                   <div className="bg-white/20 p-4 rounded-2xl">
-                    <Home className="w-10 h-10 text-white" />
+                    <HomeIcon className="w-10 h-10 text-white" />
                   </div>
                   <div className="flex-1">
                     <h3 className="text-3xl font-bold text-white mb-4" style={{ fontFamily: 'Outfit, sans-serif' }}>
