@@ -878,6 +878,10 @@ const Home = () => {
                   <Leaf className="w-4 h-4 text-green-500" />
                   Éco-responsable
                 </li>
+                <li className="flex items-center gap-2">
+                  <Check className="w-4 h-4 text-green-500" />
+                  ACERMI Certifié
+                </li>
               </ul>
             </div>
             
