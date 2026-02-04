@@ -700,11 +700,11 @@ const Home = () => {
             <AccordionItem value="item-1" className="bg-stone-50 rounded-2xl border border-stone-100 px-6">
               <AccordionTrigger className="text-left hover:no-underline">
                 <span className="font-semibold" style={{ fontFamily: 'Outfit, sans-serif' }}>
-                  Qui est éligible à l'isolation à 1€ ?
+                  Comment bénéficier de la prise en charge jusqu'à 100% ?
                 </span>
               </AccordionTrigger>
               <AccordionContent className="text-stone-600 leading-relaxed">
-                L'éligibilité dépend de vos revenus fiscaux, du nombre d'occupants et de votre zone géographique (barèmes ANAH). Les propriétaires et locataires de maisons individuelles construites depuis plus de 2 ans sont concernés. Utilisez notre formulaire pour vérifier instantanément votre éligibilité.
+                Le montant de la prise en charge dépend de vos revenus (barèmes de l'État), de votre zone géographique et de votre type de chauffage. Notre simulateur d'éligibilité calcule automatiquement vos primes CEE (Certificats d'Économie d'Énergie) et MaPrimeRénov' pour réduire votre reste à charge au minimum, voire à zéro selon votre situation.
               </AccordionContent>
             </AccordionItem>
 
