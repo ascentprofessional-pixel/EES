@@ -161,14 +161,18 @@ class ContactRequest(BaseModel):
     name: str
     email: EmailStr
     phone: str
-    message: str
+    message: Optional[str] = None
+    address: Optional[str] = None
+    isolation_type: Optional[str] = None
     timestamp: datetime = Field(default_factory=lambda: datetime.now(timezone.utc))
 
 class ContactRequestCreate(BaseModel):
     name: str
     email: EmailStr
     phone: str
-    message: str
+    message: Optional[str] = None
+    address: Optional[str] = None
+    isolation_type: Optional[str] = None
 
 
 # Review Models
@@ -342,7 +346,7 @@ async def create_eligibility_request(input: EligibilityRequestCreate):
         except Exception as e:
             logger.error(f"❌ Failed to send email notification: {str(e)}")
     else:
-        logger.warning(f"⚠️ Email notification skipped - Resend API key not configured. Configure it in /app/backend/.env")
+        logger.warning("⚠️ Email notification skipped - Resend API key not configured. Configure it in /app/backend/.env")
         logger.info(f"📧 Would have sent email to: {ADMIN_EMAIL}")
         logger.info(f"📋 Client: {input.first_name} {input.last_name} ({input.email})")
         logger.info(f"✓ Éligible: {'OUI' if is_eligible else 'NON'}")
@@ -364,14 +368,78 @@ async def get_eligibility_requests():
 # Contact endpoints
 @api_router.post("/contact", response_model=ContactRequest)
 async def create_contact_request(input: ContactRequestCreate):
-    """Créer une demande de contact"""
+    """Créer une demande de contact / devis (envoie un email à l'admin)."""
     contact_dict = input.model_dump()
     contact_obj = ContactRequest(**contact_dict)
-    
+
     doc = contact_obj.model_dump()
     doc['timestamp'] = doc['timestamp'].isoformat()
-    
+
     _ = await db.contact_requests.insert_one(doc)
+
+    # Send email notification to admin (devis / contact)
+    if resend.api_key and resend.api_key != 're_your_api_key_here':
+        try:
+            isolation_label_map = {
+                "deroule": "Isolation par Déroulé (URSA SOUFL'R ROLL 280 • ACERMI 03/058/087)",
+                "soufflage": "Isolation par Soufflage (URSA SOUFL'R 47 • ACERMI 14/D/58/950)",
+                "indecis": "Je ne sais pas encore (conseil par notre équipe)",
+            }
+            isolation_display = isolation_label_map.get(input.isolation_type or "", input.isolation_type or "Non précisé")
+
+            address_block = f'<div class="info"><span class="label">Adresse / Code postal:</span> {input.address}</div>' if input.address else ""
+            message_block = f'<div style="margin: 20px 0; padding: 16px; background-color: white; border-left: 4px solid #166534; border-radius: 4px;"><strong>Message:</strong><br/><span style="white-space: pre-wrap;">{input.message}</span></div>' if input.message else ""
+
+            subject_prefix = "Nouvelle demande de devis" if (input.address or input.isolation_type) else "Nouvelle demande de contact"
+
+            html_content = f"""
+            <html>
+            <head>
+                <style>
+                    body {{ font-family: Arial, sans-serif; line-height: 1.6; color: #333; }}
+                    .container {{ max-width: 600px; margin: 0 auto; padding: 20px; }}
+                    .header {{ background-color: #166534; color: white; padding: 20px; text-align: center; border-radius: 8px 8px 0 0; }}
+                    .content {{ background-color: #f9f9f9; padding: 20px; border-radius: 0 0 8px 8px; }}
+                    .info {{ margin: 10px 0; }}
+                    .label {{ font-weight: bold; color: #166534; }}
+                </style>
+            </head>
+            <body>
+                <div class="container">
+                    <div class="header">
+                        <h1>{subject_prefix}</h1>
+                    </div>
+                    <div class="content">
+                        <h2>Informations du client</h2>
+                        <div class="info"><span class="label">Nom:</span> {input.name}</div>
+                        <div class="info"><span class="label">Email:</span> {input.email}</div>
+                        <div class="info"><span class="label">Téléphone:</span> {input.phone}</div>
+                        {address_block}
+                        <div class="info"><span class="label">Type d'isolation souhaité:</span> {isolation_display}</div>
+                        {message_block}
+                        <div style="margin-top: 24px; padding: 16px; background-color: #fff3cd; border-left: 4px solid #F59E0B; border-radius: 4px;">
+                            <strong>Action requise:</strong> Recontactez ce client en moins de 24h.
+                        </div>
+                    </div>
+                </div>
+            </body>
+            </html>
+            """
+
+            params = {
+                "from": SENDER_EMAIL,
+                "to": [ADMIN_EMAIL],
+                "subject": f"{subject_prefix} - {input.name}",
+                "html": html_content,
+            }
+
+            await asyncio.to_thread(resend.Emails.send, params)
+            logger.info(f"✅ Contact/devis email sent for {input.email}")
+        except Exception as e:
+            logger.error(f"❌ Failed to send contact/devis email: {e}")
+    else:
+        logger.warning("⚠️ Contact email skipped - Resend API key not configured.")
+
     return contact_obj
 
 @api_router.get("/contact", response_model=List[ContactRequest])

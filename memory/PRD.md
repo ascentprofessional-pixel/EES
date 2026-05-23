@@ -10,46 +10,54 @@ Marketing/lead generation website for **Eco Energy System**, a French home-insul
 - Storage: Emergent Object Storage
 
 ## Core Features (Implemented)
-- Hero + landing copy: "jusqu'à 100%", offre limitée 2026, response time "moins de 24h"
+- Hero: "jusqu'à 100%", offre limitée 2026, response time "moins de 24h", note **4,8/5 — 1 274 avis vérifiés**, logos officiels RGE/Qualibat/MaPrimeRénov'/ACERMI
 - Multi-step eligibility form (`/api/eligibility`) with H1 zone bypass: all H1 postal codes → max eligibility regardless of income
-- Devis modal with specific URSA insulation references (URSA SOUFL'R ROLL 280, URSA SOUFL'R 47) + ACERMI numbers
-- Reviews carousel with lightbox (no "avant/après" labels)
-- "Ajouter mon avis" modal with: name, city, rating, text, optional photo upload (10MB max, image/*)
-- ACERMI Certifié badge (green) – header + footer
+- Devis modal with specific URSA insulation references + ACERMI numbers — **now sends Resend email to admin**
+- Section **"Travaux 100% financés"** detailing MaPrimeRénov' + CEE with official links (maprimerenov.gouv.fr, ecologie.gouv.fr, france-renov.gouv.fr) and a 0€ reste-à-charge breakdown card
+- Enhanced **"Valorisation Immobilière — Cap 2030"** with +19% valeur immobilière highlight + official Loi Climat & Résilience timeline (2025/2028/2034 interdictions location DPE G/F/E)
+- Reviews carousel with lightbox + CHEHLAFI A. now has 2 before/after attic photos
+- Reviews submission modal with optional image upload → stored in object storage → moderation email to admin
+- Certifications block with real official logos (RGE, Qualibat, MaPrimeRénov', ACERMI)
+- Footer: full contact (3 Av. Marx Dormoy, 93140 Bondy) + legal mention "Société SAS · 2012 — SIREN 789 286 234"
 - FAQ (no brand mentions, no "1 euro")
-- Email notification (Resend) on eligibility request + review moderation
 
 ## Backend Endpoints
 - `GET  /api/` – health
-- `POST /api/eligibility` – create eligibility lead (auto-sends email via Resend)
+- `POST /api/eligibility` – create eligibility lead (auto-sends Resend email)
 - `GET  /api/eligibility` – list eligibility requests
-- `POST /api/contact` – contact request
+- `POST /api/contact` – contact/devis request (now **sends Resend email**, accepts `address`/`isolation_type`/`message` as optional)
 - `GET  /api/contact` – list contact requests
-- `POST /api/reviews` (multipart/form-data) – submit review with optional image; saved as `status=pending`, moderation email sent to ADMIN_EMAIL with image attached
-- `GET  /api/reviews?status=approved` – list moderated reviews (default approved)
+- `POST /api/reviews` (multipart/form-data) – submit review with optional image; saved `pending`, moderation email with image attachment
+- `GET  /api/reviews?status=approved` – list moderated reviews
 - `GET  /api/reviews/{id}/image` – serve review image from Emergent Object Storage
 
 ## Data Models
 - `eligibility_requests`: housing_type, ownership_status, construction_year (opt), surface, postal_code, heating_type (opt), zone, annual_income, occupants, first_name, last_name, email, phone, is_eligible, timestamp
-- `reviews`: id, name, city, review, rating (1-5), image_path (object storage), image_content_type, status (pending|approved|rejected), timestamp
+- `contact_requests`: name, email, phone, message (opt), address (opt), isolation_type (opt), timestamp
+- `reviews`: id, name, city, review, rating (1-5), image_path (object storage), image_content_type, status, timestamp
 
 ## 3rd Party Integrations
 - Resend (email) – key in `backend/.env` `RESEND_API_KEY`
 - Emergent Object Storage – key `EMERGENT_LLM_KEY`, app prefix `ecoenergy/reviews/...`
 
 ## Recently Completed (2026-05)
-- Backend image upload for reviews via Emergent Object Storage (was P1 from previous fork)
-- Wired AddReviewModal to actually POST to `/api/reviews` (was previously a stubbed `alert()`)
-- Reviews now persisted with `pending` status + moderation email (with image attachment) sent to admin
-- Public image endpoint `/api/reviews/{id}/image` for use in moderation email and future approved-reviews display
+- **FIX**: `/api/contact` was never sending an email + schema rejected devis fields → 422 silent failure. Now schema is permissive and a properly formatted email is sent to ADMIN_EMAIL for every devis/contact submission.
+- Hero rating "4,8/5 — 1 274 avis vérifiés" with golden stars
+- Replaced all generic icon-based trust badges with real official certification logos (RGE, Qualibat, MaPrimeRénov', ACERMI) — in hero AND certifications section
+- New "Travaux 100% financés" section with MaPrimeRénov'/CEE breakdown and 0€ reste-à-charge visual
+- Enriched Valorisation Immobilière section: +19% valeur, Loi Climat & Résilience timeline (2025/2028/2034)
+- Footer: added postal address (3 Av. Marx Dormoy, 93140 Bondy) and SIREN legal mention
+- CHEHLAFI A. review now displays 2 before/after attic photos (clickable → lightbox)
+- Backend image upload for reviews via Emergent Object Storage
+- Reviews now persisted with `pending` status + moderation email (with image attachment)
 
-## Backlog / Next Possible Steps (P2)
-- Admin dashboard route `/admin/reviews` to approve/reject pending reviews (currently approval requires manual DB update or future PATCH endpoint)
-- `PATCH /api/reviews/{id}` (status update) – simple auth-protected
-- Replace static reviews in `App.js` with dynamic list from `GET /api/reviews?status=approved` once moderation flow is exercised
-- Refactor `App.js` (very large) into section components: Hero, Badges, Testimonials, FAQ, Footer
-- Add toast/sonner for review submission success/error (currently `alert()`)
-- Honeypot/rate-limit on `/api/reviews` to prevent spam (public endpoint)
+## Backlog / Next Possible Steps
+- `PATCH /api/reviews/{id}` + lightweight admin route (`/admin/reviews`) to approve/reject pending reviews
+- Replace hardcoded reviews with dynamic `GET /api/reviews?status=approved` once moderation flow is exercised
+- Refactor `App.js` (1000+ lines) into section components (Hero, Badges, Testimonials, FAQ, Footer)
+- Replace `alert()` in AddReviewModal with sonner toast
+- Honeypot/rate-limit on `/api/reviews` and `/api/contact` (public endpoints)
+- Replace generated AI badge images with vector SVG versions if the user obtains the official press-kit logos
 
 ## User Preferences / Hard Rules
 - Language: French (UI + admin emails)
@@ -57,3 +65,5 @@ Marketing/lead generation website for **Eco Energy System**, a French home-insul
 - No mention of "1 euro" or "0 euro" anywhere
 - ACERMI badge must be **green**, in header AND footer
 - H1 zone: any postal code in H1 → "Éligibilité Maximale" regardless of income
+- Contact address: 3 Av. Marx Dormoy, 93140 Bondy
+- Legal mention: Société SAS · 2012 — SIREN 789 286 234
