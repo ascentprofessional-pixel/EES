@@ -5,6 +5,8 @@ import { Input } from './ui/input';
 import { Textarea } from './ui/textarea';
 import { Label } from './ui/label';
 
+const API = process.env.REACT_APP_BACKEND_URL;
+
 export const AddReviewModal = ({ onClose }) => {
   const [formData, setFormData] = useState({
     name: '',
@@ -14,10 +16,17 @@ export const AddReviewModal = ({ onClose }) => {
   });
   const [imagePreview, setImagePreview] = useState(null);
   const [imageFile, setImageFile] = useState(null);
+  const [submitting, setSubmitting] = useState(false);
+  const [errorMsg, setErrorMsg] = useState('');
 
   const handleImageChange = (e) => {
     const file = e.target.files[0];
     if (file) {
+      if (file.size > 10 * 1024 * 1024) {
+        setErrorMsg('Image trop volumineuse (max 10MB)');
+        return;
+      }
+      setErrorMsg('');
       setImageFile(file);
       const reader = new FileReader();
       reader.onloadend = () => {
@@ -32,13 +41,39 @@ export const AddReviewModal = ({ onClose }) => {
     setImageFile(null);
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    // Ici vous pouvez ajouter la logique pour envoyer l'avis et l'image à votre backend
-    console.log('Form data:', formData);
-    console.log('Image file:', imageFile);
-    alert('Merci pour votre avis ! Il sera publié après vérification par notre équipe.');
-    onClose();
+    if (submitting) return;
+    setSubmitting(true);
+    setErrorMsg('');
+
+    try {
+      const payload = new FormData();
+      payload.append('name', formData.name);
+      payload.append('city', formData.city);
+      payload.append('review', formData.review);
+      payload.append('rating', String(formData.rating));
+      if (imageFile) {
+        payload.append('image', imageFile);
+      }
+
+      const res = await fetch(`${API}/api/reviews`, {
+        method: 'POST',
+        body: payload,
+      });
+
+      if (!res.ok) {
+        const err = await res.json().catch(() => ({}));
+        throw new Error(err.detail || 'Erreur lors de l\'envoi de l\'avis');
+      }
+
+      alert('Merci pour votre avis ! Il sera publié après vérification par notre équipe.');
+      onClose();
+    } catch (err) {
+      setErrorMsg(err.message || 'Une erreur est survenue. Veuillez réessayer.');
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   return (
@@ -149,6 +184,7 @@ export const AddReviewModal = ({ onClose }) => {
                     className="hidden" 
                     accept="image/*"
                     onChange={handleImageChange}
+                    data-testid="review-image-input"
                   />
                 </label>
               )}
@@ -161,16 +197,26 @@ export const AddReviewModal = ({ onClose }) => {
               onClick={onClose}
               variant="outline"
               className="flex-1 rounded-full"
+              data-testid="review-cancel-btn"
+              disabled={submitting}
             >
               Annuler
             </Button>
             <Button
               type="submit"
               className="flex-1 bg-green-700 hover:bg-green-800 text-white rounded-full"
+              data-testid="review-submit-btn"
+              disabled={submitting}
             >
-              Envoyer
+              {submitting ? 'Envoi...' : 'Envoyer'}
             </Button>
           </div>
+
+          {errorMsg && (
+            <p className="text-sm text-red-600 mt-2 text-center" data-testid="review-error-msg">
+              {errorMsg}
+            </p>
+          )}
         </form>
 
         <p className="text-xs text-stone-500 mt-4 text-center" style={{ fontFamily: 'DM Sans, sans-serif' }}>

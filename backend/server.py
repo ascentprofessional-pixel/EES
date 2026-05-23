@@ -1,4 +1,4 @@
-from fastapi import FastAPI, APIRouter
+from fastapi import FastAPI, APIRouter, UploadFile, File, Form, HTTPException, Response
 from dotenv import load_dotenv
 from starlette.middleware.cors import CORSMiddleware
 from motor.motor_asyncio import AsyncIOMotorClient
@@ -11,6 +11,8 @@ import uuid
 from datetime import datetime, timezone
 import asyncio
 import resend
+import requests
+import base64
 
 
 ROOT_DIR = Path(__file__).parent
@@ -25,6 +27,67 @@ db = client[os.environ['DB_NAME']]
 resend.api_key = os.environ.get('RESEND_API_KEY', '')
 SENDER_EMAIL = os.environ.get('SENDER_EMAIL', 'onboarding@resend.dev')
 ADMIN_EMAIL = os.environ.get('ADMIN_EMAIL', 'contact@ecoenergy.fr')
+
+# Emergent Object Storage configuration
+STORAGE_URL = "https://integrations.emergentagent.com/objstore/api/v1/storage"
+EMERGENT_KEY = os.environ.get("EMERGENT_LLM_KEY", "")
+APP_NAME = os.environ.get("APP_NAME", "ecoenergy")
+storage_key: Optional[str] = None
+
+MIME_TYPES = {
+    "jpg": "image/jpeg", "jpeg": "image/jpeg", "png": "image/png",
+    "gif": "image/gif", "webp": "image/webp",
+}
+
+
+def init_storage() -> Optional[str]:
+    """Initialize storage session. Returns reusable storage_key."""
+    global storage_key
+    if storage_key:
+        return storage_key
+    if not EMERGENT_KEY:
+        return None
+    try:
+        resp = requests.post(
+            f"{STORAGE_URL}/init",
+            json={"emergent_key": EMERGENT_KEY},
+            timeout=30,
+        )
+        resp.raise_for_status()
+        storage_key = resp.json()["storage_key"]
+        return storage_key
+    except Exception as e:
+        logging.getLogger(__name__).error(f"Storage init failed: {e}")
+        return None
+
+
+def put_object(path: str, data: bytes, content_type: str) -> dict:
+    """Upload a file to object storage."""
+    key = init_storage()
+    if not key:
+        raise RuntimeError("Storage not initialized")
+    resp = requests.put(
+        f"{STORAGE_URL}/objects/{path}",
+        headers={"X-Storage-Key": key, "Content-Type": content_type},
+        data=data,
+        timeout=120,
+    )
+    resp.raise_for_status()
+    return resp.json()
+
+
+def get_object(path: str) -> tuple:
+    """Download a file from object storage. Returns (content_bytes, content_type)."""
+    key = init_storage()
+    if not key:
+        raise RuntimeError("Storage not initialized")
+    resp = requests.get(
+        f"{STORAGE_URL}/objects/{path}",
+        headers={"X-Storage-Key": key},
+        timeout=60,
+    )
+    resp.raise_for_status()
+    return resp.content, resp.headers.get("Content-Type", "application/octet-stream")
 
 # Create the main app without a prefix
 app = FastAPI()
@@ -106,6 +169,20 @@ class ContactRequestCreate(BaseModel):
     email: EmailStr
     phone: str
     message: str
+
+
+# Review Models
+class Review(BaseModel):
+    model_config = ConfigDict(extra="ignore")
+
+    id: str = Field(default_factory=lambda: str(uuid.uuid4()))
+    name: str
+    city: str
+    review: str
+    rating: int = 5
+    image_path: Optional[str] = None  # storage path in object store
+    status: str = "pending"  # pending | approved | rejected
+    timestamp: datetime = Field(default_factory=lambda: datetime.now(timezone.utc))
 
 
 # Helper function to check eligibility
@@ -309,6 +386,160 @@ async def get_contact_requests():
     return contacts
 
 
+# Review endpoints
+@api_router.post("/reviews", response_model=Review)
+async def create_review(
+    name: str = Form(...),
+    city: str = Form(...),
+    review: str = Form(...),
+    rating: int = Form(5),
+    image: Optional[UploadFile] = File(None),
+):
+    """Soumettre un avis client (avec image optionnelle). L'avis est mis en statut 'pending' et l'admin reçoit un email pour modération."""
+    if rating < 1 or rating > 5:
+        raise HTTPException(status_code=400, detail="Rating must be between 1 and 5")
+
+    image_path: Optional[str] = None
+    image_content_type: Optional[str] = None
+    image_bytes: Optional[bytes] = None
+
+    if image is not None and image.filename:
+        # Validate content type
+        content_type = (image.content_type or "").lower()
+        if not content_type.startswith("image/"):
+            raise HTTPException(status_code=400, detail="Le fichier doit être une image")
+
+        image_bytes = await image.read()
+        # 10MB limit
+        if len(image_bytes) > 10 * 1024 * 1024:
+            raise HTTPException(status_code=400, detail="Image trop volumineuse (max 10MB)")
+
+        ext = "bin"
+        if "." in image.filename:
+            ext = image.filename.rsplit(".", 1)[-1].lower()
+        if ext not in MIME_TYPES:
+            ext = "jpg"
+
+        path = f"{APP_NAME}/reviews/{uuid.uuid4()}.{ext}"
+        try:
+            result = put_object(path, image_bytes, content_type or MIME_TYPES.get(ext, "image/jpeg"))
+            image_path = result["path"]
+            image_content_type = content_type or MIME_TYPES.get(ext, "image/jpeg")
+        except Exception as e:
+            logger.error(f"Failed to upload review image: {e}")
+            raise HTTPException(status_code=500, detail="Échec de l'upload de l'image")
+
+    review_obj = Review(
+        name=name,
+        city=city,
+        review=review,
+        rating=rating,
+        image_path=image_path,
+        status="pending",
+    )
+
+    doc = review_obj.model_dump()
+    doc['timestamp'] = doc['timestamp'].isoformat()
+    if image_content_type:
+        doc['image_content_type'] = image_content_type
+
+    await db.reviews.insert_one(doc)
+
+    # Build public image URL for moderation email
+    backend_public_url = os.environ.get("PUBLIC_BACKEND_URL", "")
+    image_url_for_email = None
+    if image_path and backend_public_url:
+        image_url_for_email = f"{backend_public_url.rstrip('/')}/api/reviews/{review_obj.id}/image"
+
+    # Send moderation email
+    if resend.api_key and resend.api_key != 're_your_api_key_here':
+        try:
+            star_str = "★" * rating + "☆" * (5 - rating)
+            image_block = ""
+            if image_url_for_email:
+                image_block = f'<div style="margin: 20px 0;"><strong>Photo jointe:</strong><br/><img src="{image_url_for_email}" alt="Photo travaux" style="max-width: 100%; border-radius: 8px; margin-top: 10px;" /></div>'
+            elif image_path:
+                image_block = '<div style="margin: 20px 0; color: #92400e;"><strong>📎 Photo jointe (voir pièce jointe ci-dessous)</strong></div>'
+
+            html_content = f"""
+            <html>
+            <body style="font-family: Arial, sans-serif; line-height: 1.6; color: #333;">
+                <div style="max-width: 600px; margin: 0 auto; padding: 20px;">
+                    <div style="background-color: #166534; color: white; padding: 20px; text-align: center; border-radius: 8px 8px 0 0;">
+                        <h1 style="margin: 0;">Nouvel avis client à modérer</h1>
+                    </div>
+                    <div style="background-color: #f9f9f9; padding: 24px; border-radius: 0 0 8px 8px;">
+                        <p><strong>Nom:</strong> {name}</p>
+                        <p><strong>Ville:</strong> {city}</p>
+                        <p><strong>Note:</strong> <span style="color: #f59e0b; font-size: 18px;">{star_str}</span> ({rating}/5)</p>
+                        <div style="margin: 20px 0; padding: 16px; background-color: white; border-left: 4px solid #166534; border-radius: 4px;">
+                            <p style="white-space: pre-wrap; margin: 0;">{review}</p>
+                        </div>
+                        {image_block}
+                        <div style="margin-top: 24px; padding: 16px; background-color: #fff3cd; border-left: 4px solid #F59E0B; border-radius: 4px;">
+                            <strong>Action requise:</strong> Cet avis est en attente de modération.<br/>
+                            ID: {review_obj.id}
+                        </div>
+                    </div>
+                </div>
+            </body>
+            </html>
+            """
+
+            params = {
+                "from": SENDER_EMAIL,
+                "to": [ADMIN_EMAIL],
+                "subject": f"Nouvel avis à modérer - {name} ({city}) - {rating}/5",
+                "html": html_content,
+            }
+
+            # Attach image directly if we have bytes (works even without PUBLIC_BACKEND_URL)
+            if image_bytes:
+                ext = image_path.rsplit(".", 1)[-1] if image_path else "jpg"
+                params["attachments"] = [{
+                    "filename": f"avis-{review_obj.id[:8]}.{ext}",
+                    "content": list(image_bytes),
+                }]
+
+            await asyncio.to_thread(resend.Emails.send, params)
+            logger.info(f"✅ Review moderation email sent for review {review_obj.id}")
+        except Exception as e:
+            logger.error(f"❌ Failed to send review moderation email: {e}")
+    else:
+        logger.warning("⚠️ Review moderation email skipped - Resend API key not configured.")
+
+    return review_obj
+
+
+@api_router.get("/reviews", response_model=List[Review])
+async def get_reviews(status: Optional[str] = "approved"):
+    """Récupérer les avis. Par défaut, seuls les avis approuvés sont retournés."""
+    query = {}
+    if status:
+        query["status"] = status
+    reviews = await db.reviews.find(query, {"_id": 0}).sort("timestamp", -1).to_list(200)
+
+    for r in reviews:
+        if isinstance(r.get('timestamp'), str):
+            r['timestamp'] = datetime.fromisoformat(r['timestamp'])
+    return reviews
+
+
+@api_router.get("/reviews/{review_id}/image")
+async def get_review_image(review_id: str):
+    """Servir l'image d'un avis (utilisé dans les emails de modération et sur le site)."""
+    record = await db.reviews.find_one({"id": review_id}, {"_id": 0})
+    if not record or not record.get("image_path"):
+        raise HTTPException(status_code=404, detail="Image non trouvée")
+    try:
+        data, content_type = get_object(record["image_path"])
+    except Exception as e:
+        logger.error(f"Failed to fetch image {record['image_path']}: {e}")
+        raise HTTPException(status_code=500, detail="Erreur lors de la récupération de l'image")
+    stored_ct = record.get("image_content_type") or content_type
+    return Response(content=data, media_type=stored_ct)
+
+
 # Include the router in the main app
 app.include_router(api_router)
 
@@ -330,3 +561,16 @@ logger = logging.getLogger(__name__)
 @app.on_event("shutdown")
 async def shutdown_db_client():
     client.close()
+
+
+@app.on_event("startup")
+async def startup_event():
+    """Initialize object storage at startup."""
+    try:
+        key = init_storage()
+        if key:
+            logger.info("✅ Object storage initialized successfully")
+        else:
+            logger.warning("⚠️ Object storage init skipped - EMERGENT_LLM_KEY not configured")
+    except Exception as e:
+        logger.error(f"❌ Object storage init failed at startup: {e}")
