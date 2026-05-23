@@ -168,12 +168,32 @@ const Home = () => {
                 </Button>
               </div>
 
-              {/* Trust badges - logos officiels */}
+              {/* Trust badges */}
               <div className="flex flex-wrap items-center gap-4 sm:gap-6 pt-4" data-testid="hero-trust-badges">
-                <img src="/logos/rge_badge.png" alt="RGE Reconnu Garant de l'Environnement" className="h-16 w-auto object-contain" />
-                <img src="/logos/qualibat_badge.png" alt="Qualibat RGE" className="h-16 w-auto object-contain" />
-                <img src="/logos/maprimerenov_badge.png" alt="MaPrimeRénov'" className="h-16 w-auto object-contain" />
-                <img src="/logos/acermi_badge.png" alt="ACERMI Certification matériaux isolants" className="h-16 w-auto object-contain" />
+                <div className="flex items-center gap-2 text-sm text-stone-600">
+                  <div className="bg-green-700 text-white p-2 rounded-lg">
+                    <Check className="w-4 h-4" />
+                  </div>
+                  <span className="font-medium">ACERMI Certifié</span>
+                </div>
+                <div className="flex items-center gap-2 text-sm text-stone-600">
+                  <div className="bg-green-700 text-white p-2 rounded-lg">
+                    <Shield className="w-4 h-4" />
+                  </div>
+                  <span className="font-medium">RGE Certifié</span>
+                </div>
+                <div className="flex items-center gap-2 text-sm text-stone-600">
+                  <div className="bg-green-700 text-white p-2 rounded-lg">
+                    <Award className="w-4 h-4" />
+                  </div>
+                  <span className="font-medium">Garantie Décennale</span>
+                </div>
+                <div className="flex items-center gap-2 text-sm text-stone-600">
+                  <div className="bg-green-700 text-white p-2 rounded-lg">
+                    <Leaf className="w-4 h-4" />
+                  </div>
+                  <span className="font-medium">Éco-responsable</span>
+                </div>
               </div>
             </div>
 
@@ -277,13 +297,9 @@ const Home = () => {
                     <HomeIcon className="w-10 h-10 text-white" />
                   </div>
                   <div className="flex-1">
-                    <h3 className="text-3xl lg:text-4xl font-bold text-white mb-3" style={{ fontFamily: 'Outfit, sans-serif' }}>
+                    <h3 className="text-3xl lg:text-4xl font-bold text-white mb-4" style={{ fontFamily: 'Outfit, sans-serif' }}>
                       Valorisation Immobilière — Cap 2030
                     </h3>
-                    <p className="text-white text-2xl font-bold mb-4">
-                      <span className="bg-amber-500 text-stone-900 px-3 py-1 rounded-lg">+19% de valeur immobilière</span>
-                      <span className="text-white/90 text-lg font-normal block mt-2">…sans débourser un centime de votre poche. Travaux financés par MaPrimeRénov' et les CEE.</span>
-                    </p>
                     <p className="text-white/90 leading-relaxed">
                       La <strong className="text-white">Loi Climat et Résilience (n°2021-1104)</strong> rend la location des passoires thermiques (DPE&nbsp;F et G) progressivement interdite. Anticiper, c'est préserver la valeur de votre bien — et la sécurité d'une mise en location future.
                     </p>
@@ -466,101 +482,66 @@ const Home = () => {
 
       {/* Travaux 100% financés Section */}
       <section id="financement" className="py-24 px-4 sm:px-6 lg:px-8 bg-gradient-to-br from-green-900 via-green-800 to-green-700 text-white" data-testid="financement-section">
-        <div className="max-w-7xl mx-auto">
-          <div className="grid lg:grid-cols-2 gap-12 items-center">
-            <div>
-              <div className="inline-block bg-amber-500 text-stone-900 px-4 py-2 rounded-full text-sm font-bold mb-6">
-                💰 Aides cumulables de l'État
-              </div>
-              <h2 
-                className="text-4xl sm:text-5xl font-bold mb-6 leading-tight"
-                style={{ fontFamily: 'Outfit, sans-serif' }}
-              >
-                Travaux <span className="text-amber-400">100% financés</span>,<br/>aucun reste à charge.
-              </h2>
-              <p className="text-lg text-white/90 leading-relaxed mb-6">
-                Votre isolation de combles est <strong className="text-white">entièrement prise en charge</strong> par le cumul de <strong className="text-amber-300">MaPrimeRénov'</strong> (Anah) et des <strong className="text-amber-300">Certificats d'Économies d'Énergie (CEE)</strong>, dispositifs officiels de l'État.
-              </p>
-              <ul className="space-y-3 mb-8">
-                <li className="flex items-start gap-3">
-                  <div className="bg-amber-400 text-stone-900 rounded-full p-1 mt-0.5 shrink-0">
-                    <Check className="w-4 h-4" strokeWidth={3} />
-                  </div>
-                  <span className="text-white/95"><strong>MaPrimeRénov'</strong> — Aide directe de l'État (Anah), versée selon vos revenus.</span>
-                </li>
-                <li className="flex items-start gap-3">
-                  <div className="bg-amber-400 text-stone-900 rounded-full p-1 mt-0.5 shrink-0">
-                    <Check className="w-4 h-4" strokeWidth={3} />
-                  </div>
-                  <span className="text-white/95"><strong>CEE (Coup de pouce Isolation)</strong> — Financée par les fournisseurs d'énergie, obligatoire depuis la loi POPE 2005.</span>
-                </li>
-                <li className="flex items-start gap-3">
-                  <div className="bg-amber-400 text-stone-900 rounded-full p-1 mt-0.5 shrink-0">
-                    <Check className="w-4 h-4" strokeWidth={3} />
-                  </div>
-                  <span className="text-white/95"><strong>0€ avancés</strong> — Nous nous occupons des démarches, vous ne payez rien.</span>
-                </li>
-                <li className="flex items-start gap-3">
-                  <div className="bg-amber-400 text-stone-900 rounded-full p-1 mt-0.5 shrink-0">
-                    <Check className="w-4 h-4" strokeWidth={3} />
-                  </div>
-                  <span className="text-white/95"><strong>Économies d'énergie immédiates</strong> dès le premier hiver.</span>
-                </li>
-              </ul>
-
-              <div className="flex flex-wrap gap-3 text-xs text-white/70">
-                <a href="https://www.maprimerenov.gouv.fr" target="_blank" rel="noopener noreferrer" className="underline hover:text-amber-300 transition-colors" data-testid="link-maprimerenov">
-                  → maprimerenov.gouv.fr (source officielle)
-                </a>
-                <a href="https://www.ecologie.gouv.fr/dispositif-des-certificats-deconomies-denergie" target="_blank" rel="noopener noreferrer" className="underline hover:text-amber-300 transition-colors" data-testid="link-cee">
-                  → CEE — ecologie.gouv.fr
-                </a>
-                <a href="https://france-renov.gouv.fr" target="_blank" rel="noopener noreferrer" className="underline hover:text-amber-300 transition-colors" data-testid="link-france-renov">
-                  → France Rénov'
-                </a>
-              </div>
-            </div>
-
-            {/* Visualisation montant restant à charge */}
-            <div className="bg-white/10 backdrop-blur-sm border border-white/20 rounded-3xl p-8">
-              <p className="text-white/80 text-sm uppercase tracking-wider mb-2 font-semibold">Reste à charge</p>
-              <div className="flex items-baseline gap-2 mb-6">
-                <span className="text-7xl sm:text-8xl font-black text-amber-400" style={{ fontFamily: 'Outfit, sans-serif' }}>0</span>
-                <span className="text-5xl font-bold text-amber-400">€</span>
-              </div>
-
-              <div className="space-y-3 mb-6">
-                <div className="flex items-center justify-between py-3 border-b border-white/20">
-                  <span className="text-white/90">Coût des travaux</span>
-                  <span className="font-bold text-white">≈ 4 200 €</span>
-                </div>
-                <div className="flex items-center justify-between py-3 border-b border-white/20">
-                  <span className="text-white/90">Aide MaPrimeRénov'</span>
-                  <span className="font-bold text-amber-300">− 1 800 €</span>
-                </div>
-                <div className="flex items-center justify-between py-3 border-b border-white/20">
-                  <span className="text-white/90">Prime CEE</span>
-                  <span className="font-bold text-amber-300">− 2 400 €</span>
-                </div>
-                <div className="flex items-center justify-between py-3">
-                  <span className="text-white font-semibold">Vous payez</span>
-                  <span className="font-black text-2xl text-amber-400">0 €</span>
-                </div>
-              </div>
-
-              <p className="text-white/70 text-xs italic">
-                Exemple pour un logement de 80 m² en zone H1, foyer revenus modestes (barèmes Anah 2025). Montant exact calculé selon votre situation.
-              </p>
-
-              <Button
-                onClick={() => setShowForm(true)}
-                className="w-full mt-6 bg-amber-400 hover:bg-amber-500 text-stone-900 rounded-full py-6 text-lg font-bold shadow-xl"
-                data-testid="financement-cta-button"
-              >
-                Vérifier mes aides en 2 min
-              </Button>
-            </div>
+        <div className="max-w-5xl mx-auto text-center">
+          <div className="inline-block bg-amber-500 text-stone-900 px-4 py-2 rounded-full text-sm font-bold mb-6">
+            💰 Aides cumulables de l'État
           </div>
+          <h2
+            className="text-4xl sm:text-5xl font-bold mb-6 leading-tight"
+            style={{ fontFamily: 'Outfit, sans-serif' }}
+          >
+            Travaux <span className="text-amber-400">100% financés</span>,<br/>aucun reste à charge.
+          </h2>
+          <p className="text-lg text-white/90 leading-relaxed mb-10 max-w-3xl mx-auto">
+            Votre isolation de combles est <strong className="text-white">entièrement prise en charge</strong> par le cumul de <strong className="text-amber-300">MaPrimeRénov'</strong> (Anah) et des <strong className="text-amber-300">Certificats d'Économies d'Énergie (CEE)</strong>, dispositifs officiels de l'État.
+          </p>
+
+          <ul className="space-y-3 mb-10 text-left max-w-2xl mx-auto">
+            <li className="flex items-start gap-3">
+              <div className="bg-amber-400 text-stone-900 rounded-full p-1 mt-0.5 shrink-0">
+                <Check className="w-4 h-4" strokeWidth={3} />
+              </div>
+              <span className="text-white/95"><strong>MaPrimeRénov'</strong> — Aide directe de l'État (Anah), versée selon vos revenus.</span>
+            </li>
+            <li className="flex items-start gap-3">
+              <div className="bg-amber-400 text-stone-900 rounded-full p-1 mt-0.5 shrink-0">
+                <Check className="w-4 h-4" strokeWidth={3} />
+              </div>
+              <span className="text-white/95"><strong>CEE (Coup de pouce Isolation)</strong> — Financée par les fournisseurs d'énergie, obligatoire depuis la loi POPE 2005.</span>
+            </li>
+            <li className="flex items-start gap-3">
+              <div className="bg-amber-400 text-stone-900 rounded-full p-1 mt-0.5 shrink-0">
+                <Check className="w-4 h-4" strokeWidth={3} />
+              </div>
+              <span className="text-white/95"><strong>Nous nous occupons du dossier</strong> — Constitution administrative, demandes d'aides, suivi : on prend tout en charge à votre place.</span>
+            </li>
+            <li className="flex items-start gap-3">
+              <div className="bg-amber-400 text-stone-900 rounded-full p-1 mt-0.5 shrink-0">
+                <Check className="w-4 h-4" strokeWidth={3} />
+              </div>
+              <span className="text-white/95"><strong>Économies d'énergie immédiates</strong> dès le premier hiver.</span>
+            </li>
+          </ul>
+
+          <div className="flex flex-wrap justify-center gap-4 text-xs text-white/70 mb-8">
+            <a href="https://www.maprimerenov.gouv.fr" target="_blank" rel="noopener noreferrer" className="underline hover:text-amber-300 transition-colors" data-testid="link-maprimerenov">
+              → maprimerenov.gouv.fr (source officielle)
+            </a>
+            <a href="https://www.ecologie.gouv.fr/dispositif-des-certificats-deconomies-denergie" target="_blank" rel="noopener noreferrer" className="underline hover:text-amber-300 transition-colors" data-testid="link-cee">
+              → CEE — ecologie.gouv.fr
+            </a>
+            <a href="https://france-renov.gouv.fr" target="_blank" rel="noopener noreferrer" className="underline hover:text-amber-300 transition-colors" data-testid="link-france-renov">
+              → France Rénov'
+            </a>
+          </div>
+
+          <Button
+            onClick={() => setShowForm(true)}
+            className="bg-amber-400 hover:bg-amber-500 text-stone-900 rounded-full px-10 py-6 text-lg font-bold shadow-xl"
+            data-testid="financement-cta-button"
+          >
+            Vérifier mes aides en 2 min
+          </Button>
         </div>
       </section>
 

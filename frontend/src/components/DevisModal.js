@@ -17,15 +17,28 @@ export const DevisModal = ({ onClose }) => {
     email: '',
     phone: '',
     address: '',
+    postal_code: '',
+    city: '',
     isolation_type: ''
   });
 
   const handleSubmit = async (e) => {
     e.preventDefault();
     setLoading(true);
-    
+
     try {
-      await axios.post(`${API}/contact`, formData);
+      // Concaténer l'adresse complète pour le backend
+      const fullAddress = [formData.address, formData.postal_code, formData.city]
+        .filter(Boolean)
+        .join(', ');
+      const payload = {
+        name: formData.name,
+        email: formData.email,
+        phone: formData.phone,
+        address: fullAddress,
+        isolation_type: formData.isolation_type,
+      };
+      await axios.post(`${API}/contact`, payload);
       setSubmitted(true);
     } catch (error) {
       console.error('Erreur:', error);
@@ -120,17 +133,54 @@ export const DevisModal = ({ onClose }) => {
           <div>
             <Label htmlFor="address" className="flex items-center gap-2 mb-2">
               <MapPin className="w-4 h-4 text-green-700" />
-              Adresse / Code postal *
+              Adresse *
             </Label>
             <Input
               id="address"
               type="text"
-              placeholder="69001 Lyon"
+              placeholder="12 rue des Lilas"
               value={formData.address}
               onChange={(e) => setFormData({ ...formData, address: e.target.value })}
               required
               className="rounded-xl"
+              data-testid="devis-address-input"
             />
+          </div>
+
+          <div className="grid grid-cols-2 gap-3">
+            <div>
+              <Label htmlFor="postal_code" className="mb-2 block">
+                Code postal *
+              </Label>
+              <Input
+                id="postal_code"
+                type="text"
+                inputMode="numeric"
+                pattern="[0-9]{5}"
+                maxLength={5}
+                placeholder="69001"
+                value={formData.postal_code}
+                onChange={(e) => setFormData({ ...formData, postal_code: e.target.value.replace(/\D/g, '') })}
+                required
+                className="rounded-xl"
+                data-testid="devis-postal-code-input"
+              />
+            </div>
+            <div>
+              <Label htmlFor="city" className="mb-2 block">
+                Ville *
+              </Label>
+              <Input
+                id="city"
+                type="text"
+                placeholder="Lyon"
+                value={formData.city}
+                onChange={(e) => setFormData({ ...formData, city: e.target.value })}
+                required
+                className="rounded-xl"
+                data-testid="devis-city-input"
+              />
+            </div>
           </div>
 
           <div>
