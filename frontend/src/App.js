@@ -289,7 +289,7 @@ const Home = () => {
                 className="absolute inset-0 w-full h-full object-cover"
               />
               {/* Gradient overlay */}
-              <div className="absolute inset-0 bg-gradient-to-r from-green-900/95 via-green-800/90 to-green-700/75"></div>
+              <div className="absolute inset-0 bg-gradient-to-r from-green-900/80 via-green-800/70 to-green-700/50"></div>
 
               <div className="relative z-10 p-8 lg:p-10">
                 <div className="flex items-start gap-6 mb-8">
