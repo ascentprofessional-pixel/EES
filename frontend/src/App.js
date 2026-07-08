@@ -688,13 +688,15 @@ const Home = () => {
                 <img 
                   src="https://customer-assets.emergentagent.com/job_176bb40f-34c0-46f0-8c0d-322bd480c888/artifacts/b1l0rco7_0-10.jpeg" 
                   alt="Combles avant isolation" 
-                  className="w-full h-32 object-cover rounded-lg cursor-pointer hover:opacity-90 transition-opacity"
+                  className="w-full h-40 object-cover rounded-lg cursor-pointer hover:opacity-90 transition-opacity border border-stone-200"
+                  loading="lazy"
                   onClick={() => setLightboxImage("https://customer-assets.emergentagent.com/job_176bb40f-34c0-46f0-8c0d-322bd480c888/artifacts/b1l0rco7_0-10.jpeg")}
                 />
                 <img 
                   src="https://customer-assets.emergentagent.com/job_176bb40f-34c0-46f0-8c0d-322bd480c888/artifacts/swgy5657_0-11.jpeg" 
                   alt="Combles après isolation" 
-                  className="w-full h-32 object-cover rounded-lg cursor-pointer hover:opacity-90 transition-opacity"
+                  className="w-full h-40 object-cover rounded-lg cursor-pointer hover:opacity-90 transition-opacity border border-stone-200"
+                  loading="lazy"
                   onClick={() => setLightboxImage("https://customer-assets.emergentagent.com/job_176bb40f-34c0-46f0-8c0d-322bd480c888/artifacts/swgy5657_0-11.jpeg")}
                 />
               </div>
@@ -731,13 +733,15 @@ const Home = () => {
                 <img 
                   src="https://customer-assets.emergentagent.com/job_10e1dd02-ee26-4b3a-aafc-974144d1a14d/artifacts/6otc0lsz_b9c8d1c2-6b44-4320-a6bb-c2ca3144f63d.jpg" 
                   alt="Photo travaux 1" 
-                  className="w-full h-32 object-cover rounded-lg cursor-pointer hover:opacity-90 transition-opacity"
+                  className="w-full h-40 object-cover rounded-lg cursor-pointer hover:opacity-90 transition-opacity border border-stone-200"
+                  loading="lazy"
                   onClick={() => setLightboxImage("https://customer-assets.emergentagent.com/job_10e1dd02-ee26-4b3a-aafc-974144d1a14d/artifacts/6otc0lsz_b9c8d1c2-6b44-4320-a6bb-c2ca3144f63d.jpg")}
                 />
                 <img 
                   src="https://customer-assets.emergentagent.com/job_10e1dd02-ee26-4b3a-aafc-974144d1a14d/artifacts/tuvyr30i_e75e316a-01dd-449d-9f9b-b751a6d1d0db.jpg" 
                   alt="Photo travaux 2" 
-                  className="w-full h-32 object-cover rounded-lg cursor-pointer hover:opacity-90 transition-opacity"
+                  className="w-full h-40 object-cover rounded-lg cursor-pointer hover:opacity-90 transition-opacity border border-stone-200"
+                  loading="lazy"
                   onClick={() => setLightboxImage("https://customer-assets.emergentagent.com/job_10e1dd02-ee26-4b3a-aafc-974144d1a14d/artifacts/tuvyr30i_e75e316a-01dd-449d-9f9b-b751a6d1d0db.jpg")}
                 />
               </div>
@@ -774,13 +778,15 @@ const Home = () => {
                 <img 
                   src="https://customer-assets.emergentagent.com/job_10e1dd02-ee26-4b3a-aafc-974144d1a14d/artifacts/joh3l57x_1-13%20-%20Modifie%CC%81.jpg" 
                   alt="Photo travaux 1" 
-                  className="w-full h-32 object-cover rounded-lg cursor-pointer hover:opacity-90 transition-opacity"
+                  className="w-full h-40 object-cover rounded-lg cursor-pointer hover:opacity-90 transition-opacity border border-stone-200"
+                  loading="lazy"
                   onClick={() => setLightboxImage("https://customer-assets.emergentagent.com/job_10e1dd02-ee26-4b3a-aafc-974144d1a14d/artifacts/joh3l57x_1-13%20-%20Modifie%CC%81.jpg")}
                 />
                 <img 
                   src="https://customer-assets.emergentagent.com/job_10e1dd02-ee26-4b3a-aafc-974144d1a14d/artifacts/szlt50dz_c801e76d-fca0-453d-9c05-5ff9e4acfe99.jpg" 
                   alt="Photo travaux 2" 
-                  className="w-full h-32 object-cover rounded-lg cursor-pointer hover:opacity-90 transition-opacity"
+                  className="w-full h-40 object-cover rounded-lg cursor-pointer hover:opacity-90 transition-opacity border border-stone-200"
+                  loading="lazy"
                   onClick={() => setLightboxImage("https://customer-assets.emergentagent.com/job_10e1dd02-ee26-4b3a-aafc-974144d1a14d/artifacts/szlt50dz_c801e76d-fca0-453d-9c05-5ff9e4acfe99.jpg")}
                 />
               </div>
