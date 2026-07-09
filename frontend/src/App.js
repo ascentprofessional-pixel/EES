@@ -1,11 +1,12 @@
 import React, { useState, useEffect } from 'react';
 import '@/App.css';
-import { BrowserRouter, Routes, Route } from 'react-router-dom';
+import { BrowserRouter, Routes, Route, Link } from 'react-router-dom';
 import { Logo } from './components/Logo';
 import { EligibilityForm } from './components/EligibilityForm';
 import { AddReviewModal } from './components/AddReviewModal';
 import { LogoDownload } from './components/LogoDownload';
 import { DevisModal } from './components/DevisModal';
+import { ReviewsPage } from './components/ReviewsPage';
 import { 
   Home as HomeIcon, 
   Check, 
@@ -40,8 +41,8 @@ const WHATSAPP_NUMBER = "33612345678";
 const WHATSAPP_MSG = "Bonjour, je souhaite des informations sur l'isolation de mes combles et les aides disponibles.";
 const WHATSAPP_URL = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(WHATSAPP_MSG)}`;
 
-// Reviews data
-const REVIEWS = [
+// Les 3 avis principaux avec photos (affichés sur la page d'accueil)
+const MAIN_REVIEWS = [
   {
     id: 1,
     name: "CHEHLAFI A.",
@@ -83,16 +84,7 @@ const REVIEWS = [
       "https://customer-assets.emergentagent.com/job_10e1dd02-ee26-4b3a-aafc-974144d1a14d/artifacts/joh3l57x_1-13%20-%20Modifie%CC%81.jpg",
       "https://customer-assets.emergentagent.com/job_10e1dd02-ee26-4b3a-aafc-974144d1a14d/artifacts/szlt50dz_c801e76d-fca0-453d-9c05-5ff9e4acfe99.jpg"
     ]
-  },
-  { id: 4, name: "BENALI K.", initials: "BK", city: "Marseille", date: "Février 2025", dateValue: new Date("2025-02-05"), rating: 5, text: "Nickel, équipe très pro et à l'écoute. Rien à redire." },
-  { id: 5, name: "DUPONT M.", initials: "DM", city: "Bordeaux", date: "Janvier 2025", dateValue: new Date("2025-01-08"), rating: 4, text: "Bonne prestation dans l'ensemble. Petit retard sur le rendez-vous mais rattrapé rapidement." },
-  { id: 6, name: "EL AMRANI Y.", initials: "EY", city: "Lille", date: "Décembre 2024", dateValue: new Date("2024-12-18"), rating: 5, text: "Franchement au top ! Aide de l'État bien expliquée, aucun reste à charge. Merci." },
-  { id: 7, name: "MARTINEZ S.", initials: "MS", city: "Montpellier", date: "Novembre 2024", dateValue: new Date("2024-11-14"), rating: 5, text: "Très satisfait, dossier MaPrimeRénov' géré de A à Z, on n'a rien eu à faire." },
-  { id: 8, name: "OUATTARA F.", initials: "OF", city: "Rennes", date: "Octobre 2024", dateValue: new Date("2024-10-30"), rating: 4, text: "Travaux propres et rapides. Petit délai pour l'attestation mais rien de grave." },
-  { id: 9, name: "PETIT L.", initials: "PL", city: "Strasbourg", date: "Octobre 2024", dateValue: new Date("2024-10-12"), rating: 3, text: "Prestation correcte, la communication aurait pu être meilleure sur les délais." },
-  { id: 10, name: "TAIEB N.", initials: "TN", city: "Nice", date: "Septembre 2024", dateValue: new Date("2024-09-25"), rating: 5, text: "Rien à dire, tout est nickel. Facture d'énergie déjà en baisse." },
-  { id: 11, name: "ROUX C.", initials: "RC", city: "Grenoble", date: "Septembre 2024", dateValue: new Date("2024-09-08"), rating: 5, text: "Très professionnel, équipe sympathique. Je recommande." },
-  { id: 12, name: "AZOULAY D.", initials: "AD", city: "Paris", date: "Août 2024", dateValue: new Date("2024-08-20"), rating: 4, text: "Bonne entreprise, isolation efficace. On sent déjà la différence." },
+  }
 ];
 
 const StarRating = ({ rating }) => (
@@ -111,8 +103,6 @@ const Home = () => {
   const [showDevisModal, setShowDevisModal] = useState(false);
   const [lightboxImage, setLightboxImage] = useState(null);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [reviewSort, setReviewSort] = useState('recent'); // recent | best | worst | relevant
-  const [reviewsExpanded, setReviewsExpanded] = useState(false);
   const [showWhatsAppIntro, setShowWhatsAppIntro] = useState(false);
 
   // WhatsApp intro popup: apparaît après 1,5s, disparaît après 7s
@@ -124,21 +114,6 @@ const Home = () => {
 
   // Fermer le menu mobile après clic sur un lien
   const closeMobileMenu = () => setMobileMenuOpen(false);
-
-  // Tri et filtrage des avis
-  const sortedReviews = [...REVIEWS].sort((a, b) => {
-    if (reviewSort === 'best') return b.rating - a.rating;
-    if (reviewSort === 'worst') return a.rating - b.rating;
-    if (reviewSort === 'relevant') {
-      // Pertinence: avis avec photos + notes hautes
-      const aScore = (a.images ? 2 : 0) + a.rating;
-      const bScore = (b.images ? 2 : 0) + b.rating;
-      return bScore - aScore;
-    }
-    return b.dateValue - a.dateValue; // recent
-  });
-
-  const visibleReviews = reviewsExpanded ? sortedReviews : sortedReviews.slice(0, 3);
 
   return (
     <div className="min-h-screen bg-stone-50" style={{ fontFamily: 'DM Sans, sans-serif' }}>
@@ -798,46 +773,41 @@ const Home = () => {
             </p>
           </div>
 
-          {/* Tri des avis */}
-          <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-8" data-testid="reviews-toolbar">
-            <div className="flex items-center gap-3">
-              <div className="text-sm text-stone-600">
-                <span className="font-bold text-stone-900">927 avis</span> · Note globale <span className="font-bold text-stone-900">4,8/5</span>
-              </div>
+          {/* Statistiques des avis */}
+          <div className="flex items-center justify-center gap-3 mb-8" data-testid="reviews-stats">
+            <div className="flex">
+              {[1,2,3,4,5].map((star) => (
+                <svg key={star} className="w-5 h-5 text-amber-500" fill="currentColor" viewBox="0 0 20 20">
+                  <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+                </svg>
+              ))}
             </div>
-            <div className="flex items-center gap-2">
-              <label htmlFor="review-sort" className="text-sm text-stone-500">Trier&nbsp;:</label>
-              <select
-                id="review-sort"
-                value={reviewSort}
-                onChange={(e) => { setReviewSort(e.target.value); setReviewsExpanded(false); }}
-                className="bg-white border border-stone-200 rounded-full px-4 py-2 text-sm text-stone-700 hover:border-green-700 focus:outline-none focus:ring-2 focus:ring-green-700/30 transition-colors cursor-pointer"
-                data-testid="review-sort-select"
-              >
-                <option value="relevant">Plus pertinents</option>
-                <option value="recent">Plus récents</option>
-                <option value="best">Meilleures notes</option>
-                <option value="worst">Notes les plus faibles</option>
-              </select>
+            <div className="text-sm text-stone-600">
+              <span className="font-bold text-stone-900">4,8/5</span> — <span className="font-bold text-stone-900">927 avis</span> vérifiés
             </div>
           </div>
 
+          {/* Grille des 3 avis principaux avec photos */}
           <div className="grid md:grid-cols-3 gap-8 mb-8" data-testid="reviews-grid">
-            {visibleReviews.map((rev) => (
+            {MAIN_REVIEWS.map((rev) => (
               <div key={rev.id} className="bg-white border border-stone-100 rounded-2xl p-6 shadow-lg hover:shadow-xl transition-all flex flex-col" data-testid={`review-card-${rev.id}`}>
                 <StarRating rating={rev.rating} />
 
-                {rev.images && (
+                {rev.images && rev.images.length > 0 && (
                   <div className="grid grid-cols-2 gap-2 mt-4 mb-4">
                     {rev.images.map((img, idx) => (
-                      <img
-                        key={idx}
-                        src={img}
-                        alt={`Photo travaux ${idx + 1}`}
-                        className="w-full h-32 object-cover rounded-lg cursor-pointer hover:opacity-90 transition-opacity"
-                        loading="lazy"
-                        onClick={() => setLightboxImage(img)}
-                      />
+                      <div key={idx} className="relative aspect-square overflow-hidden rounded-lg bg-stone-100 flex-shrink-0">
+                        <img
+                          src={img}
+                          alt={`Photo travaux ${idx + 1}`}
+                          className="absolute inset-0 w-full h-full object-cover cursor-pointer hover:scale-105 transition-transform duration-300"
+                          loading="lazy"
+                          onClick={() => setLightboxImage(img)}
+                          onError={(e) => {
+                            e.target.style.display = 'none';
+                          }}
+                        />
+                      </div>
                     ))}
                   </div>
                 )}
@@ -846,39 +816,32 @@ const Home = () => {
                   "{rev.text}"
                 </p>
                 <div className="flex items-center gap-3 mb-3">
-                  <div className="w-10 h-10 rounded-full bg-green-100 flex items-center justify-center text-green-700 font-bold">
+                  <div className="w-10 h-10 rounded-full bg-green-100 flex items-center justify-center text-green-700 font-bold flex-shrink-0">
                     {rev.initials}
                   </div>
                   <div>
                     <p className="font-semibold text-sm">{rev.name}</p>
-                    <p className="text-xs text-stone-500">{rev.city} - {rev.date}</p>
+                    <p className="text-xs text-stone-500">{rev.city} — {rev.date}</p>
                   </div>
                 </div>
                 <div className="flex items-center gap-2 pt-2 border-t border-stone-100 mt-auto">
-                  <Check className="w-4 h-4 text-green-700" />
+                  <Check className="w-4 h-4 text-green-700 flex-shrink-0" />
                   <span className="text-xs text-green-700 font-medium">Avis vérifié par l'administration</span>
                 </div>
               </div>
             ))}
           </div>
 
-          {/* Voir plus / moins */}
-          {sortedReviews.length > 3 && (
-            <div className="text-center mb-12">
-              <button
-                type="button"
-                onClick={() => setReviewsExpanded(!reviewsExpanded)}
-                className="inline-flex items-center gap-2 border-2 border-green-700 text-green-700 hover:bg-green-50 rounded-full px-6 py-3 font-medium transition-colors"
-                data-testid="reviews-toggle"
-              >
-                {reviewsExpanded ? (
-                  <>Voir moins <ChevronDown className="w-4 h-4 rotate-180 transition-transform" /></>
-                ) : (
-                  <>Voir plus d'avis ({sortedReviews.length - 3}) <ChevronDown className="w-4 h-4 transition-transform" /></>
-                )}
-              </button>
-            </div>
-          )}
+          {/* Lien vers tous les avis */}
+          <div className="text-center mb-12">
+            <Link
+              to="/avis"
+              className="inline-flex items-center gap-2 border-2 border-green-700 text-green-700 hover:bg-green-50 rounded-full px-6 py-3 font-medium transition-colors"
+              data-testid="see-all-reviews-link"
+            >
+              Voir les 927 avis <ChevronDown className="w-4 h-4 -rotate-90" />
+            </Link>
+          </div>
 
           {/* Bouton pour ajouter un avis */}
           <div className="text-center mb-16">
@@ -1264,6 +1227,7 @@ function App() {
       <BrowserRouter>
         <Routes>
           <Route path="/" element={<Home />} />
+          <Route path="/avis" element={<ReviewsPage />} />
           <Route path="/logo-download" element={<LogoDownload />} />
         </Routes>
       </BrowserRouter>
