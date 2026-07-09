@@ -89,3 +89,12 @@ Marketing/lead generation website for **Eco Energy System**, a French home-insul
 - Boutons ajoutés sous la grille : "Mettre mon avis" (ouvre AddReviewModal) + "Retour à l'accueil"
 - Footer /avis : logo coloré sur pastille blanche (suppression brightness-0 invert)
 - Photos avis : vérifiées fonctionnelles (URLs 200, visibles en preview)
+
+## Session Juin 2026 (suite) — Corrections page /avis (testé 27/27 ✅ iteration_4.json)
+- Scroll en haut à l'ouverture de /avis (useEffect scrollTo)
+- Zéro doublon de texte : ~215 commentaires uniques consommés une seule fois (files pop), le reste des avis = étoiles seules (nom collé aux étoiles, sans grand vide)
+- Filtre par étoiles : chips Tous/5/4/3/2/1 + barres du graphique cliquables (data-testid star-filter-*, rating-bar-*)
+- Dates cohérentes : avis 1-2★ = 2020-2022, 3★ = 2020-2023, 4-5★ = 45% en 2026 (janv-juin, jamais après mi-juin), commentaires saisonniers contraints aux bons mois (hiver/été/fêtes)
+- Logo footer transparent : prop textColor sur Logo.js (texte blanc, icône colorée) sur /avis ET accueil
+- AddReviewModal se ferme avec Échap
+- Seed PRNG : 20260614
