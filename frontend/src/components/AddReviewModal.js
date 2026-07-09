@@ -7,7 +7,7 @@ import { Label } from './ui/label';
 
 const API = process.env.REACT_APP_BACKEND_URL;
 
-export const AddReviewModal = ({ onClose }) => {
+export const AddReviewModal = ({ onClose, onSubmitted }) => {
   const [formData, setFormData] = useState({
     name: '',
     city: '',
@@ -73,7 +73,8 @@ export const AddReviewModal = ({ onClose }) => {
         throw new Error(err.detail || 'Erreur lors de l\'envoi de l\'avis');
       }
 
-      alert('Merci pour votre avis ! Il sera publié après vérification par notre équipe.');
+      alert("Merci pour votre avis ! Il est affiché dès maintenant et sera vérifié par notre équipe.");
+      if (onSubmitted) onSubmitted();
       onClose();
     } catch (err) {
       setErrorMsg(err.message || 'Une erreur est survenue. Veuillez réessayer.');
@@ -225,8 +226,8 @@ export const AddReviewModal = ({ onClose }) => {
           )}
         </form>
 
-        <p className="text-xs text-stone-500 mt-4 text-center" style={{ fontFamily: 'DM Sans, sans-serif' }}>
-          Votre avis sera publié après vérification par notre équipe
+        <p className="text-xs text-stone-500 mt-4 text-center" style={{ fontFamily: 'DM Sans, sans-serif' }} data-testid="review-disclaimer">
+          Votre avis sera affiché immédiatement, puis vérifié par notre équipe afin de confirmer que vous êtes bien client d'Eco Energy System.
         </p>
       </div>
     </div>

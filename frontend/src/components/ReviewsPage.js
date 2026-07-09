@@ -1,11 +1,13 @@
 import React, { useState, useMemo, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { Logo } from './Logo';
-import { ChevronDown, Check, ArrowLeft, Phone, Mail, Menu, X, ArrowUpDown, PenLine } from 'lucide-react';
+import { ChevronDown, Check, ArrowLeft, Phone, Mail, Menu, X, ArrowUpDown, PenLine, Clock } from 'lucide-react';
 import { Button } from './ui/button';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from './ui/select';
 import { AddReviewModal } from './AddReviewModal';
 import { MAIN_REVIEWS, FEATURED_REVIEW } from '../data/reviews';
+
+const API = process.env.REACT_APP_BACKEND_URL;
 
 // PRNG déterministe : les avis restent identiques à chaque visite
 const mulberry32 = (seed) => {
@@ -241,41 +243,41 @@ const COMMENTS_4 = [
 ];
 
 const COMMENTS_3 = [
-  "Travaux corrects mais deux reports de rendez-vous",
-  "Moyen sur la communication, bien sur l'exécution.",
-  "Le résultat est bon mais j'ai dû relancer plusieurs fois pour le dossier",
-  "Prestation correcte sans plus",
-  "Bien mais l'attente entre le devis et les travaux a été longue.",
-  "Mitigé, le premier rendez-vous a été annulé au dernier moment",
-  "Correct, mais j'attendais mieux vu les avis",
-  "Des hauts et des bas, le résultat final reste bon.",
-  "Trois étoiles car le chantier a été déplacé deux fois",
-  "L'équipe de pose très bien, le standard beaucoup moins.",
-  "Travail propre mais délai de traitement du dossier trop long",
-  "Passable, le technicien a oublié de refermer la trappe correctement.",
-  "Bonne pose mais aucun appel de suivi ensuite",
-  "Ça reste correct, sans être exceptionnel."
+  { t: "Travaux corrects mais deux reports de rendez-vous", r: "Nous nous excusons pour ces reports liés aux intempéries. Merci de votre patience et de votre confiance." },
+  { t: "Moyen sur la communication, bien sur l'exécution.", r: "Merci pour ce retour. Nous avons depuis mis en place des points d'étape systématiques par téléphone." },
+  { t: "Le résultat est bon mais j'ai dû relancer plusieurs fois pour le dossier", r: "Désolé pour ces relances, la période était très chargée. Un conseiller dédié suit désormais chaque dossier." },
+  { t: "Prestation correcte sans plus", r: "Merci pour votre retour, nous espérons vous convaincre pleinement lors d'un prochain projet." },
+  { t: "Bien mais l'attente entre le devis et les travaux a été longue.", r: "Merci de votre patience, la forte demande de cette période avait allongé nos délais, aujourd'hui revenus à la normale." },
+  { t: "Mitigé, le premier rendez-vous a été annulé au dernier moment", r: "Toutes nos excuses, un technicien était malade ce jour-là et nous n'avons pas pu le remplacer à temps." },
+  { t: "Correct, mais j'attendais mieux vu les avis", r: "Merci pour votre franchise, nous serions ravis d'échanger avec vous pour comprendre ce qui a manqué." },
+  { t: "Des hauts et des bas, le résultat final reste bon.", r: "Merci pour votre retour nuancé, nous travaillons chaque jour à gommer ces hauts et ces bas." },
+  { t: "Trois étoiles car le chantier a été déplacé deux fois", r: "Nous nous en excusons, ces déplacements étaient liés à des livraisons de matériaux retardées. C'est aujourd'hui mieux anticipé." },
+  { t: "L'équipe de pose très bien, le standard beaucoup moins.", r: "Merci, nous transmettons vos compliments à l'équipe de pose. Le standard a depuis été renforcé." },
+  { t: "Travail propre mais délai de traitement du dossier trop long", r: "Merci pour votre retour, nos délais administratifs ont été divisés par deux depuis." },
+  { t: "Passable, le technicien a oublié de refermer la trappe correctement.", r: "Toutes nos excuses, nous serions repassés immédiatement si vous nous aviez prévenus. N'hésitez pas à nous appeler." },
+  { t: "Bonne pose mais aucun appel de suivi ensuite", r: "Vous avez raison, un appel de contrôle à 1 mois est désormais systématique. Merci pour cette suggestion." },
+  { t: "Ça reste correct, sans être exceptionnel.", r: "Merci pour votre honnêteté, nous espérons faire mieux la prochaine fois." }
 ];
 
 const COMMENTS_LOW = [
-  "Trop de relances de ma part pour avoir des nouvelles du dossier",
-  "Déçu du suivi après les travaux, difficile d'avoir quelqu'un.",
-  "Le rendez-vous a été reporté deux fois sans prévenir",
-  "Je n'ai pas apprécié l'attente au téléphone.",
-  "Travaux corrects mais service client à revoir",
-  "Pas satisfait du délai, plus de deux mois entre le devis et le chantier.",
-  "Plusieurs semaines sans nouvelles après le premier rendez-vous",
-  "Je m'attendais à un meilleur suivi du dossier.",
-  "Impossible de joindre mon conseiller pendant quinze jours",
-  "Le devis promis sous 48h est arrivé trois semaines après.",
-  "Pas sérieux sur les horaires, deux demi-journées perdues",
-  "Le service administratif m'a demandé trois fois les mêmes documents.",
-  "Communication très compliquée, dommage",
-  "Prestation en dessous de ce qui était annoncé au téléphone.",
-  "Beaucoup de promesses au départ, moins de réactivité ensuite",
-  "J'ai dû gérer moi-même une partie du dossier d'aides.",
-  "Déçue, mon appel n'a jamais été rappelé comme promis",
-  "Chantier fini mais que de relances pour y arriver."
+  { t: "Trop de relances de ma part pour avoir des nouvelles du dossier", r: "Nous sommes désolés pour ce manque de suivi. Notre service dossier a depuis été renforcé pour répondre sous 24h." },
+  { t: "Déçu du suivi après les travaux, difficile d'avoir quelqu'un.", r: "Toutes nos excuses, notre standard était saturé à cette période. Une ligne dédiée au suivi après travaux existe désormais." },
+  { t: "Le rendez-vous a été reporté deux fois sans prévenir", r: "Nous vous présentons nos excuses, deux chantiers précédents avaient pris du retard et nous aurions dû vous prévenir plus tôt." },
+  { t: "Je n'ai pas apprécié l'attente au téléphone.", r: "Désolé pour cette attente, nous avons depuis recruté deux personnes à l'accueil téléphonique." },
+  { t: "Travaux corrects mais service client à revoir", r: "Merci pour votre franchise. Le service client a été entièrement réorganisé depuis votre passage." },
+  { t: "Pas satisfait du délai, plus de deux mois entre le devis et le chantier.", r: "Nous nous excusons pour ce délai, dû à une très forte demande cette année-là. Nos délais sont aujourd'hui de trois semaines maximum." },
+  { t: "Plusieurs semaines sans nouvelles après le premier rendez-vous", r: "Toutes nos excuses, votre dossier avait été retardé par une pièce manquante et nous aurions dû vous prévenir. Nos procédures ont été corrigées." },
+  { t: "Je m'attendais à un meilleur suivi du dossier.", r: "Nous en sommes désolés. Un conseiller unique est désormais dédié à chaque dossier pour un meilleur suivi." },
+  { t: "Impossible de joindre mon conseiller pendant quinze jours", r: "Nous sommes navrés, votre conseiller était en arrêt et son remplacement a tardé. Un binôme suit désormais chaque dossier." },
+  { t: "Le devis promis sous 48h est arrivé trois semaines après.", r: "Nous vous présentons nos excuses, une erreur d'adresse mail est à l'origine de ce retard. Merci de nous avoir permis de le corriger." },
+  { t: "Pas sérieux sur les horaires, deux demi-journées perdues", r: "Nous n'avions pas vu que cela tombait sur des jours fériés, nous nous en excusons sincèrement. Nos équipes ne referont plus cette erreur." },
+  { t: "Le service administratif m'a demandé trois fois les mêmes documents.", r: "Désolé pour ce désagrément, notre outil de gestion a changé depuis et les documents ne sont demandés qu'une seule fois." },
+  { t: "Communication très compliquée, dommage", r: "Nous en prenons note et nous nous en excusons. Un suivi par SMS à chaque étape a été mis en place depuis." },
+  { t: "Prestation en dessous de ce qui était annoncé au téléphone.", r: "Nous sommes désolés de cette déception. N'hésitez pas à nous recontacter, nous reviendrons vérifier les travaux gratuitement." },
+  { t: "Beaucoup de promesses au départ, moins de réactivité ensuite", r: "Merci pour ce retour honnête. Nous avons renforcé l'équipe de suivi pour tenir nos engagements jusqu'au bout." },
+  { t: "J'ai dû gérer moi-même une partie du dossier d'aides.", r: "Toutes nos excuses, un changement de réglementation nous avait ralentis à ce moment-là. Nous gérons aujourd'hui 100% des démarches." },
+  { t: "Déçue, mon appel n'a jamais été rappelé comme promis", r: "Nous sommes sincèrement désolés, votre demande de rappel n'avait pas été enregistrée suite à une erreur interne. Cela ne se reproduira plus." },
+  { t: "Chantier fini mais que de relances pour y arriver.", r: "Nous nous excusons pour ces relances. La coordination de nos équipes a été revue pour plus de fluidité." }
 ];
 
 const MONTHS = [
@@ -326,6 +328,7 @@ const generateMockReviews = () => {
     else if (rating <= 2 && qLow.length) entry = qLow.pop();
 
     const text = entry ? (typeof entry === 'string' ? entry : entry.t) : "";
+    const reply = entry && typeof entry === 'object' && entry.r ? entry.r : null;
     const allowedMonths = entry && typeof entry === 'object' ? entry.m : null;
 
     // Dates cohérentes avec la note :
@@ -360,7 +363,8 @@ const generateMockReviews = () => {
       date: `${MONTHS[monthIdx]} ${year}`,
       dateValue: new Date(year, monthIdx, day),
       rating,
-      text
+      text,
+      reply
     });
   }
   return reviews;
@@ -383,14 +387,49 @@ export const ReviewsPage = () => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [showReviewModal, setShowReviewModal] = useState(false);
   const [visibleCount, setVisibleCount] = useState(12);
+  const [userReviews, setUserReviews] = useState([]);
 
   // Toujours arriver en haut de la page
   useEffect(() => {
     window.scrollTo(0, 0);
   }, []);
 
+  // Avis soumis par les visiteurs (affichés immédiatement, en attente de vérification)
+  const fetchUserReviews = async () => {
+    try {
+      const res = await fetch(`${API}/api/reviews?status=`);
+      if (!res.ok) return;
+      const data = await res.json();
+      const mapped = data
+        .filter(r => r.status !== 'rejected')
+        .map(r => {
+          const d = new Date(r.timestamp);
+          return {
+            id: `user-${r.id}`,
+            name: r.name,
+            initials: r.name.trim().split(/\s+/).map(w => w[0]).join('').slice(0, 2).toUpperCase(),
+            city: r.city,
+            date: `${MONTHS[d.getMonth()]} ${d.getFullYear()}`,
+            dateValue: d,
+            rating: r.rating,
+            text: r.review,
+            images: r.image_path ? [`${API}/api/reviews/${r.id}/image`] : undefined,
+            userSubmitted: true,
+            pending: r.status === 'pending'
+          };
+        });
+      setUserReviews(mapped);
+    } catch (e) {
+      // silencieux : les avis mock restent affichés
+    }
+  };
+
+  useEffect(() => {
+    fetchUserReviews();
+  }, []);
+
   const mockReviews = useMemo(() => generateMockReviews(), []);
-  const ALL_REVIEWS = useMemo(() => [...MAIN_REVIEWS, FEATURED_REVIEW, ...mockReviews], [mockReviews]);
+  const ALL_REVIEWS = useMemo(() => [...userReviews, ...MAIN_REVIEWS, FEATURED_REVIEW, ...mockReviews], [mockReviews, userReviews]);
 
   // Statistiques : répartition des notes et moyenne
   const stats = useMemo(() => {
@@ -407,7 +446,7 @@ export const ReviewsPage = () => {
       if (reviewSort === 'best') return b.rating - a.rating || b.dateValue - a.dateValue;
       if (reviewSort === 'worst') return a.rating - b.rating || b.dateValue - a.dateValue;
       if (reviewSort === 'relevant') {
-        const score = (r) => (r.images ? 4 : 0) + (r.featured ? 3 : 0) + (r.text ? 1 : 0) + r.rating;
+        const score = (r) => (r.userSubmitted ? 10 : 0) + (r.images ? 4 : 0) + (r.featured ? 3 : 0) + (r.text ? 1 : 0) + r.rating;
         return score(b) - score(a) || b.dateValue - a.dateValue;
       }
       return b.dateValue - a.dateValue;
@@ -619,9 +658,24 @@ export const ReviewsPage = () => {
                   </div>
                 </div>
                 <div className="flex-1" />
+                {rev.reply && (
+                  <div className="bg-stone-50 border-l-2 border-green-700 rounded-r-lg px-3 py-2 mb-3" data-testid={`review-reply-${rev.id}`}>
+                    <p className="text-xs font-semibold text-green-800 mb-1">Réponse d'Eco Energy System</p>
+                    <p className="text-xs text-stone-600">{rev.reply}</p>
+                  </div>
+                )}
                 <div className="flex items-center gap-2 pt-2 border-t border-stone-100 mt-auto">
-                  <Check className="w-4 h-4 text-green-700" />
-                  <span className="text-xs text-green-700 font-medium">Avis vérifié</span>
+                  {rev.pending ? (
+                    <>
+                      <Clock className="w-4 h-4 text-amber-600" />
+                      <span className="text-xs text-amber-600 font-medium">En attente de vérification</span>
+                    </>
+                  ) : (
+                    <>
+                      <Check className="w-4 h-4 text-green-700" />
+                      <span className="text-xs text-green-700 font-medium">Avis vérifié</span>
+                    </>
+                  )}
                 </div>
               </div>
             ))}
@@ -712,7 +766,7 @@ export const ReviewsPage = () => {
       </footer>
 
       {/* Modal ajout d'avis */}
-      {showReviewModal && <AddReviewModal onClose={() => setShowReviewModal(false)} />}
+      {showReviewModal && <AddReviewModal onClose={() => setShowReviewModal(false)} onSubmitted={fetchUserReviews} />}
 
       {/* Lightbox Modal */}
       {lightboxImage && (
