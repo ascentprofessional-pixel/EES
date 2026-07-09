@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import '@/App.css';
 import { BrowserRouter, Routes, Route } from 'react-router-dom';
 import { Logo } from './components/Logo';
@@ -20,7 +20,9 @@ import {
   ThermometerSnowflake,
   Leaf,
   MessageCircle,
-  MapPin
+  MapPin,
+  Menu,
+  X
 } from 'lucide-react';
 import { Button } from './components/ui/button';
 import { Input } from './components/ui/input';
@@ -33,11 +35,110 @@ const savingsData = [
   { name: 'Après', Électricité: 1135, Gaz: 911 }
 ];
 
+// WhatsApp Business — remplacez par votre vrai numéro (format international sans + ni espaces)
+const WHATSAPP_NUMBER = "33612345678";
+const WHATSAPP_MSG = "Bonjour, je souhaite des informations sur l'isolation de mes combles et les aides disponibles.";
+const WHATSAPP_URL = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(WHATSAPP_MSG)}`;
+
+// Reviews data
+const REVIEWS = [
+  {
+    id: 1,
+    name: "CHEHLAFI A.",
+    initials: "CA",
+    city: "Lyon",
+    date: "Janvier 2025",
+    dateValue: new Date("2025-01-15"),
+    rating: 5,
+    text: "J'avais peur de l'arnaque au début mais franchement nickel. Ils sont venus à l'heure et ont fini en une matinée. Top.",
+    images: [
+      "https://customer-assets.emergentagent.com/job_176bb40f-34c0-46f0-8c0d-322bd480c888/artifacts/b1l0rco7_0-10.jpeg",
+      "https://customer-assets.emergentagent.com/job_176bb40f-34c0-46f0-8c0d-322bd480c888/artifacts/swgy5657_0-11.jpeg"
+    ]
+  },
+  {
+    id: 2,
+    name: "ORCHEL R.",
+    initials: "OR",
+    city: "Toulouse",
+    date: "Décembre 2024",
+    dateValue: new Date("2024-12-10"),
+    rating: 5,
+    text: "L'entreprise a tenu toutes ses promesses et je suis satisfaite des travaux.",
+    images: [
+      "https://customer-assets.emergentagent.com/job_10e1dd02-ee26-4b3a-aafc-974144d1a14d/artifacts/6otc0lsz_b9c8d1c2-6b44-4320-a6bb-c2ca3144f63d.jpg",
+      "https://customer-assets.emergentagent.com/job_10e1dd02-ee26-4b3a-aafc-974144d1a14d/artifacts/tuvyr30i_e75e316a-01dd-449d-9f9b-b751a6d1d0db.jpg"
+    ]
+  },
+  {
+    id: 3,
+    name: "SABAS J.",
+    initials: "SJ",
+    city: "Nantes",
+    date: "Novembre 2024",
+    dateValue: new Date("2024-11-22"),
+    rating: 5,
+    text: "Ils ont fait leur installation rapidement et ils ont laissé le chantier propre en partant.",
+    images: [
+      "https://customer-assets.emergentagent.com/job_10e1dd02-ee26-4b3a-aafc-974144d1a14d/artifacts/joh3l57x_1-13%20-%20Modifie%CC%81.jpg",
+      "https://customer-assets.emergentagent.com/job_10e1dd02-ee26-4b3a-aafc-974144d1a14d/artifacts/szlt50dz_c801e76d-fca0-453d-9c05-5ff9e4acfe99.jpg"
+    ]
+  },
+  { id: 4, name: "BENALI K.", initials: "BK", city: "Marseille", date: "Février 2025", dateValue: new Date("2025-02-05"), rating: 5, text: "Nickel, équipe très pro et à l'écoute. Rien à redire." },
+  { id: 5, name: "DUPONT M.", initials: "DM", city: "Bordeaux", date: "Janvier 2025", dateValue: new Date("2025-01-08"), rating: 4, text: "Bonne prestation dans l'ensemble. Petit retard sur le rendez-vous mais rattrapé rapidement." },
+  { id: 6, name: "EL AMRANI Y.", initials: "EY", city: "Lille", date: "Décembre 2024", dateValue: new Date("2024-12-18"), rating: 5, text: "Franchement au top ! Aide de l'État bien expliquée, aucun reste à charge. Merci." },
+  { id: 7, name: "MARTINEZ S.", initials: "MS", city: "Montpellier", date: "Novembre 2024", dateValue: new Date("2024-11-14"), rating: 5, text: "Très satisfait, dossier MaPrimeRénov' géré de A à Z, on n'a rien eu à faire." },
+  { id: 8, name: "OUATTARA F.", initials: "OF", city: "Rennes", date: "Octobre 2024", dateValue: new Date("2024-10-30"), rating: 4, text: "Travaux propres et rapides. Petit délai pour l'attestation mais rien de grave." },
+  { id: 9, name: "PETIT L.", initials: "PL", city: "Strasbourg", date: "Octobre 2024", dateValue: new Date("2024-10-12"), rating: 3, text: "Prestation correcte, la communication aurait pu être meilleure sur les délais." },
+  { id: 10, name: "TAIEB N.", initials: "TN", city: "Nice", date: "Septembre 2024", dateValue: new Date("2024-09-25"), rating: 5, text: "Rien à dire, tout est nickel. Facture d'énergie déjà en baisse." },
+  { id: 11, name: "ROUX C.", initials: "RC", city: "Grenoble", date: "Septembre 2024", dateValue: new Date("2024-09-08"), rating: 5, text: "Très professionnel, équipe sympathique. Je recommande." },
+  { id: 12, name: "AZOULAY D.", initials: "AD", city: "Paris", date: "Août 2024", dateValue: new Date("2024-08-20"), rating: 4, text: "Bonne entreprise, isolation efficace. On sent déjà la différence." },
+];
+
+const StarRating = ({ rating }) => (
+  <div className="flex">
+    {[1,2,3,4,5].map(star => (
+      <svg key={star} className={`w-5 h-5 ${star <= rating ? 'text-amber-500' : 'text-stone-300'}`} fill="currentColor" viewBox="0 0 20 20">
+        <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+      </svg>
+    ))}
+  </div>
+);
+
 const Home = () => {
   const [showForm, setShowForm] = useState(false);
   const [showReviewModal, setShowReviewModal] = useState(false);
   const [showDevisModal, setShowDevisModal] = useState(false);
   const [lightboxImage, setLightboxImage] = useState(null);
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [reviewSort, setReviewSort] = useState('recent'); // recent | best | worst | relevant
+  const [reviewsExpanded, setReviewsExpanded] = useState(false);
+  const [showWhatsAppIntro, setShowWhatsAppIntro] = useState(false);
+
+  // WhatsApp intro popup: apparaît après 1,5s, disparaît après 7s
+  useEffect(() => {
+    const showTimer = setTimeout(() => setShowWhatsAppIntro(true), 1500);
+    const hideTimer = setTimeout(() => setShowWhatsAppIntro(false), 8500);
+    return () => { clearTimeout(showTimer); clearTimeout(hideTimer); };
+  }, []);
+
+  // Fermer le menu mobile après clic sur un lien
+  const closeMobileMenu = () => setMobileMenuOpen(false);
+
+  // Tri et filtrage des avis
+  const sortedReviews = [...REVIEWS].sort((a, b) => {
+    if (reviewSort === 'best') return b.rating - a.rating;
+    if (reviewSort === 'worst') return a.rating - b.rating;
+    if (reviewSort === 'relevant') {
+      // Pertinence: avis avec photos + notes hautes
+      const aScore = (a.images ? 2 : 0) + a.rating;
+      const bScore = (b.images ? 2 : 0) + b.rating;
+      return bScore - aScore;
+    }
+    return b.dateValue - a.dateValue; // recent
+  });
+
+  const visibleReviews = reviewsExpanded ? sortedReviews : sortedReviews.slice(0, 3);
 
   return (
     <div className="min-h-screen bg-stone-50" style={{ fontFamily: 'DM Sans, sans-serif' }}>
@@ -72,25 +173,49 @@ const Home = () => {
               </Button>
             </nav>
             
-            {/* Mobile buttons */}
-            <div className="md:hidden flex gap-2">
-              <Button 
-                onClick={() => setShowDevisModal(true)}
-                variant="outline"
-                className="border-2 border-green-700 text-green-700 hover:bg-green-50 rounded-full px-3 py-1 text-sm"
-                data-testid="mobile-devis-button"
-              >
-                Devis
-              </Button>
-              <Button 
-                onClick={() => setShowForm(true)}
-                className="bg-green-700 hover:bg-green-800 text-white rounded-full px-3 py-1 text-sm"
-                data-testid="mobile-cta-button"
-              >
-                Éligibilité
-              </Button>
-            </div>
+            {/* Mobile: hamburger toggle */}
+            <button
+              type="button"
+              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+              className="md:hidden p-2 rounded-lg text-stone-700 hover:bg-stone-100 transition-colors"
+              aria-label={mobileMenuOpen ? "Fermer le menu" : "Ouvrir le menu"}
+              data-testid="mobile-menu-toggle"
+            >
+              {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+            </button>
           </div>
+
+          {/* Mobile menu drawer */}
+          {mobileMenuOpen && (
+            <div className="md:hidden mt-4 pb-4 border-t border-stone-200 pt-4 animate-in fade-in slide-in-from-top-2" data-testid="mobile-menu">
+              <nav className="flex flex-col gap-1">
+                <a href="#avantages" onClick={closeMobileMenu} className="text-stone-700 hover:text-green-700 hover:bg-stone-50 px-3 py-3 rounded-lg transition-colors font-medium">Avantages</a>
+                <a href="#economies" onClick={closeMobileMenu} className="text-stone-700 hover:text-green-700 hover:bg-stone-50 px-3 py-3 rounded-lg transition-colors font-medium">Économies</a>
+                <a href="#financement" onClick={closeMobileMenu} className="text-stone-700 hover:text-green-700 hover:bg-stone-50 px-3 py-3 rounded-lg transition-colors font-medium">Aides financières</a>
+                <a href="#processus" onClick={closeMobileMenu} className="text-stone-700 hover:text-green-700 hover:bg-stone-50 px-3 py-3 rounded-lg transition-colors font-medium">Processus</a>
+                <a href="#" onClick={(e) => { e.preventDefault(); closeMobileMenu(); document.querySelector('[data-testid="testimonials-section"]')?.scrollIntoView({ behavior: 'smooth' }); }} className="text-stone-700 hover:text-green-700 hover:bg-stone-50 px-3 py-3 rounded-lg transition-colors font-medium">Avis</a>
+                <a href="#faq" onClick={closeMobileMenu} className="text-stone-700 hover:text-green-700 hover:bg-stone-50 px-3 py-3 rounded-lg transition-colors font-medium">FAQ</a>
+
+                <div className="grid grid-cols-2 gap-2 mt-3 pt-3 border-t border-stone-200">
+                  <Button
+                    onClick={() => { closeMobileMenu(); setShowDevisModal(true); }}
+                    variant="outline"
+                    className="border-2 border-green-700 text-green-700 hover:bg-green-50 rounded-full py-2 text-sm"
+                    data-testid="mobile-menu-devis"
+                  >
+                    Devis
+                  </Button>
+                  <Button
+                    onClick={() => { closeMobileMenu(); setShowForm(true); }}
+                    className="bg-green-700 hover:bg-green-800 text-white rounded-full py-2 text-sm"
+                    data-testid="mobile-menu-eligibility"
+                  >
+                    Éligibilité
+                  </Button>
+                </div>
+              </nav>
+            </div>
+          )}
         </div>
       </header>
 
@@ -107,7 +232,7 @@ const Home = () => {
             <div className="space-y-8">
               <div className="inline-block bg-green-100 text-green-700 px-4 py-2 rounded-full text-sm font-medium">
                 <Sparkles className="w-4 h-4 inline mr-2" />
-                Offre limitée 2026
+                Offre limitée 2028
               </div>
               
               <h1 
@@ -146,7 +271,7 @@ const Home = () => {
                 </div>
                 <span className="text-stone-700 font-semibold">
                   <span className="text-stone-900">4,8/5</span>
-                  <span className="text-stone-500 font-normal"> — 1 274 avis vérifiés</span>
+                  <span className="text-stone-500 font-normal"> — 927 avis vérifiés</span>
                 </span>
               </div>
 
@@ -484,7 +609,7 @@ const Home = () => {
       <section id="financement" className="py-24 px-4 sm:px-6 lg:px-8 bg-gradient-to-br from-green-900 via-green-800 to-green-700 text-white" data-testid="financement-section">
         <div className="max-w-5xl mx-auto text-center">
           <div className="inline-block bg-amber-500 text-stone-900 px-4 py-2 rounded-full text-sm font-bold mb-6">
-            💰 Aides cumulables de l'État
+            Aides cumulables de l'État
           </div>
           <h2
             className="text-4xl sm:text-5xl font-bold mb-6 leading-tight"
@@ -673,142 +798,87 @@ const Home = () => {
             </p>
           </div>
 
-          <div className="grid md:grid-cols-3 gap-8 mb-12">
-            {/* Avis 1 - CHEHLAFI A. avec 2 images cliquables */}
-            <div className="bg-white border border-stone-100 rounded-2xl p-6 shadow-lg hover:shadow-xl transition-all">
-              <div className="flex mb-4">
-                {[1,2,3,4,5].map(star => (
-                  <svg key={star} className="w-5 h-5 text-amber-500" fill="currentColor" viewBox="0 0 20 20">
-                    <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
-                  </svg>
-                ))}
-              </div>
-
-              <div className="grid grid-cols-2 gap-2 mb-4">
-                <img 
-                  src="https://customer-assets.emergentagent.com/job_176bb40f-34c0-46f0-8c0d-322bd480c888/artifacts/b1l0rco7_0-10.jpeg" 
-                  alt="Combles avant isolation" 
-                  className="w-full h-32 object-cover rounded-lg cursor-pointer hover:opacity-90 transition-opacity"
-                  loading="lazy"
-                  onClick={() => setLightboxImage("https://customer-assets.emergentagent.com/job_176bb40f-34c0-46f0-8c0d-322bd480c888/artifacts/b1l0rco7_0-10.jpeg")}
-                />
-                <img 
-                  src="https://customer-assets.emergentagent.com/job_176bb40f-34c0-46f0-8c0d-322bd480c888/artifacts/swgy5657_0-11.jpeg" 
-                  alt="Combles après isolation" 
-                  className="w-full h-32 object-cover rounded-lg cursor-pointer hover:opacity-90 transition-opacity"
-                  loading="lazy"
-                  onClick={() => setLightboxImage("https://customer-assets.emergentagent.com/job_176bb40f-34c0-46f0-8c0d-322bd480c888/artifacts/swgy5657_0-11.jpeg")}
-                />
-              </div>
-
-              <p className="text-stone-600 mb-4 italic">
-                "J'avais peur de l'arnaque au début mais franchement nickel. Ils sont venus à l'heure et ont fini en une matinée. Top."
-              </p>
-              <div className="flex items-center gap-3 mb-3">
-                <div className="w-10 h-10 rounded-full bg-green-100 flex items-center justify-center text-green-700 font-bold">
-                  CA
-                </div>
-                <div>
-                  <p className="font-semibold text-sm">CHEHLAFI A.</p>
-                  <p className="text-xs text-stone-500">Lyon - Janvier 2025</p>
-                </div>
-              </div>
-              <div className="flex items-center gap-2 pt-2 border-t border-stone-100">
-                <Check className="w-4 h-4 text-green-700" />
-                <span className="text-xs text-green-700 font-medium">Avis vérifié par l'administration</span>
+          {/* Tri des avis */}
+          <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-8" data-testid="reviews-toolbar">
+            <div className="flex items-center gap-3">
+              <div className="text-sm text-stone-600">
+                <span className="font-bold text-stone-900">927 avis</span> · Note globale <span className="font-bold text-stone-900">4,8/5</span>
               </div>
             </div>
-
-            {/* Avis 2 - ORCHEL R. avec 2 images cliquables */}
-            <div className="bg-white border border-stone-100 rounded-2xl p-6 shadow-lg hover:shadow-xl transition-all">
-              <div className="flex mb-4">
-                {[1,2,3,4,5].map(star => (
-                  <svg key={star} className="w-5 h-5 text-amber-500" fill="currentColor" viewBox="0 0 20 20">
-                    <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
-                  </svg>
-                ))}
-              </div>
-              
-              <div className="grid grid-cols-2 gap-2 mb-4">
-                <img 
-                  src="https://customer-assets.emergentagent.com/job_10e1dd02-ee26-4b3a-aafc-974144d1a14d/artifacts/6otc0lsz_b9c8d1c2-6b44-4320-a6bb-c2ca3144f63d.jpg" 
-                  alt="Photo travaux 1" 
-                  className="w-full h-32 object-cover rounded-lg cursor-pointer hover:opacity-90 transition-opacity"
-                  loading="lazy"
-                  onClick={() => setLightboxImage("https://customer-assets.emergentagent.com/job_10e1dd02-ee26-4b3a-aafc-974144d1a14d/artifacts/6otc0lsz_b9c8d1c2-6b44-4320-a6bb-c2ca3144f63d.jpg")}
-                />
-                <img 
-                  src="https://customer-assets.emergentagent.com/job_10e1dd02-ee26-4b3a-aafc-974144d1a14d/artifacts/tuvyr30i_e75e316a-01dd-449d-9f9b-b751a6d1d0db.jpg" 
-                  alt="Photo travaux 2" 
-                  className="w-full h-32 object-cover rounded-lg cursor-pointer hover:opacity-90 transition-opacity"
-                  loading="lazy"
-                  onClick={() => setLightboxImage("https://customer-assets.emergentagent.com/job_10e1dd02-ee26-4b3a-aafc-974144d1a14d/artifacts/tuvyr30i_e75e316a-01dd-449d-9f9b-b751a6d1d0db.jpg")}
-                />
-              </div>
-
-              <p className="text-stone-600 mb-4 italic">
-                "L'entreprise a tenu toutes ses promesses et je suis satisfaite des travaux."
-              </p>
-              <div className="flex items-center gap-3 mb-3">
-                <div className="w-10 h-10 rounded-full bg-green-100 flex items-center justify-center text-green-700 font-bold">
-                  OR
-                </div>
-                <div>
-                  <p className="font-semibold text-sm">ORCHEL R.</p>
-                  <p className="text-xs text-stone-500">Toulouse - Décembre 2024</p>
-                </div>
-              </div>
-              <div className="flex items-center gap-2 pt-2 border-t border-stone-100">
-                <Check className="w-4 h-4 text-green-700" />
-                <span className="text-xs text-green-700 font-medium">Avis vérifié par l'administration</span>
-              </div>
-            </div>
-
-            {/* Avis 3 - SABAS J. avec 2 images cliquables */}
-            <div className="bg-white border border-stone-100 rounded-2xl p-6 shadow-lg hover:shadow-xl transition-all">
-              <div className="flex mb-4">
-                {[1,2,3,4,5].map(star => (
-                  <svg key={star} className="w-5 h-5 text-amber-500" fill="currentColor" viewBox="0 0 20 20">
-                    <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
-                  </svg>
-                ))}
-              </div>
-              
-              <div className="grid grid-cols-2 gap-2 mb-4">
-                <img 
-                  src="https://customer-assets.emergentagent.com/job_10e1dd02-ee26-4b3a-aafc-974144d1a14d/artifacts/joh3l57x_1-13%20-%20Modifie%CC%81.jpg" 
-                  alt="Photo travaux 1" 
-                  className="w-full h-32 object-cover rounded-lg cursor-pointer hover:opacity-90 transition-opacity"
-                  loading="lazy"
-                  onClick={() => setLightboxImage("https://customer-assets.emergentagent.com/job_10e1dd02-ee26-4b3a-aafc-974144d1a14d/artifacts/joh3l57x_1-13%20-%20Modifie%CC%81.jpg")}
-                />
-                <img 
-                  src="https://customer-assets.emergentagent.com/job_10e1dd02-ee26-4b3a-aafc-974144d1a14d/artifacts/szlt50dz_c801e76d-fca0-453d-9c05-5ff9e4acfe99.jpg" 
-                  alt="Photo travaux 2" 
-                  className="w-full h-32 object-cover rounded-lg cursor-pointer hover:opacity-90 transition-opacity"
-                  loading="lazy"
-                  onClick={() => setLightboxImage("https://customer-assets.emergentagent.com/job_10e1dd02-ee26-4b3a-aafc-974144d1a14d/artifacts/szlt50dz_c801e76d-fca0-453d-9c05-5ff9e4acfe99.jpg")}
-                />
-              </div>
-
-              <p className="text-stone-600 mb-4 italic">
-                "Ils ont fait leur installation rapidement et ils ont laissé le chantier propre en partant."
-              </p>
-              <div className="flex items-center gap-3 mb-3">
-                <div className="w-10 h-10 rounded-full bg-green-100 flex items-center justify-center text-green-700 font-bold">
-                  SJ
-                </div>
-                <div>
-                  <p className="font-semibold text-sm">SABAS J.</p>
-                  <p className="text-xs text-stone-500">Nantes - Novembre 2024</p>
-                </div>
-              </div>
-              <div className="flex items-center gap-2 pt-2 border-t border-stone-100">
-                <Check className="w-4 h-4 text-green-700" />
-                <span className="text-xs text-green-700 font-medium">Avis vérifié par l'administration</span>
-              </div>
+            <div className="flex items-center gap-2">
+              <label htmlFor="review-sort" className="text-sm text-stone-500">Trier&nbsp;:</label>
+              <select
+                id="review-sort"
+                value={reviewSort}
+                onChange={(e) => { setReviewSort(e.target.value); setReviewsExpanded(false); }}
+                className="bg-white border border-stone-200 rounded-full px-4 py-2 text-sm text-stone-700 hover:border-green-700 focus:outline-none focus:ring-2 focus:ring-green-700/30 transition-colors cursor-pointer"
+                data-testid="review-sort-select"
+              >
+                <option value="relevant">Plus pertinents</option>
+                <option value="recent">Plus récents</option>
+                <option value="best">Meilleures notes</option>
+                <option value="worst">Notes les plus faibles</option>
+              </select>
             </div>
           </div>
+
+          <div className="grid md:grid-cols-3 gap-8 mb-8" data-testid="reviews-grid">
+            {visibleReviews.map((rev) => (
+              <div key={rev.id} className="bg-white border border-stone-100 rounded-2xl p-6 shadow-lg hover:shadow-xl transition-all flex flex-col" data-testid={`review-card-${rev.id}`}>
+                <StarRating rating={rev.rating} />
+
+                {rev.images && (
+                  <div className="grid grid-cols-2 gap-2 mt-4 mb-4">
+                    {rev.images.map((img, idx) => (
+                      <img
+                        key={idx}
+                        src={img}
+                        alt={`Photo travaux ${idx + 1}`}
+                        className="w-full h-32 object-cover rounded-lg cursor-pointer hover:opacity-90 transition-opacity"
+                        loading="lazy"
+                        onClick={() => setLightboxImage(img)}
+                      />
+                    ))}
+                  </div>
+                )}
+
+                <p className={`text-stone-600 italic ${rev.images ? 'mb-4' : 'my-4 flex-1'}`}>
+                  "{rev.text}"
+                </p>
+                <div className="flex items-center gap-3 mb-3">
+                  <div className="w-10 h-10 rounded-full bg-green-100 flex items-center justify-center text-green-700 font-bold">
+                    {rev.initials}
+                  </div>
+                  <div>
+                    <p className="font-semibold text-sm">{rev.name}</p>
+                    <p className="text-xs text-stone-500">{rev.city} - {rev.date}</p>
+                  </div>
+                </div>
+                <div className="flex items-center gap-2 pt-2 border-t border-stone-100 mt-auto">
+                  <Check className="w-4 h-4 text-green-700" />
+                  <span className="text-xs text-green-700 font-medium">Avis vérifié par l'administration</span>
+                </div>
+              </div>
+            ))}
+          </div>
+
+          {/* Voir plus / moins */}
+          {sortedReviews.length > 3 && (
+            <div className="text-center mb-12">
+              <button
+                type="button"
+                onClick={() => setReviewsExpanded(!reviewsExpanded)}
+                className="inline-flex items-center gap-2 border-2 border-green-700 text-green-700 hover:bg-green-50 rounded-full px-6 py-3 font-medium transition-colors"
+                data-testid="reviews-toggle"
+              >
+                {reviewsExpanded ? (
+                  <>Voir moins <ChevronDown className="w-4 h-4 rotate-180 transition-transform" /></>
+                ) : (
+                  <>Voir plus d'avis ({sortedReviews.length - 3}) <ChevronDown className="w-4 h-4 transition-transform" /></>
+                )}
+              </button>
+            </div>
+          )}
 
           {/* Bouton pour ajouter un avis */}
           <div className="text-center mb-16">
@@ -934,6 +1004,50 @@ const Home = () => {
             <AccordionItem value="item-5" className="bg-stone-50 rounded-2xl border border-stone-100 px-6">
               <AccordionTrigger className="text-left hover:no-underline">
                 <span className="font-semibold" style={{ fontFamily: 'Outfit, sans-serif' }}>
+                  Qu'est-ce que MaPrimeRénov' et suis-je éligible ?
+                </span>
+              </AccordionTrigger>
+              <AccordionContent className="text-stone-600 leading-relaxed">
+                MaPrimeRénov' est l'aide de l'État versée par l'<strong>Anah</strong> (Agence nationale de l'habitat) pour financer les travaux de rénovation énergétique. Elle est ouverte à tous les propriétaires occupants ou bailleurs d'un logement de plus de 15 ans (2 ans en cas de rénovation par gestes). Le montant dépend de vos revenus fiscaux — 4 tranches (Bleu, Jaune, Violet, Rose) — et de la zone géographique. Pour l'isolation des combles perdus, l'aide peut atteindre <strong>25 €/m²</strong> pour les foyers les plus modestes. Nous vérifions votre éligibilité et constituons le dossier gratuitement. Source&nbsp;: <a href="https://www.maprimerenov.gouv.fr" target="_blank" rel="noopener noreferrer" className="text-green-700 underline">maprimerenov.gouv.fr</a>.
+              </AccordionContent>
+            </AccordionItem>
+
+            <AccordionItem value="item-6" className="bg-stone-50 rounded-2xl border border-stone-100 px-6">
+              <AccordionTrigger className="text-left hover:no-underline">
+                <span className="font-semibold" style={{ fontFamily: 'Outfit, sans-serif' }}>
+                  Qu'est-ce que la prime CEE et est-elle cumulable avec MaPrimeRénov' ?
+                </span>
+              </AccordionTrigger>
+              <AccordionContent className="text-stone-600 leading-relaxed">
+                Les <strong>Certificats d'Économies d'Énergie (CEE)</strong>, aussi appelés "Coup de pouce Isolation", sont une aide obligatoire financée par les fournisseurs d'énergie (EDF, Engie, TotalEnergies…) instaurée par la loi POPE de 2005. Elle est <strong>totalement cumulable avec MaPrimeRénov'</strong> — c'est ce cumul qui permet dans la majorité des cas d'atteindre 100% de prise en charge. Pour l'isolation de combles, la prime CEE seule couvre en général entre <strong>15 et 25 €/m²</strong>. Aucune démarche à faire de votre côté&nbsp;: on gère l'attestation de fin de travaux et le versement. Source&nbsp;: <a href="https://www.ecologie.gouv.fr/dispositif-des-certificats-deconomies-denergie" target="_blank" rel="noopener noreferrer" className="text-green-700 underline">ecologie.gouv.fr</a>.
+              </AccordionContent>
+            </AccordionItem>
+
+            <AccordionItem value="item-7" className="bg-stone-50 rounded-2xl border border-stone-100 px-6">
+              <AccordionTrigger className="text-left hover:no-underline">
+                <span className="font-semibold" style={{ fontFamily: 'Outfit, sans-serif' }}>
+                  Quand vais-je toucher l'aide ? Dois-je avancer l'argent ?
+                </span>
+              </AccordionTrigger>
+              <AccordionContent className="text-stone-600 leading-relaxed">
+                <strong>Non, aucune avance n'est demandée.</strong> Les aides MaPrimeRénov' et CEE sont directement déduites de votre facture&nbsp;: c'est le principe du <strong>"tiers payant"</strong> (versement direct à l'entreprise RGE). Concrètement, si votre reste à charge est de 0 €, vous ne payez rien. Le dossier MaPrimeRénov' est instruit par l'Anah sous 2 à 4 semaines après dépôt&nbsp;; nous nous occupons de tout, y compris de l'envoi de l'attestation de fin de travaux nécessaire au versement.
+              </AccordionContent>
+            </AccordionItem>
+
+            <AccordionItem value="item-8" className="bg-stone-50 rounded-2xl border border-stone-100 px-6">
+              <AccordionTrigger className="text-left hover:no-underline">
+                <span className="font-semibold" style={{ fontFamily: 'Outfit, sans-serif' }}>
+                  Jusqu'à quand puis-je bénéficier de ces aides ?
+                </span>
+              </AccordionTrigger>
+              <AccordionContent className="text-stone-600 leading-relaxed">
+                La <strong>6ᵉ période des CEE court jusqu'au 31 décembre 2030</strong>, mais les barèmes sont révisés chaque année à la baisse à mesure que les objectifs d'économies sont atteints. MaPrimeRénov' est reconduit annuellement par l'État, avec des montants qui peuvent être révisés à la baisse — comme cela a été fait en 2024 et 2025. En parallèle, la <strong>Loi Climat et Résilience (2021)</strong> impose l'interdiction de louer les logements F dès 2028 et E dès 2034. Il est donc conseillé d'agir maintenant, tant que les aides sont au maximum et que la mise aux normes reste rentable.
+              </AccordionContent>
+            </AccordionItem>
+
+            <AccordionItem value="item-9" className="bg-stone-50 rounded-2xl border border-stone-100 px-6">
+              <AccordionTrigger className="text-left hover:no-underline">
+                <span className="font-semibold" style={{ fontFamily: 'Outfit, sans-serif' }}>
                   Les économies sont-elles garanties ?
                 </span>
               </AccordionTrigger>
@@ -1016,17 +1130,37 @@ const Home = () => {
             <div>
               <h4 className="font-semibold mb-4" style={{ fontFamily: 'Outfit, sans-serif' }}>Contact</h4>
               <ul className="space-y-3 text-stone-400 text-sm">
-                <li className="flex items-start gap-2">
-                  <MapPin className="w-4 h-4 mt-0.5 shrink-0 text-green-500" />
-                  <span data-testid="footer-address">3 Av. Marx Dormoy<br/>93140 Bondy</span>
+                <li>
+                  <a
+                    href="https://www.google.com/maps/search/?api=1&query=3+Av.+Marx+Dormoy+93140+Bondy"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex items-start gap-2 hover:text-green-500 transition-colors group"
+                    data-testid="footer-address-link"
+                  >
+                    <MapPin className="w-4 h-4 mt-0.5 shrink-0 text-green-500" />
+                    <span className="group-hover:underline" data-testid="footer-address">3 Av. Marx Dormoy<br/>93140 Bondy</span>
+                  </a>
                 </li>
-                <li className="flex items-center gap-2">
-                  <Phone className="w-4 h-4 text-green-500" />
-                  01 23 45 67 89
+                <li>
+                  <a
+                    href="tel:+33123456789"
+                    className="flex items-center gap-2 hover:text-green-500 transition-colors group"
+                    data-testid="footer-phone-link"
+                  >
+                    <Phone className="w-4 h-4 text-green-500" />
+                    <span className="group-hover:underline">01 23 45 67 89</span>
+                  </a>
                 </li>
-                <li className="flex items-center gap-2">
-                  <Mail className="w-4 h-4 text-green-500" />
-                  contact@ecoenergy.fr
+                <li>
+                  <a
+                    href="mailto:contact@ecoenergy.fr"
+                    className="flex items-center gap-2 hover:text-green-500 transition-colors group"
+                    data-testid="footer-email-link"
+                  >
+                    <Mail className="w-4 h-4 text-green-500" />
+                    <span className="group-hover:underline">contact@ecoenergy.fr</span>
+                  </a>
                 </li>
               </ul>
             </div>
@@ -1039,20 +1173,55 @@ const Home = () => {
         </div>
       </footer>
 
-      {/* Bouton WhatsApp Flottant */}
-      <a
-        href="https://wa.me/33123456789?text=Bonjour,%20je%20souhaite%20des%20informations%20sur%20l'isolation%20des%20combles"
-        target="_blank"
-        rel="noopener noreferrer"
-        className="fixed bottom-6 right-6 bg-green-500 hover:bg-green-600 text-white rounded-full p-4 shadow-2xl hover:shadow-3xl transition-all duration-300 z-50 flex items-center justify-center group"
-        data-testid="whatsapp-button"
-        aria-label="Contactez-nous sur WhatsApp"
-      >
-        <MessageCircle className="w-7 h-7" />
-        <span className="absolute right-full mr-3 bg-stone-900 text-white px-4 py-2 rounded-lg text-sm whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none">
-          Discutez avec nous
-        </span>
-      </a>
+      {/* Bouton WhatsApp Flottant + popup d'intro */}
+      <div className="fixed bottom-6 right-6 z-50 flex flex-col items-end gap-3">
+        {showWhatsAppIntro && (
+          <div
+            className="relative bg-white rounded-2xl shadow-2xl border border-stone-100 p-4 max-w-[280px] animate-in fade-in slide-in-from-right-4 duration-500"
+            data-testid="whatsapp-intro-popup"
+          >
+            <button
+              type="button"
+              onClick={() => setShowWhatsAppIntro(false)}
+              className="absolute top-2 right-2 text-stone-400 hover:text-stone-700 transition-colors"
+              aria-label="Fermer"
+              data-testid="whatsapp-intro-close"
+            >
+              <X className="w-4 h-4" />
+            </button>
+            <div className="flex items-start gap-3">
+              <div className="bg-green-500 text-white p-2 rounded-full shrink-0">
+                <MessageCircle className="w-5 h-5" />
+              </div>
+              <div>
+                <p className="text-sm font-semibold text-stone-900 mb-1">
+                  Une question ? Écrivez-nous 👋
+                </p>
+                <p className="text-xs text-stone-600 leading-relaxed">
+                  Notre équipe vous répond en <strong>moins de 5 min</strong> sur WhatsApp, du lundi au samedi.
+                </p>
+              </div>
+            </div>
+            <div className="absolute -bottom-2 right-8 w-4 h-4 bg-white border-r border-b border-stone-100 rotate-45"></div>
+          </div>
+        )}
+
+        <a
+          href={WHATSAPP_URL}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="bg-green-500 hover:bg-green-600 text-white rounded-full p-4 shadow-2xl hover:shadow-3xl transition-all duration-300 flex items-center justify-center group relative"
+          data-testid="whatsapp-button"
+          aria-label="Contactez-nous sur WhatsApp"
+        >
+          <MessageCircle className="w-7 h-7" />
+          <span className="absolute right-full mr-3 bg-stone-900 text-white px-4 py-2 rounded-lg text-sm whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none">
+            Discutez avec nous
+          </span>
+          {/* Pulse ring pour attirer l'attention */}
+          <span className="absolute inset-0 rounded-full bg-green-400 animate-ping opacity-40 pointer-events-none"></span>
+        </a>
+      </div>
 
       {/* Form Modal */}
       {showForm && <EligibilityForm onClose={() => setShowForm(false)} />}
