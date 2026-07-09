@@ -43,3 +43,16 @@ export const MAIN_REVIEWS = [
     ]
   }
 ];
+
+// Avis 4 étoiles mis en avant sur la page /avis
+export const FEATURED_REVIEW = {
+  id: 4,
+  name: "GARNIER T.",
+  initials: "GT",
+  city: "Créteil",
+  date: "Février 2025",
+  dateValue: new Date("2025-02-08"),
+  rating: 4,
+  featured: true,
+  text: "Ils sont venus avec le mauvais matériel au départ, ce n'est pas grave, ça peut arriver et je peux comprendre. L'entreprise s'est excusée et m'a offert l'isolation des planchers bas en bonus pour se faire pardonner, donc je les remercie quand même"
+};

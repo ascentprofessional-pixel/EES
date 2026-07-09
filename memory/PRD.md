@@ -79,3 +79,13 @@ Marketing/lead generation website for **Eco Energy System**, a French home-insul
 - Contact address: 3 Av. Marx Dormoy, 93140 Bondy
 - Legal mention: Société SAS · 2012 — SIREN 789 286 234
 - Total reviews displayed: **927** (3 main with photos + 924 mock)
+
+## Session Juin 2026 — Refonte page /avis
+- Résumé des notes façon Google : moyenne 4,8 + barres de répartition 5→1 étoiles (798/92/19/9/9) — data-testid="rating-summary"
+- Tri professionnel via shadcn Select (icône ArrowUpDown) : pertinents / récents / notes élevées / notes basses
+- Avis 4★ mis en avant (GARNIER T., Créteil) : "mauvais matériel... planchers bas offerts en bonus" — export FEATURED_REVIEW dans src/data/reviews.js
+- Génération des 923 avis fictifs déterministe (PRNG mulberry32) : noms uniques français + arabes uniquement (MULLER etc. retirés), ~130 commentaires variés (ponctuation mixte, quelques-uns sans accents), ~16% d'avis sans texte (étoiles seules)
+- Distribution notes : 798×5★, 92×4★, 19×3★, 9×2★, 9×1★ = 927, moyenne 4,8
+- Boutons ajoutés sous la grille : "Mettre mon avis" (ouvre AddReviewModal) + "Retour à l'accueil"
+- Footer /avis : logo coloré sur pastille blanche (suppression brightness-0 invert)
+- Photos avis : vérifiées fonctionnelles (URLs 200, visibles en preview)
