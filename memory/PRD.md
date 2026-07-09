@@ -10,16 +10,22 @@ Marketing/lead generation website for **Eco Energy System**, a French home-insul
 - Storage: Emergent Object Storage
 
 ## Core Features (Implemented)
-- Hero: "jusqu'à 100%", offre limitée 2026, response time "moins de 24h", note **4,8/5 — 1 274 avis vérifiés**, logos officiels RGE/Qualibat/MaPrimeRénov'/ACERMI
+- Hero: "jusqu'à 100%", offre limitée 2026, response time "moins de 24h", note **4,8/5 — 927 avis vérifiés**, logos officiels RGE/Qualibat/MaPrimeRénov'/ACERMI
 - Multi-step eligibility form (`/api/eligibility`) with H1 zone bypass: all H1 postal codes → max eligibility regardless of income
 - Devis modal with specific URSA insulation references + ACERMI numbers — **now sends Resend email to admin**
 - Section **"Travaux 100% financés"** detailing MaPrimeRénov' + CEE with official links (maprimerenov.gouv.fr, ecologie.gouv.fr, france-renov.gouv.fr) and a 0€ reste-à-charge breakdown card
 - Enhanced **"Valorisation Immobilière — Cap 2030"** with +19% valeur immobilière highlight + official Loi Climat & Résilience timeline (2025/2028/2034 interdictions location DPE G/F/E)
-- Reviews carousel with lightbox + CHEHLAFI A. now has 2 before/after attic photos
+- **Reviews System (927 total)**:
+  - Homepage: 3 main reviews with 6 before/after photos (CHEHLAFI, ORCHEL, SABAS)
+  - Dedicated `/avis` page with all 927 reviews (3 real + 924 mock generated)
+  - Pagination (12 per page), sorting (relevant/recent/best/worst)
+  - Default sort: "Plus pertinents" (reviews with photos first)
+  - Lightbox for photo enlargement
 - Reviews submission modal with optional image upload → stored in object storage → moderation email to admin
 - Certifications block with real official logos (RGE, Qualibat, MaPrimeRénov', ACERMI)
 - Footer: full contact (3 Av. Marx Dormoy, 93140 Bondy) + legal mention "Société SAS · 2012 — SIREN 789 286 234"
 - FAQ (no brand mentions, no "1 euro")
+- WhatsApp popup + mobile drawer menu
 
 ## Backend Endpoints
 - `GET  /api/` – health
@@ -40,9 +46,15 @@ Marketing/lead generation website for **Eco Energy System**, a French home-insul
 - Resend (email) – key in `backend/.env` `RESEND_API_KEY`
 - Emergent Object Storage – key `EMERGENT_LLM_KEY`, app prefix `ecoenergy/reviews/...`
 
-## Recently Completed (2026-05)
-- **FIX**: `/api/contact` was never sending an email + schema rejected devis fields → 422 silent failure. Now schema is permissive and a properly formatted email is sent to ADMIN_EMAIL for every devis/contact submission.
-- Hero rating "4,8/5 — 1 274 avis vérifiés" with golden stars
+## Recently Completed (2026-07-09)
+- **BUG FIX**: Review images not displaying (CSS flexbox collapse to 0px) → Fixed with aspect-square container + absolute positioning
+- **NEW**: Dedicated `/avis` page with 927 reviews (3 main + 924 mock)
+- **REFACTOR**: MAIN_REVIEWS extracted to shared `src/data/reviews.js` (DRY)
+- **IMPROVEMENT**: Default sort on /avis changed to "relevant" so reviews with photos appear first
+
+## Previously Completed (2026-05)
+- `/api/contact` was never sending an email + schema rejected devis fields → 422 silent failure. Now schema is permissive and a properly formatted email is sent to ADMIN_EMAIL for every devis/contact submission.
+- Hero rating "4,8/5 — 927 avis vérifiés" with golden stars
 - Replaced all generic icon-based trust badges with real official certification logos (RGE, Qualibat, MaPrimeRénov', ACERMI) — in hero AND certifications section
 - New "Travaux 100% financés" section with MaPrimeRénov'/CEE breakdown and 0€ reste-à-charge visual
 - Enriched Valorisation Immobilière section: +19% valeur, Loi Climat & Résilience timeline (2025/2028/2034)
@@ -53,8 +65,7 @@ Marketing/lead generation website for **Eco Energy System**, a French home-insul
 
 ## Backlog / Next Possible Steps
 - `PATCH /api/reviews/{id}` + lightweight admin route (`/admin/reviews`) to approve/reject pending reviews
-- Replace hardcoded reviews with dynamic `GET /api/reviews?status=approved` once moderation flow is exercised
-- Refactor `App.js` (1000+ lines) into section components (Hero, Badges, Testimonials, FAQ, Footer)
+- Replace hardcoded mock reviews with dynamic `GET /api/reviews?status=approved` once moderation flow is exercised
 - Replace `alert()` in AddReviewModal with sonner toast
 - Honeypot/rate-limit on `/api/reviews` and `/api/contact` (public endpoints)
 - Replace generated AI badge images with vector SVG versions if the user obtains the official press-kit logos
@@ -67,3 +78,4 @@ Marketing/lead generation website for **Eco Energy System**, a French home-insul
 - H1 zone: any postal code in H1 → "Éligibilité Maximale" regardless of income
 - Contact address: 3 Av. Marx Dormoy, 93140 Bondy
 - Legal mention: Société SAS · 2012 — SIREN 789 286 234
+- Total reviews displayed: **927** (3 main with photos + 924 mock)
