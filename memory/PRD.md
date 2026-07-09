@@ -98,3 +98,11 @@ Marketing/lead generation website for **Eco Energy System**, a French home-insul
 - Logo footer transparent : prop textColor sur Logo.js (texte blanc, icône colorée) sur /avis ET accueil
 - AddReviewModal se ferme avec Échap
 - Seed PRNG : 20260614
+
+## Session Juin 2026 (suite 2) — Avis clients temps réel + réponses entreprise (testé 100% iteration_5.json)
+- Avis soumis via "Mettre mon avis" affichés IMMÉDIATEMENT en 1ère position sur /avis avec badge ambre "En attente de vérification" (pas "Avis vérifié")
+- Disclaimer dans le modal : "affiché immédiatement, puis vérifié par notre équipe afin de confirmer que vous êtes bien client"
+- Réponses "Réponse d'Eco Energy System" : excuses contextuelles sur TOUS les avis 1-3★ avec texte (paires {t, r} dans COMMENTS_3/COMMENTS_LOW), remerciements sur les 3 avis photos + avis GARNIER T. (reply dans data/reviews.js)
+- fetchUserReviews() : GET /api/reviews?status= (tous sauf rejected), refetch après soumission (prop onSubmitted)
+- Sécurité : échappement HTML (html.escape) dans l'email de modération Resend
+- Collection MongoDB reviews nettoyée des données de test

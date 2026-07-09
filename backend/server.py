@@ -522,6 +522,8 @@ async def create_review(
     # Send moderation email
     if resend.api_key and resend.api_key != 're_your_api_key_here':
         try:
+            import html as html_lib
+            safe_name, safe_city, safe_review = html_lib.escape(name), html_lib.escape(city), html_lib.escape(review)
             star_str = "★" * rating + "☆" * (5 - rating)
             image_block = ""
             if image_url_for_email:
