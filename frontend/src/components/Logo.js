@@ -1,6 +1,6 @@
 import React from 'react';
 
-export const Logo = ({ className = "" }) => {
+export const Logo = ({ className = "", textColor = "#1E40AF" }) => {
   return (
     <div className={`flex items-center gap-3 ${className}`}>
       <svg width="56" height="56" viewBox="0 0 56 56" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -59,13 +59,13 @@ export const Logo = ({ className = "" }) => {
       </svg>
       
       <div className="flex flex-col">
-        <span className="font-bold text-xl leading-none tracking-tight" style={{ fontFamily: 'Outfit, sans-serif', color: '#1E40AF' }}>
+        <span className="font-bold text-xl leading-none tracking-tight" style={{ fontFamily: 'Outfit, sans-serif', color: textColor }}>
           ECO
         </span>
-        <span className="font-bold text-xl leading-none tracking-tight" style={{ fontFamily: 'Outfit, sans-serif', color: '#1E40AF' }}>
+        <span className="font-bold text-xl leading-none tracking-tight" style={{ fontFamily: 'Outfit, sans-serif', color: textColor }}>
           ENERGY
         </span>
-        <span className="font-bold text-xl leading-none tracking-tight" style={{ fontFamily: 'Outfit, sans-serif', color: '#1E40AF' }}>
+        <span className="font-bold text-xl leading-none tracking-tight" style={{ fontFamily: 'Outfit, sans-serif', color: textColor }}>
           SYSTEM
         </span>
       </div>

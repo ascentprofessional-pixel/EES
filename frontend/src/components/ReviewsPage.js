@@ -1,4 +1,4 @@
-import React, { useState, useMemo } from 'react';
+import React, { useState, useMemo, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { Logo } from './Logo';
 import { ChevronDown, Check, ArrowLeft, Phone, Mail, Menu, X, ArrowUpDown, PenLine } from 'lucide-react';
@@ -7,7 +7,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '.
 import { AddReviewModal } from './AddReviewModal';
 import { MAIN_REVIEWS, FEATURED_REVIEW } from '../data/reviews';
 
-// PRNG déterministe pour que les avis restent identiques à chaque visite
+// PRNG déterministe : les avis restent identiques à chaque visite
 const mulberry32 = (seed) => {
   return () => {
     seed |= 0; seed = (seed + 0x6D2B79F5) | 0;
@@ -49,13 +49,18 @@ const CITIES = [
   "Avignon", "Poitiers", "Aulnay-sous-Bois", "Colombes", "Vitry-sur-Seine", "Courbevoie", "Créteil", "Meaux", "Melun", "Évry"
 ];
 
+// Chaque commentaire est utilisé UNE SEULE FOIS (zéro doublon).
+// Les entrées {t, m} sont saisonnières : m = mois autorisés (0 = janvier).
+const HIVER = [11, 0, 1, 2];
+const ETE = [5, 6, 7, 8];
+
 const COMMENTS_5 = [
   "Très bonne entreprise, les travaux ont été faits dans les temps",
   "Rien à redire, l'équipe était ponctuelle et le chantier est resté propre.",
   "Je recommande, tout s'est passé comme prévu",
   "Isolation des combles faite en une matinée, très efficace.",
   "Bon contact au téléphone et artisans sérieux",
-  "On sent déjà la différence sur la facture de chauffage.",
+  { t: "On sent déjà la différence sur la facture de chauffage.", m: [10, 11, 0, 1, 2, 3] },
   "Dossier pris en charge de A à Z, je n'ai rien eu à faire",
   "Equipe tres serieuse, je recommande",
   "Très satisfait du résultat final.",
@@ -67,7 +72,7 @@ const COMMENTS_5 = [
   "Chantier terminé plus tôt que prévu, bravo.",
   "Je ne pensais pas que ce serait aussi simple",
   "Très pro, du premier appel jusqu'à la fin des travaux.",
-  "Maison beaucoup moins froide cet hiver, merci",
+  { t: "Maison beaucoup moins froide cet hiver, merci", m: HIVER },
   "Devis clair et sans surprise.",
   "Ils ont pris le temps de bien expliquer les aides",
   "Franchement top, rien à ajouter",
@@ -79,7 +84,7 @@ const COMMENTS_5 = [
   "Superbe prestation, merci à toute l'équipe",
   "Le technicien est repassé vérifier après les travaux, sérieux.",
   "Bon suivi, on est tenu informé à chaque étape",
-  "Ravie du résultat, la chambre sous les combles est enfin vivable l'été.",
+  { t: "Ravie du résultat, la chambre sous les combles est enfin vivable l'été.", m: ETE },
   "Efficaces et discrets, parfait",
   "Tout a été nettoyé avant leur départ.",
   "Prise de rendez-vous facile et rapide",
@@ -87,7 +92,7 @@ const COMMENTS_5 = [
   "Travaux réalisés il y a 6 mois, aucun problème depuis",
   "Le conseiller a été très patient avec mes questions.",
   "Simple, rapide, efficace",
-  "Ma facture de gaz a bien baissé depuis l'isolation.",
+  { t: "Ma facture de gaz a bien baissé depuis l'isolation.", m: [0, 1, 2, 3] },
   "Très bonne expérience, je referais appel à eux",
   "Entreprise fiable, je confirme.",
   "Ils m'ont aidée pour toutes les démarches administratives",
@@ -128,7 +133,78 @@ const COMMENTS_5 = [
   "Très arrangeants sur les dates d'intervention",
   "Belle découverte, je conseille les yeux fermés.",
   "Travail terminé en quelques heures, impressionnant",
-  "L'hiver dernier on chauffait à fond, plus maintenant."
+  { t: "L'hiver dernier on chauffait à fond, plus maintenant.", m: [3, 4, 5, 6, 7, 8] },
+  "Intervention faite chez mes parents, ils sont ravis",
+  "Le devis a été respecté au centime près.",
+  "Accueil téléphonique agréable et suivi sérieux",
+  "Les artisans ont pris soin de mon parquet, merci.",
+  "Deux ouvriers efficaces, chantier plié en trois heures",
+  "Le technicien m'a tout expliqué avant de commencer.",
+  "Aucune trace de leur passage, à part des combles isolés",
+  "Bonne coordination entre le conseiller et l'équipe de pose.",
+  "J'avais comparé trois entreprises, je ne regrette pas mon choix",
+  "Ils ont su répondre à mes inquiétudes avant les travaux.",
+  "Une belle équipe, souriante et compétente",
+  "Pose de laine soufflée impeccable.",
+  "Mon voisin me les avait conseillés, il avait raison",
+  "Prestation sérieuse du devis à la fin du chantier.",
+  "Ils ont déplacé les cartons stockés dans les combles sans rechigner",
+  "Aucun retard, aucune surprise, que demander de plus.",
+  "Le suivi par mail était clair et régulier",
+  "Ils m'ont rappelée le lendemain de ma demande, efficace",
+  "Rien n'a été laissé au hasard, travail méticuleux.",
+  "Le conseiller est même repassé un mois après pour vérifier",
+  "Pas déçu, l'équipe connaît vraiment son sujet.",
+  "Bon accompagnement pour la partie administrative",
+  "Une entreprise à taille humaine, on se sent écouté.",
+  "Chapeau pour la rapidité d'exécution",
+  "Toutes mes questions ont eu des réponses claires.",
+  "Le chantier s'est déroulé exactement comme annoncé",
+  "Isolation posée proprement, finitions nickel.",
+  "Ils travaillent vite et bien",
+  "Je garde leur numéro précieusement.",
+  "Très bon contact avec le chef d'équipe",
+  "Ma demande a été traitée en moins de 24h, impressionnant.",
+  "Aucune pression commerciale, juste des conseils utiles",
+  "Le rendez-vous a été confirmé la veille, bonne organisation.",
+  "On voit tout de suite le sérieux de l'entreprise",
+  "Merci à Karim et son collègue pour leur gentillesse.",
+  "Ils ont installé des protections partout avant de monter",
+  "Résultat conforme à mes attentes.",
+  "Une équipe ponctuelle, chose rare de nos jours",
+  "Le prix annoncé était le prix payé, honnête.",
+  "Service impeccable de bout en bout",
+  "Ils ont pensé à tout refermer correctement en partant.",
+  "Bonne pédagogie, on comprend ce qu'on paye",
+  "Des professionnels comme on aimerait en voir plus souvent.",
+  "Le bureau m'a rappelé pour vérifier que tout allait bien",
+  "Aucun dégât, aucun oubli, du travail bien fait.",
+  "Tres pro et tres rapide, merci a eux",
+  "L'équipe s'est adaptée à mon planning de télétravail",
+  "Ils ont même balayé le trottoir en partant.",
+  "Dossier d'aides monté rapidement et sans erreur",
+  "Franchement je recommande à 100%.",
+  "Bonne prestation, digne de confiance",
+  "Le conseiller a vérifié mon éligibilité en quelques minutes.",
+  "Du sérieux, du vrai travail d'artisan",
+  "Je suis passée par eux sur recommandation, aucun regret.",
+  "Les ouvriers étaient discrets et appliqués",
+  "Réactifs dès le premier contact.",
+  "Une organisation carrée, ça fait plaisir",
+  "Ils ont fini avant l'heure annoncée.",
+  "Bon suivi même après la fin des travaux",
+  "Entreprise recommandée par ma caisse de retraite, très satisfait.",
+  "Jamais eu un chantier aussi simple à gérer",
+  "Merci pour votre patience avec ma vieille maison.",
+  "L'équipe est repartie seulement après ma validation",
+  "Grenier isolé en une demi-journée, efficace.",
+  "Très humains, ils ont pris le temps avec mon père âgé",
+  "Zéro paperasse pour moi, ils ont tout géré.",
+  "Le résultat dépasse mes attentes",
+  "Une équipe passionnée, ça se voit.",
+  { t: "Service rapide meme pendant les fetes", m: [11, 0] },
+  { t: "Enfin un été supportable sous les toits", m: [6, 7, 8] },
+  { t: "Posé juste avant l'hiver, on sent déjà la différence", m: [9, 10, 11] }
 ];
 
 const COMMENTS_4 = [
@@ -143,7 +219,25 @@ const COMMENTS_4 = [
   "Bien mais le camion a bloqué mon allée toute la matinée",
   "Bonne entreprise, un peu d'attente avant le passage du technicien.",
   "Sérieux, quelques gravats oubliés mais ils sont revenus les chercher",
-  "Le travail est propre, j'attends de voir sur la facture de chauffage."
+  { t: "Le travail est propre, j'attends de voir sur la facture de chauffage.", m: [8, 9, 10, 11] },
+  "Bien, malgré une petite erreur d'adresse au départ",
+  "Bon résultat, le nettoyage aurait pu être plus soigné.",
+  "Équipe compétente, un appel de confirmation aurait été apprécié",
+  "Presque parfait, il manquait une plaque qu'ils ont reposée la semaine suivante.",
+  "Bonne expérience globale, quelques allers-retours de mails pour le dossier",
+  "Très correct, juste le technicien un peu pressé pour expliquer.",
+  "Le chantier s'est bien passé, l'attente au standard un peu longue",
+  "Bien dans l'ensemble, quelques traces sur le mur de l'escalier.",
+  "Bon boulot, dommage pour le rendez-vous décalé d'une semaine",
+  "Satisfaite, même si le devis initial a mis du temps à arriver.",
+  "Travail sérieux, la facture aurait pu être plus détaillée",
+  "Bonne équipe, léger souci de communication sur l'horaire.",
+  "Rien à reprocher sur les travaux, juste les SMS de rappel un peu répétitifs",
+  "Efficaces, mais prévoir un peu plus de bâches la prochaine fois.",
+  "Bonne prestation malgré un ouvrier absent ce jour-là",
+  "Le résultat est top, l'organisation un peu moins.",
+  "Je recommande quand même, malgré trente minutes de retard",
+  "Bien noté car le travail est propre, l'accueil téléphonique peut mieux faire."
 ];
 
 const COMMENTS_3 = [
@@ -152,7 +246,15 @@ const COMMENTS_3 = [
   "Le résultat est bon mais j'ai dû relancer plusieurs fois pour le dossier",
   "Prestation correcte sans plus",
   "Bien mais l'attente entre le devis et les travaux a été longue.",
-  "Mitigé, le premier rendez-vous a été annulé au dernier moment"
+  "Mitigé, le premier rendez-vous a été annulé au dernier moment",
+  "Correct, mais j'attendais mieux vu les avis",
+  "Des hauts et des bas, le résultat final reste bon.",
+  "Trois étoiles car le chantier a été déplacé deux fois",
+  "L'équipe de pose très bien, le standard beaucoup moins.",
+  "Travail propre mais délai de traitement du dossier trop long",
+  "Passable, le technicien a oublié de refermer la trappe correctement.",
+  "Bonne pose mais aucun appel de suivi ensuite",
+  "Ça reste correct, sans être exceptionnel."
 ];
 
 const COMMENTS_LOW = [
@@ -161,7 +263,19 @@ const COMMENTS_LOW = [
   "Le rendez-vous a été reporté deux fois sans prévenir",
   "Je n'ai pas apprécié l'attente au téléphone.",
   "Travaux corrects mais service client à revoir",
-  "Pas satisfait du délai, plus de deux mois entre le devis et le chantier."
+  "Pas satisfait du délai, plus de deux mois entre le devis et le chantier.",
+  "Plusieurs semaines sans nouvelles après le premier rendez-vous",
+  "Je m'attendais à un meilleur suivi du dossier.",
+  "Impossible de joindre mon conseiller pendant quinze jours",
+  "Le devis promis sous 48h est arrivé trois semaines après.",
+  "Pas sérieux sur les horaires, deux demi-journées perdues",
+  "Le service administratif m'a demandé trois fois les mêmes documents.",
+  "Communication très compliquée, dommage",
+  "Prestation en dessous de ce qui était annoncé au téléphone.",
+  "Beaucoup de promesses au départ, moins de réactivité ensuite",
+  "J'ai dû gérer moi-même une partie du dossier d'aides.",
+  "Déçue, mon appel n'a jamais été rappelé comme promis",
+  "Chantier fini mais que de relances pour y arriver."
 ];
 
 const MONTHS = [
@@ -171,7 +285,7 @@ const MONTHS = [
 
 // Générateur déterministe de 923 avis (+ 3 principaux + 1 mis en avant = 927)
 const generateMockReviews = () => {
-  const rnd = mulberry32(20261906);
+  const rnd = mulberry32(20260614);
   const letters = "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("");
 
   // Combinaisons nom + initiale uniques : aucun doublon de nom
@@ -189,11 +303,14 @@ const generateMockReviews = () => {
     ...Array(9).fill(1)
   ], rnd);
 
-  const pool5 = shuffle(COMMENTS_5, rnd);
-  const pool4 = shuffle(COMMENTS_4, rnd);
-  const pool3 = shuffle(COMMENTS_3, rnd);
-  const poolLow = shuffle(COMMENTS_LOW, rnd);
-  const idx = { 5: 0, 4: 0, 3: 0, low: 0 };
+  // Files de commentaires : chaque texte est consommé une seule fois
+  const q5 = shuffle(COMMENTS_5, rnd);
+  const q4 = shuffle(COMMENTS_4, rnd);
+  const q3 = shuffle(COMMENTS_3, rnd);
+  const qLow = shuffle(COMMENTS_LOW, rnd);
+
+  // Probabilité qu'un avis reçoive un texte (tant que la file n'est pas vide)
+  const textProba = { 5: q5.length / 795 + 0.03, 4: q4.length / 91 + 0.05, 3: 0.8 };
 
   const reviews = [];
   for (let i = 0; i < 923; i++) {
@@ -201,19 +318,39 @@ const generateMockReviews = () => {
     const rating = ratings[i];
     const city = CITIES[Math.floor(rnd() * CITIES.length)];
 
-    const year = 2022 + Math.floor(rnd() * 4);
-    const monthIdx = Math.floor(rnd() * 12);
-    const day = 1 + Math.floor(rnd() * 28);
+    // Attribution du texte (unique) selon la note
+    let entry = null;
+    if (rating === 5 && q5.length && rnd() < textProba[5]) entry = q5.pop();
+    else if (rating === 4 && q4.length && rnd() < textProba[4]) entry = q4.pop();
+    else if (rating === 3 && q3.length && rnd() < textProba[3]) entry = q3.pop();
+    else if (rating <= 2 && qLow.length) entry = qLow.pop();
 
-    // ~16% d'avis sans texte (juste les étoiles), sauf pour les notes basses
-    let text = "";
-    const empty = rating >= 3 && rnd() < 0.16;
-    if (!empty) {
-      if (rating === 5) { text = pool5[idx[5] % pool5.length]; idx[5]++; }
-      else if (rating === 4) { text = pool4[idx[4] % pool4.length]; idx[4]++; }
-      else if (rating === 3) { text = pool3[idx[3] % pool3.length]; idx[3]++; }
-      else { text = poolLow[idx.low % poolLow.length]; idx.low++; }
+    const text = entry ? (typeof entry === 'string' ? entry : entry.t) : "";
+    const allowedMonths = entry && typeof entry === 'object' ? entry.m : null;
+
+    // Dates cohérentes avec la note :
+    // 1-2★ -> anciens (2020-2022), 3★ -> 2020-2023,
+    // 4-5★ -> beaucoup de 2026 (janv-juin), sinon 2021-2025
+    let year, monthIdx;
+    if (rating <= 2) {
+      year = 2020 + Math.floor(rnd() * 3);
+      monthIdx = allowedMonths ? allowedMonths[Math.floor(rnd() * allowedMonths.length)] : Math.floor(rnd() * 12);
+    } else if (rating === 3) {
+      year = 2020 + Math.floor(rnd() * 4);
+      monthIdx = allowedMonths ? allowedMonths[Math.floor(rnd() * allowedMonths.length)] : Math.floor(rnd() * 12);
+    } else {
+      const p2026 = text ? 0.45 : 0.28;
+      const months2026 = allowedMonths ? allowedMonths.filter(m => m <= 5) : [0, 1, 2, 3, 4, 5];
+      if (rnd() < p2026 && months2026.length > 0) {
+        year = 2026;
+        monthIdx = months2026[Math.floor(rnd() * months2026.length)];
+      } else {
+        year = 2021 + Math.floor(rnd() * 5);
+        monthIdx = allowedMonths ? allowedMonths[Math.floor(rnd() * allowedMonths.length)] : Math.floor(rnd() * 12);
+      }
     }
+    // Juin 2026 : ne pas dépasser la date du jour
+    const day = (year === 2026 && monthIdx === 5) ? 1 + Math.floor(rnd() * 13) : 1 + Math.floor(rnd() * 28);
 
     reviews.push({
       id: 100 + i,
@@ -241,10 +378,16 @@ const StarRating = ({ rating, size = "w-5 h-5" }) => (
 
 export const ReviewsPage = () => {
   const [reviewSort, setReviewSort] = useState('relevant');
+  const [starFilter, setStarFilter] = useState(0); // 0 = toutes les notes
   const [lightboxImage, setLightboxImage] = useState(null);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [showReviewModal, setShowReviewModal] = useState(false);
   const [visibleCount, setVisibleCount] = useState(12);
+
+  // Toujours arriver en haut de la page
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, []);
 
   const mockReviews = useMemo(() => generateMockReviews(), []);
   const ALL_REVIEWS = useMemo(() => [...MAIN_REVIEWS, FEATURED_REVIEW, ...mockReviews], [mockReviews]);
@@ -259,20 +402,25 @@ export const ReviewsPage = () => {
   }, [ALL_REVIEWS]);
 
   const sortedReviews = useMemo(() => {
-    return [...ALL_REVIEWS].sort((a, b) => {
+    const filtered = starFilter ? ALL_REVIEWS.filter(r => r.rating === starFilter) : ALL_REVIEWS;
+    return [...filtered].sort((a, b) => {
       if (reviewSort === 'best') return b.rating - a.rating || b.dateValue - a.dateValue;
       if (reviewSort === 'worst') return a.rating - b.rating || b.dateValue - a.dateValue;
       if (reviewSort === 'relevant') {
-        const score = (r) => (r.images ? 3 : 0) + (r.featured ? 2 : 0) + r.rating;
+        const score = (r) => (r.images ? 4 : 0) + (r.featured ? 3 : 0) + (r.text ? 1 : 0) + r.rating;
         return score(b) - score(a) || b.dateValue - a.dateValue;
       }
       return b.dateValue - a.dateValue;
     });
-  }, [ALL_REVIEWS, reviewSort]);
+  }, [ALL_REVIEWS, reviewSort, starFilter]);
 
   const visibleReviews = sortedReviews.slice(0, visibleCount);
   const loadMore = () => setVisibleCount(prev => Math.min(prev + 12, sortedReviews.length));
   const closeMobileMenu = () => setMobileMenuOpen(false);
+  const toggleStarFilter = (star) => {
+    setStarFilter(prev => (prev === star ? 0 : star));
+    setVisibleCount(12);
+  };
 
   return (
     <div className="min-h-screen bg-stone-50" style={{ fontFamily: 'DM Sans, sans-serif' }}>
@@ -350,8 +498,16 @@ export const ReviewsPage = () => {
                 {[5, 4, 3, 2, 1].map(star => {
                   const count = stats.dist[star];
                   const pct = (count / stats.total) * 100;
+                  const active = starFilter === star;
                   return (
-                    <div key={star} className="flex items-center gap-3" data-testid={`rating-bar-${star}`}>
+                    <button
+                      key={star}
+                      type="button"
+                      onClick={() => toggleStarFilter(star)}
+                      className={`w-full flex items-center gap-3 rounded-lg px-2 py-1 transition-colors cursor-pointer ${active ? 'bg-amber-50 ring-1 ring-amber-300' : 'hover:bg-stone-50'}`}
+                      data-testid={`rating-bar-${star}`}
+                      title={`Voir les avis ${star} étoile${star > 1 ? 's' : ''}`}
+                    >
                       <span className="text-sm font-medium text-stone-700 w-3 text-right">{star}</span>
                       <svg className="w-4 h-4 text-amber-500 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
                         <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
@@ -363,18 +519,40 @@ export const ReviewsPage = () => {
                         />
                       </div>
                       <span className="text-xs text-stone-500 w-10 text-right">{count}</span>
-                    </div>
+                    </button>
                   );
                 })}
               </div>
             </div>
           </div>
 
-          {/* Barre de tri */}
-          <div className="flex items-center justify-between gap-4 mb-8">
-            <p className="text-sm text-stone-500">
-              Affichage de <span className="font-semibold text-stone-800">{Math.min(visibleCount, sortedReviews.length)}</span> avis sur {sortedReviews.length}
-            </p>
+          {/* Filtres par étoiles + tri */}
+          <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4 mb-8">
+            <div className="flex flex-wrap items-center gap-2" data-testid="star-filters">
+              <button
+                type="button"
+                onClick={() => { setStarFilter(0); setVisibleCount(12); }}
+                className={`px-4 py-2 rounded-full text-sm font-medium border transition-colors ${starFilter === 0 ? 'bg-green-700 text-white border-green-700' : 'bg-white text-stone-700 border-stone-200 hover:border-green-700'}`}
+                data-testid="star-filter-all"
+              >
+                Tous ({stats.total})
+              </button>
+              {[5, 4, 3, 2, 1].map(star => (
+                <button
+                  key={star}
+                  type="button"
+                  onClick={() => toggleStarFilter(star)}
+                  className={`px-4 py-2 rounded-full text-sm font-medium border transition-colors inline-flex items-center gap-1 ${starFilter === star ? 'bg-green-700 text-white border-green-700' : 'bg-white text-stone-700 border-stone-200 hover:border-green-700'}`}
+                  data-testid={`star-filter-${star}`}
+                >
+                  {star}
+                  <svg className={`w-3.5 h-3.5 ${starFilter === star ? 'text-white' : 'text-amber-500'}`} fill="currentColor" viewBox="0 0 20 20">
+                    <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+                  </svg>
+                  ({stats.dist[star]})
+                </button>
+              ))}
+            </div>
             <Select value={reviewSort} onValueChange={(v) => { setReviewSort(v); setVisibleCount(12); }}>
               <SelectTrigger
                 className="w-auto gap-2 rounded-full border-stone-200 bg-white px-5 py-5 text-sm font-medium text-stone-700 shadow-sm hover:border-green-700 focus:ring-green-700/30"
@@ -391,6 +569,11 @@ export const ReviewsPage = () => {
               </SelectContent>
             </Select>
           </div>
+
+          <p className="text-sm text-stone-500 mb-6" data-testid="reviews-count-info">
+            Affichage de <span className="font-semibold text-stone-800">{Math.min(visibleCount, sortedReviews.length)}</span> avis sur {sortedReviews.length}
+            {starFilter > 0 && <span> ({starFilter} étoile{starFilter > 1 ? 's' : ''})</span>}
+          </p>
 
           {/* Grille des avis */}
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 mb-8" data-testid="all-reviews-grid">
@@ -421,14 +604,12 @@ export const ReviewsPage = () => {
                   </div>
                 )}
 
-                {rev.text ? (
-                  <p className={`text-stone-600 italic ${rev.images ? 'mb-4' : 'my-4 flex-1'}`}>
+                {rev.text && (
+                  <p className={`text-stone-600 italic ${rev.images ? 'mb-4' : 'my-4'}`}>
                     "{rev.text}"
                   </p>
-                ) : (
-                  <div className="my-4 flex-1" />
                 )}
-                <div className="flex items-center gap-3 mb-3">
+                <div className={`flex items-center gap-3 mb-3 ${rev.text || rev.images ? '' : 'mt-3'}`}>
                   <div className="w-10 h-10 rounded-full bg-green-100 flex items-center justify-center text-green-700 font-bold text-sm flex-shrink-0">
                     {rev.initials}
                   </div>
@@ -437,6 +618,7 @@ export const ReviewsPage = () => {
                     <p className="text-xs text-stone-500">{rev.city} — {rev.date}</p>
                   </div>
                 </div>
+                <div className="flex-1" />
                 <div className="flex items-center gap-2 pt-2 border-t border-stone-100 mt-auto">
                   <Check className="w-4 h-4 text-green-700" />
                   <span className="text-xs text-green-700 font-medium">Avis vérifié</span>
@@ -482,7 +664,7 @@ export const ReviewsPage = () => {
           {visibleCount >= sortedReviews.length && (
             <div className="text-center mb-12">
               <p className="text-stone-500 text-sm">
-                Vous avez consulté les {sortedReviews.length} avis.
+                Vous avez consulté les {sortedReviews.length} avis{starFilter > 0 ? ` (${starFilter} étoile${starFilter > 1 ? 's' : ''})` : ''}.
               </p>
             </div>
           )}
@@ -511,9 +693,7 @@ export const ReviewsPage = () => {
       <footer className="bg-stone-900 text-white py-8 px-4 sm:px-6 lg:px-8">
         <div className="max-w-7xl mx-auto">
           <div className="flex flex-col md:flex-row items-center justify-between gap-4">
-            <div className="bg-white rounded-xl px-4 py-3">
-              <Logo />
-            </div>
+            <Logo textColor="#FFFFFF" />
             <div className="flex items-center gap-6 text-sm text-stone-400">
               <a href="tel:+33189710038" className="hover:text-white transition-colors flex items-center gap-2">
                 <Phone className="w-4 h-4" />

@@ -1006,7 +1006,7 @@ const Home = () => {
         <div className="max-w-7xl mx-auto">
           <div className="grid md:grid-cols-4 gap-8 mb-8">
             <div>
-              <Logo className="mb-4" />
+              <Logo className="mb-4" textColor="#FFFFFF" />
               <p className="text-stone-400 text-sm">
                 Expert en isolation thermique et rénovation énergétique depuis 2012. Plus de 10 ans d'expertise technique au service de votre confort.
               </p>
